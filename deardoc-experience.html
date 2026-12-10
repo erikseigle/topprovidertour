@@ -1670,6 +1670,10 @@ section#tour.sec{padding-top:40px}
 /* v71: closed-state launcher = Emily's photo (round, white ring + soft shadow); open keeps the green X */
 .wsc-static:not(.open) .wsc-launch{background:#E6E7EA url(assets/emily/emily-avatar.png) center 20%/cover no-repeat!important;border:3px solid #fff!important;box-sizing:border-box;box-shadow:0 8px 22px -6px rgba(16,24,40,.55),0 0 0 1px rgba(16,24,40,.08)!important}
 .wsc-static:not(.open) .wsc-launch .o{display:none!important}
+/* v72: Universal AI pinned in the proposal */
+.tally-p .tl-main{background:color-mix(in srgb,#10B981 7%,#fff);border-radius:10px}
+.tally-p .tl-tag{display:inline-block;margin-left:8px;vertical-align:2px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#047857;background:#D1FAE5;border-radius:999px;padding:2px 8px}
+.tally-p .tl-lock{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#059669;flex:none}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3177,6 +3181,9 @@ const TALLY_SUM={
  seo:'Premium SEO with an AI accessibility tool, testimonial displayer, listings management and voice search optimization to move the practice up on Google.',
  gp:'SEO-optimized Google posts with custom images and expert copywriting keep the practice’s Google profile active so it can dominate local search.',
  esm:'Social AI, daily social posts and review marketing keep the practice visible, so patients don’t choose a more visible competitor.'};
+// Universal AI is the main product being pitched: always in the proposal, pinned first, never removable
+const TL_MAIN={key:'uai',name:'Universal AI',icon:'chat',href:'#tour',sum:'AI chat that answers patient questions and books appointments 24/7 wherever patients find the practice: Google, Apple Maps, WebMD, Healthgrades, other directories and the practice’s own website, so it’s always first to respond.'};
+const tlAll=()=>[TL_MAIN].concat(tlMods()); // everything downstream (badge, popover) reads this
 const tlKey=()=>'dd-tally:'+(P.opp?'opp:'+P.opp:'pr:'+String(C.pr||'').toLowerCase().trim());
 function tlGet(){try{const a=JSON.parse(localStorage.getItem(tlKey())||'[]');return new Set(Array.isArray(a)?a:[]);}catch(e){return new Set();}}
 function tlSave(s){try{s.size?localStorage.setItem(tlKey(),JSON.stringify([...s])):localStorage.removeItem(tlKey());}catch(e){}}
@@ -3187,15 +3194,15 @@ const tlBox=(k,label)=>{const on=tlGet().has(k);return `<button type="button" cl
 function tlEnsure(){let el=document.getElementById('tally');if(el)return el;el=document.createElement('div');el.id='tally';el.hidden=true;
  el.innerHTML=`<button type="button" id="tally-b" aria-haspopup="true" aria-expanded="false"></button><div id="tally-p" class="tally-p" role="dialog" aria-label="Products in this proposal" hidden></div>`;document.body.appendChild(el);return el;}
 function tlPos(){const el=document.getElementById('tally'),n=document.getElementById('nav');if(!el||!n)return;el.style.top=Math.max(8,Math.round(n.getBoundingClientRect().bottom)+10)+'px';}
-function tlPaint(){const el=tlEnsure(),s=tlGet(),mods=tlMods(),n=mods.length;
+function tlPaint(){const el=tlEnsure(),s=tlGet(),mods=tlMods(),n=mods.length+1;
  document.querySelectorAll('[data-tally]').forEach(b=>{const on=s.has(b.dataset.tally);b.classList.toggle('on',on);b.setAttribute('aria-checked',on);const i=b.querySelector('.tl-ck');if(i)i.classList.toggle('on',on);});
- el.hidden=!n;document.getElementById('tally-b').innerHTML=`<span class="tl-t"><b>${n}</b> product${n===1?'':'s'} for ${C.pr}</span>`;
+ el.hidden=false;document.getElementById('tally-b').innerHTML=`<span class="tl-t"><b>${n}</b> product${n===1?'':'s'} for ${C.pr}</span>`;
  const p=document.getElementById('tally-p');
- p.innerHTML=`<div class="tl-h"><b>Proposal for ${C.pr}</b><span>${n} product${n===1?'':'s'} selected</span></div><ul>${mods.map(m=>`<li><span class="tl-ic">${ic(m.icon,18)}</span><div><a href="#/included/${INC_SLUG[m.key]}" class="tl-n">${esc(INC_NAME[m.key]||m.name)}</a><p>${TALLY_SUM[m.key]||esc(m.short||'')}</p></div><button type="button" class="tl-x" data-tally="${m.key}" aria-label="Remove ${esc(INC_NAME[m.key]||m.name)}">✕</button></li>`).join('')}</ul>`;
- if(!n)tlOpen(false);tlPos();}
+ p.innerHTML=`<div class="tl-h"><b>Proposal for ${C.pr}</b><span>${n} product${n===1?'':'s'} selected</span></div><ul><li class="tl-main"><span class="tl-ic">${ic(TL_MAIN.icon,18)}</span><div><a href="${TL_MAIN.href}" class="tl-n">${TL_MAIN.name}</a><span class="tl-tag">Main product</span><p>${TL_MAIN.sum}</p></div><span class="tl-lock" title="Always included" aria-label="Always included">${TL_CK}</span></li>${mods.map(m=>`<li><span class="tl-ic">${ic(m.icon,18)}</span><div><a href="#/included/${INC_SLUG[m.key]}" class="tl-n">${esc(INC_NAME[m.key]||m.name)}</a><p>${TALLY_SUM[m.key]||esc(m.short||'')}</p></div><button type="button" class="tl-x" data-tally="${m.key}" aria-label="Remove ${esc(INC_NAME[m.key]||m.name)}">✕</button></li>`).join('')}</ul>`;
+ tlPos();}
 function tlOpen(v){const p=document.getElementById('tally-p'),b=document.getElementById('tally-b');if(!p)return;p.hidden=!v;b.setAttribute('aria-expanded',!!v);document.getElementById('tally').classList.toggle('open',!!v);}
 document.addEventListener('click',e=>{const t=e.target.closest?e.target:null;if(!t)return;
- const ck=t.closest('[data-tally]');if(ck){e.preventDefault();e.stopPropagation();const s=tlGet(),k=ck.dataset.tally;s.has(k)?s.delete(k):s.add(k);tlSave(s);tlPaint();return;}
+ const ck=t.closest('[data-tally]');if(ck){e.preventDefault();e.stopPropagation();const s=tlGet(),k=ck.dataset.tally;if(k===TL_MAIN.key){tlPaint();return;}s.has(k)?s.delete(k):s.add(k);tlSave(s);tlPaint();return;}
  if(t.closest('#tally-b')){e.preventDefault();const p=document.getElementById('tally-p');tlOpen(p.hidden);return;}
  if(t.closest('#tally-p a')){tlOpen(false);return;}
  if(!t.closest('#tally'))tlOpen(false);},true);
