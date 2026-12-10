@@ -1616,6 +1616,46 @@ section#tour.sec{padding-top:40px}
 .comp-ini{display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,#fff);color:color-mix(in srgb,var(--accent) 80%,#111);font-weight:700;letter-spacing:.02em}
 .av.comp-ini{color:color-mix(in srgb,var(--accent) 75%,#111)!important;background:color-mix(in srgb,var(--accent) 14%,#fff)!important}
 .gc-skav{position:relative}.gc-skav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+
+/* ===== Website tab: static recreation of the example practice website (Desktop / Tablet / Phone) ===== */
+.wsc-static{display:block}.wsc-static .wsc-chat{pointer-events:none}.wsc-static .wsc-launch{pointer-events:none}
+.wsc-static .wsc-chat .cb{overflow:hidden;min-height:0}
+.wsc-static .wsc-input{color:#9CA3AF}.wsc-static .wsc-send{width:32px;height:32px;border-radius:50%;background:var(--wt);color:#fff;display:grid;place-items:center;flex:none}
+.wsc-burger{display:inline-flex;flex-direction:column;gap:4px;margin-left:auto;padding:8px;flex:none}.wsc-burger i{display:block;width:20px;height:2px;border-radius:2px;background:#1E3A5F}
+.wsc-callbtn+.wsc-burger{margin-left:0}
+.wsc-t .wsc-nav{gap:14px;padding:14px 22px}.wsc-t .wsc-callbtn{margin-left:auto}.wsc-t .wsc-logo b{font-size:21px}
+.wsc-t .wsc-hero{height:440px;padding-left:6%}.wsc-t .wsc-copy{max-width:56%}.wsc-t .wsc-h{font-size:34px}.wsc-t .wsc-kick{font-size:16px}
+.wsc-t .wsc-chat{width:258px;right:12px;bottom:70px;max-height:none}.wsc-t .wsc-chat .msg{font-size:12px}.wsc-t .wsc-chat .qr button{font-size:12.5px;padding:8px 10px}.wsc-t .wsc-h1{padding:11px 14px 6px}
+.wsc-t .wsc-launch{right:14px;bottom:10px;width:50px!important;height:50px!important}
+.wsd-tablet,.wsd-phone{display:flex;flex-direction:column;align-items:center;gap:12px}.wsd-tag{align-self:center}
+.wsd-tab{position:relative;width:min(100%,660px);background:#0B0F1A;border-radius:34px;padding:16px;box-shadow:0 40px 80px -30px rgba(16,24,40,.6)}
+.wsd-tab .wsc-win{border-radius:18px;box-shadow:none}.wsd-cam{position:absolute;left:50%;top:6px;width:6px;height:6px;border-radius:50%;background:#2A3142;transform:translateX(-50%)}
+.wsd-ph{position:relative;width:min(100%,320px);height:640px;background:#0B0F1A;border-radius:46px;padding:11px;box-shadow:0 40px 80px -30px rgba(16,24,40,.6)}
+.wsd-ph>.wsc{height:100%}.wsd-ph .wsc-win{height:100%;border-radius:36px;box-shadow:none;display:flex;flex-direction:column}
+.wsd-notch{position:absolute;left:50%;top:18px;width:84px;height:22px;border-radius:14px;background:#0B0F1A;transform:translateX(-50%);z-index:6}
+.wsd-status{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 4px;font-size:12px;color:#111827;background:#fff}
+.wsd-ph .wsc-site{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.wsc-p .wsc-nav{padding:8px 16px 10px;gap:8px}.wsc-p .wsc-logo b{font-size:17px}.wsc-p .wsc-logo small{font-size:8.5px}
+.wsc-p .wsc-hero{height:auto;flex:1;align-items:flex-start;padding:20px 18px 0;background-position:60% center}.wsc-p .wsc-copy{max-width:100%}
+.wsc-p .wsc-kick{font-size:14px}.wsc-p .wsc-h{font-size:27px}.wsc-p .wsc-rule{margin:12px 0}.wsc-p .wsc-cta{font-size:13px;padding:10px 14px}
+.wsd-dim{position:absolute;inset:0;background:rgba(15,23,42,.38);z-index:3;border-radius:36px}
+.wsc-p .wsc-chat.wsc-sheet{left:0;right:0;bottom:0;width:auto;max-height:none;border-radius:20px 20px 0 0;z-index:5;box-shadow:0 -16px 40px -12px rgba(15,23,42,.5)}
+.wsc-p .wsc-sheet .wsc-h1{padding:12px 14px 6px}.wsc-p .wsc-sheet .wsc-lang{padding:2px 0 6px;font-size:11.5px}
+.wsc-p .wsc-sheet .cb{padding:10px 12px;flex:none}.wsc-p .wsc-sheet .msg{font-size:12px;line-height:1.4;padding:8px 10px}
+.wsc-p .wsc-sheet .qr{gap:6px;padding:8px 12px 2px}.wsc-p .wsc-sheet .qr button{font-size:12.5px;padding:8px 10px}
+.wsc-p .wsc-sheet .wsc-in{margin:8px 12px 0;padding:4px 4px 4px 12px}.wsc-p .wsc-sheet .wsc-input{font-size:13px}.wsc-p .wsc-sheet .wsc-send{width:28px;height:28px}
+.wsc-p .wsc-sheet .wsc-pw{padding:6px 0 10px;font-size:10.5px}
+.wsc-p .wsc-launch{display:none}
+@media (max-width:760px){.wsc-d .wsc-nav nav{display:none}.wsc-d .wsc-hero{height:620px}.wsd-tab{padding:10px;border-radius:26px}.wsc-t .wsc-hero{height:470px;padding:24px 16px 0;align-items:flex-start}.wsc-t .wsc-copy{max-width:100%}.wsc-t .wsc-h{font-size:26px}.wsc-t .wsc-chat{width:auto;left:10px;right:10px;bottom:68px}.wsc-t .wsc-callbtn{display:none}.wsc-t .wsc-burger{margin-left:auto}
+ .wsd-tab .wsc-win{border-radius:14px}}
+
+.wsc-d .wsc-hero{height:520px}.wsc-d .wsc-chat{width:300px;bottom:76px}
+.wsc-t .wsc-hero{height:570px}.wsc-t .wsc-chat{width:272px}.wsd-dim{background:rgba(15,23,42,.24)}
+@media (max-width:760px){.wsc-d .wsc-hero{height:660px}.wsc-t .wsc-hero{height:480px}}
+@media (max-width:760px){.wsc-d .wsc-chat,.wsc-t .wsc-chat{width:auto;left:10px;right:10px;bottom:66px}.wsc-t .wsc-hero{height:560px}
+ .wsc-d .wsc-chat .cb,.wsc-t .wsc-chat .cb{padding:8px 12px}.wsc-d .wsc-chat .msg,.wsc-t .wsc-chat .msg{font-size:12px}.wsc-d .wsc-chat .qr button,.wsc-t .wsc-chat .qr button{font-size:12.5px;padding:8px 10px}
+ .wsc-d .wsc-chat .wsc-input,.wsc-t .wsc-chat .wsc-input{font-size:13px}.wsc-d .wsc-launch,.wsc-t .wsc-launch{width:46px!important;height:46px!important;right:12px;bottom:10px}}
+@media (max-width:760px){.wsc-d .wsc-chat .cb,.wsc-t .wsc-chat .cb{max-height:none;overflow:visible}.wsc-d .wsc-chat,.wsc-t .wsc-chat{max-height:none}.wsc-d .wsc-hero{height:760px}.wsc-t .wsc-hero{height:660px}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2053,13 +2093,16 @@ function getChosen(){const nm=docName();const {rt,rvTxt}=myRating();const ph=meP
 
 // practice-website mock with the DearDoc chat widget open in the corner (reference: Southern Smiles screenshot)
 const isDental=()=>P.vkey==='dental';
-const webHero=()=>WEB_HERO[P.vkey]||WEB_HERO.clinic;
+const WEB_HERO_FILE={dental:'assets/web/dental.jpg',medspa:'assets/web/medspa.jpg',chiro:'assets/web/chiro.jpg',pt:'assets/web/chiro.jpg',clinic:'assets/web/clinic.jpg'};
+// hero interior photo by vertical group: dental op, vet clinic, med spa, therapy/psych office, derm exam, chiro (also PT), else a generic medical lobby
+const webHero=()=>WEB_HERO_FILE[P.vkey]||WEB_HERO[P.vkey]||WEB_HERO_FILE.clinic;
 const isBH=()=>P.vkey==='psych'||P.vkey==='mental';   // behavioral health (Psychology, Mental Health): clients, not patients
 const bhW=(a,b)=>isBH()?a:b;
 const webH=()=>isDental()?'Let’s get you smiling!':P.vkey==='vet'?'Happy, healthy pets start here.':isBH()?'You don’t have to do this alone.':P.vkey==='derm'?'Healthy skin starts here.':'Care that fits your life.';
 const vetW=(a,b)=>P.vkey==='vet'?a:b;   // vet wording swap
 const newPt=()=>P.vkey==='vet'||isBH()?'New Client':'New Patient';
-const webServices=()=>isDental()?['General Dentistry','Teeth Whitening','Crowns','Preventive Care','Implants']:C.v.services.slice(0,5);
+const webServices=()=>{const s=C.s;if(s&&s.how==='typed'&&s.svc&&s.svc.length){const o=s.svc.slice(0,3);['Consultations','Follow-up care'].forEach(x=>{if(o.length<5)o.push(x);});return o;}
+  return isDental()?['General Dentistry','Teeth Whitening','Crowns','Preventive Care','Implants']:C.v.services.slice(0,5);};
 const webGreet=()=>{const sv=webServices();return `Hi! 👋\nMy name is Emily and I’m your assistant here at ${chatPractice()}. We offer ${sv.slice(0,-1).join(', ')} and ${sv[sv.length-1]}.`;};
 function webChatMock(){const capw=w=>w.replace(/\b\w/g,m=>m.toUpperCase());
  const q=[['I’d like to schedule an appointment','Schedule Appointment','pri'],['What services do you offer?','Our services',''],['What insurances do you accept?','Insurance questions','']];
@@ -2240,8 +2283,7 @@ const MODULES=[
 {key:'web',addon:'web',def:()=>webAud()?1:0,name:'Website',short:'Built to book appointments',icon:'globe',tabs:()=>(webAud()?['Website Analysis']:[]).concat(['Desktop','Tablet','Phone']),
  head:()=>({t:'Fully Responsive Websites from DearDoc',s:'Create lasting first impressions. Engineered to book appointments. Original, engaging content that adds to your credibility.'}),
  body:(t)=>{if(webAud()){if(t===0)return auditBlock();t--;}return `<div style="display:flex;justify-content:center;align-items:flex-start;min-height:430px;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(15,23,42,.04) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(15,23,42,.04) 40px);border-radius:16px;padding:20px">
-  ${t===0?`<div style="width:100%;max-width:820px">${siteMock(false)}</div>`:t===1?`<div style="width:430px" class="browser"><div style="height:18px;background:#F3F4F7"></div><div class="site-nav"><div class="lg">${viconBox(24,7)}${C.pr}</div><span class="btn" style="font-size:11px;padding:5px 9px">Book</span></div><div class="site-hero" style="background:linear-gradient(120deg,var(--accent),var(--accent2));padding:26px 20px"><h4 style="font-size:23px">${C.hero}</h4><p>${C.heroSub}</p></div><div class="svc" style="grid-template-columns:1fr 1fr">${C.v.services.map(s=>`<div>${esc(s)}</div>`).join('')}</div></div>`
-  :`<div class="phone" style="width:230px;height:430px"><div class="scr"><div style="padding:28px 14px 10px;font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center">${viconBox(22,7)}${C.pr}</div><div style="margin:0 12px;border-radius:14px;padding:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff"><div style="font-size:17px;font-weight:750;line-height:1.15">${C.hero}</div><div style="margin-top:10px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;border-radius:8px;padding:7px;text-align:center">Book now</div></div><div style="padding:12px;display:flex;flex-direction:column;gap:6px">${C.v.services.slice(0,5).map(s=>`<div style="border:1px solid #EEF0F4;border-radius:9px;padding:8px;font-size:11px;font-weight:600">${esc(s)}</div>`).join('')}</div><div style="position:absolute;right:12px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff">${ic('chat',20)}</div></div></div>`}</div>
+  ${t===0?`<div style="width:100%;max-width:980px">${webSiteMock('desktop')}</div>`:t===1?`<div style="width:100%">${webSiteMock('tablet')}</div>`:`<div style="width:100%">${webSiteMock('phone')}</div>`}</div>
   ${webExamples()}
   ${pricebar('',['Custom designed'])}`}},
 {key:'blog',addon:'blog',name:'Blog & SEO Content',short:'Fresh content every month',icon:'doc',
@@ -2913,6 +2955,8 @@ function kolPageHTML(){const pr=C.pr;
  <div id="kol-view">${kolEntryHTML(KOLS[KOL_I])}</div></div>`;}
 // ===== engine =====
 function render(keep){
+  // a different opportunity starts fresh: every Today / With DearDoc toggle (and other tab picks) go back to their defaults
+  {const ok=P.opp||'';if(window._renderOpp!==undefined&&window._renderOpp!==ok)Object.keys(TAB).forEach(k=>delete TAB[k]);window._renderOpp=ok;}
   const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
   document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
@@ -3539,5 +3583,48 @@ async function chatSend(c,text){
 }
 document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[data-chat-form]');if(!f)return;e.preventDefault();
   const i=f.querySelector('input'),v=i.value;if(!v.trim())return;i.value='';chatSend(f.closest('[data-chat]'),v);});
+// ===== Website tab: "Fully Responsive Websites from DearDoc" (Desktop / Tablet / Phone) =====
+// A recreation of the DearDoc example practice website (white header with serif name, full-width interior photo hero, DearDoc chat
+// open on top). Everything follows the pitched specialty: name, subline, tagline, services in Emily's greeting, URL and hero photo.
+// Display-only (the live, clickable chat demo is the "Website Chat" section).
+const WEB_SAMPLE={ortho:'Lakeview Orthodontics',oralsurg:'Summit Oral & Facial Surgery',perio:'Cedar Periodontics',endo:'Harbor Endodontics',peddent:'Little Smiles Pediatric Dentistry',
+ plastic:'Riverstone Plastic Surgery',derm:'Clear Skin Dermatology',medspa:'Glow Aesthetics Med Spa',chiro:'Evergreen Chiropractic',pt:'Summit Physical Therapy',hearing:'Clear Sound Audiology',
+ ophth:'Bright Eyes Ophthalmology',eye:'Lakeside Eye Care',vet:'Riverside Veterinary Clinic',peds:'Little Oaks Pediatrics',urgent:'Main Street Urgent Care',obgyn:'Willow Women’s Health',
+ massage:'Serenity Massage Therapy',iv:'Revive IV Wellness',psychology:'Mindful Path Psychology',psych:'Free Your Mind Psychiatry',therapy:'Harbor Counseling Center',podiatry:'Stepwise Podiatry',
+ acu:'Balance Acupuncture',naturo:'Rooted Naturopathic Clinic',functional:'Cornerstone Functional Medicine',primary:'Maple Family Medicine'};
+const wsCap=w=>String(w||'').replace(/\b\w/g,m=>m.toUpperCase());
+// practice name + URL: the Salesforce / link practice when there is one, otherwise a plausible sample name that has the specialty in it
+function webId(){const given=P.practice&&P.practice!==DEFAULTS.practice||P.opp;let pr=C.pr,site=C.site;
+  if(!given){const s=C.s||{};const nm=WEB_SAMPLE[s.id]||(s.id==='generic'&&s.label?`Lakeview ${wsCap(s.label)}`:'');
+    if(nm){pr=esc(nm);site=nm.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'')+'.com';}}
+  return {pr,site};}
+// the specialist word for the subline / tagline ("Psychiatrist", "Veterinarian"); a typed specialty with no person word gets "Specialist"
+function webSpecialist(){const n=wsCap(C.v.noun||'');return /(ist|ian|or|er|doctor|surgeon|physician|provider|practitioner|nurse|therapist|specialist|spa|care|clinic)$/i.test(n)?n:(n?n+' Specialist':'Specialist');}
+function webGreetFor(pr){const sv=webServices();return `Hi! 👋\nMy name is Emily and I’m your assistant here at ${pr}. We offer ${sv.slice(0,-1).join(', ')} and ${sv[sv.length-1]}.`;}
+const WS_Q=[['Schedule Appointment','pri'],['Our services',''],['Insurance questions','']];
+const wsBtns=()=>`<div class="qr">${WS_Q.map(x=>`<button type="button" tabindex="-1" class="${x[1]}">${x[0]}</button>`).join('')}</div>`;
+const wsHdr=(id)=>`<div class="wsc-h1"><span class="wsc-av"><img class="em-ph" src="assets/emily/emily-avatar.png" width="160" height="160" alt="Emily" decoding="async"></span><span class="wsc-who"><small>CHAT WITH</small>Emily</span><span class="wsc-x" aria-hidden="true">×</span></div><div class="wsc-lang">Chat with us in any language</div>`;
+const wsMsgs=(id)=>`<div class="cb"><div class="msg bot">${esc(webGreetFor(id.pr))}</div></div>`;
+const wsInput=()=>`<div class="wsc-in"><span class="wsc-input">Type a message…</span><span class="wsc-send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg></span></div><div class="wsc-pw">Powered by <b>DearDoc</b></div>`;
+const wsChat=(id,cls)=>`<div class="wsc-chat ${cls||''}" role="img" aria-label="DearDoc chat open on the practice website">${wsHdr(id)}${wsMsgs(id)}${wsBtns()}${wsInput()}</div>`;
+const wsLaunch=()=>`<span class="wsc-launch" aria-hidden="true"><span class="x">×</span></span>`;
+const wsHeroBg=(dir)=>`background-image:linear-gradient(${dir||'90deg'},rgba(10,20,35,.62),rgba(10,20,35,.15) 60%,rgba(10,20,35,0)),url(${webHero()})`;
+const wsNote=()=>`<div class="click-hint" style="margin-top:12px"><i></i>Example website. The live, clickable chat is in the Website Chat section</div>`;
+function webSiteMock(dev){const id=webId(),sp=webSpecialist(),tag=`<span class="tag-illus wsc-tag">Example website</span>`;
+  const kick=`Your Trusted ${C.city} ${esc(sp)}`,sub=`${esc(sp)} · ${C.loc}`;
+  if(dev==='tablet')return `<div class="wsd-tablet"><div class="wsd-tag">${tag}</div><div class="wsd-tab"><div class="wsd-cam"></div><div class="wsc wsc-static open wsc-t"><div class="wsc-win">
+   <div class="wsc-site"><header class="wsc-nav"><div class="wsc-logo"><b>${id.pr}</b><small>${sub}</small></div><span class="wsc-callbtn">${ic('phone',13,2.4)} Call</span><span class="wsc-burger" aria-hidden="true"><i></i><i></i><i></i></span></header>
+   <div class="wsc-hero" style="${wsHeroBg()}"><div class="wsc-copy"><div class="wsc-kick">${kick}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div></div>
+   ${wsChat(id)}${wsLaunch()}</div></div></div></div>`;
+  if(dev==='phone')return `<div class="wsd-phone"><div class="wsd-tag">${tag}</div><div class="wsd-ph"><div class="wsd-notch"></div><div class="wsc wsc-static open wsc-p"><div class="wsc-win">
+   <div class="wsd-status"><b>9:41</b><span></span></div>
+   <div class="wsc-site"><header class="wsc-nav"><div class="wsc-logo"><b>${id.pr}</b><small>${sub}</small></div><span class="wsc-burger" aria-hidden="true"><i></i><i></i><i></i></span></header>
+   <div class="wsc-hero" style="${wsHeroBg('180deg')}"><div class="wsc-copy"><div class="wsc-kick">${kick}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div></div>
+   <div class="wsd-dim"></div>${wsChat(id,'wsc-sheet')}</div></div></div></div>`;
+  return `<div class="wsc wsc-static open wsc-d"><div class="wsc-win"><div class="wsc-bar"><span class="wsc-dots"><i></i><i></i><i></i></span><span class="wsc-url">🔒 ${id.site}</span>${tag}</div>
+   <div class="wsc-site"><header class="wsc-nav"><div class="wsc-logo"><b>${id.pr}</b><small>${sub}</small></div>
+    <nav><span>Services ▾</span><span>About ▾</span><span>${P.vkey==='vet'?'Pet Insurance':'Insurance'}…</span></nav></header>
+   <div class="wsc-hero" style="${wsHeroBg()}"><div class="wsc-copy"><div class="wsc-kick">${kick}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div></div>
+   ${wsChat(id)}${wsLaunch()}</div></div>`;}
 </script>
 </body></html>
