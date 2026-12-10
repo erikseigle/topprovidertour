@@ -1656,6 +1656,17 @@ section#tour.sec{padding-top:40px}
  .wsc-d .wsc-chat .cb,.wsc-t .wsc-chat .cb{padding:8px 12px}.wsc-d .wsc-chat .msg,.wsc-t .wsc-chat .msg{font-size:12px}.wsc-d .wsc-chat .qr button,.wsc-t .wsc-chat .qr button{font-size:12.5px;padding:8px 10px}
  .wsc-d .wsc-chat .wsc-input,.wsc-t .wsc-chat .wsc-input{font-size:13px}.wsc-d .wsc-launch,.wsc-t .wsc-launch{width:46px!important;height:46px!important;right:12px;bottom:10px}}
 @media (max-width:760px){.wsc-d .wsc-chat .cb,.wsc-t .wsc-chat .cb{max-height:none;overflow:visible}.wsc-d .wsc-chat,.wsc-t .wsc-chat{max-height:none}.wsc-d .wsc-hero{height:760px}.wsc-t .wsc-hero{height:660px}}
+/* v70: Website-tab mock chat can be closed (X) and reopened (launcher bubble) */
+.wsc-static .wsc-x,.wsc-static .wsc-launch{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.wsc-static .wsc-x{width:40px;height:40px;margin:-6px -8px -6px auto;font-size:26px}
+.wsc-static .wsc-launch{background:var(--dd-ring)!important;border:0!important;box-shadow:0 10px 24px -8px rgba(16,24,40,.5)!important;z-index:7}
+.wsc-static .wsc-launch .o{display:block!important}.wsc-static.open .wsc-launch .o{display:none!important}
+.wsc-static:not(.open) .wsc-launch .x{display:none}
+.wsc-static:not(.open) .wsc-chat{opacity:0;transform:translateY(16px) scale(.94);pointer-events:none!important}
+.wsc-static:not(.open) .wsc-chat *{pointer-events:none!important}
+.wsc-p .wsc-launch{display:none}.wsc-p:not(.open) .wsc-launch{display:grid;right:16px;bottom:18px;width:52px!important;height:52px!important}
+.wsc-p .wsd-dim{transition:opacity .25s}.wsc-p:not(.open) .wsd-dim{opacity:0;pointer-events:none}
+.wsc-p .wsc-sheet{transform-origin:bottom center}.wsc-p:not(.open) .wsc-sheet{transform:translateY(100%)}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3603,11 +3614,15 @@ function webSpecialist(){const n=wsCap(C.v.noun||'');return /(ist|ian|or|er|doct
 function webGreetFor(pr){const sv=webServices();return `Hi! 👋\nMy name is Emily and I’m your assistant here at ${pr}. We offer ${sv.slice(0,-1).join(', ')} and ${sv[sv.length-1]}.`;}
 const WS_Q=[['Schedule Appointment','pri'],['Our services',''],['Insurance questions','']];
 const wsBtns=()=>`<div class="qr">${WS_Q.map(x=>`<button type="button" tabindex="-1" class="${x[1]}">${x[0]}</button>`).join('')}</div>`;
-const wsHdr=(id)=>`<div class="wsc-h1"><span class="wsc-av"><img class="em-ph" src="assets/emily/emily-avatar.png" width="160" height="160" alt="Emily" decoding="async"></span><span class="wsc-who"><small>CHAT WITH</small>Emily</span><span class="wsc-x" aria-hidden="true">×</span></div><div class="wsc-lang">Chat with us in any language</div>`;
+const wsHdr=(id)=>`<div class="wsc-h1"><span class="wsc-av"><img class="em-ph" src="assets/emily/emily-avatar.png" width="160" height="160" alt="Emily" decoding="async"></span><span class="wsc-who"><small>CHAT WITH</small>Emily</span><button type="button" class="wsc-x" data-wsm-toggle aria-label="Close chat">×</button></div><div class="wsc-lang">Chat with us in any language</div>`;
 const wsMsgs=(id)=>`<div class="cb"><div class="msg bot">${esc(webGreetFor(id.pr))}</div></div>`;
 const wsInput=()=>`<div class="wsc-in"><span class="wsc-input">Type a message…</span><span class="wsc-send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg></span></div><div class="wsc-pw">Powered by <b>DearDoc</b></div>`;
 const wsChat=(id,cls)=>`<div class="wsc-chat ${cls||''}" role="img" aria-label="DearDoc chat open on the practice website">${wsHdr(id)}${wsMsgs(id)}${wsBtns()}${wsInput()}</div>`;
-const wsLaunch=()=>`<span class="wsc-launch" aria-hidden="true"><span class="x">×</span></span>`;
+const wsLaunch=()=>`<button type="button" class="wsc-launch" data-wsm-toggle aria-label="Open or close chat"><svg class="o" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="x">×</span></button>`;
+// X in the chat header and the launcher toggle the mock chat open/closed (pointer + click so taps work on phones); every render starts open
+function wsmToggle(b){const w=b.closest('.wsc-static');if(!w)return;const o=!w.classList.contains('open');w.classList.toggle('open',o);w.classList.toggle('wsm-closed',!o);const l=w.querySelector('.wsc-launch');if(l)l.setAttribute('aria-label',o?'Close chat':'Open chat');}
+let _wsmT=0;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wsm-toggle]');if(!b)return;e.preventDefault();e.stopPropagation();if(Date.now()-_wsmT<450)return;wsmToggle(b);},true);
+document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('[data-wsm-toggle]');if(!b)return;e.preventDefault();_wsmT=Date.now();wsmToggle(b);},{capture:true,passive:false});
 const wsHeroBg=(dir)=>`background-image:linear-gradient(${dir||'90deg'},rgba(10,20,35,.62),rgba(10,20,35,.15) 60%,rgba(10,20,35,0)),url(${webHero()})`;
 const wsNote=()=>`<div class="click-hint" style="margin-top:12px"><i></i>Example website. The live, clickable chat is in the Website Chat section</div>`;
 function webSiteMock(dev){const id=webId(),sp=webSpecialist(),tag=`<span class="tag-illus wsc-tag">Example website</span>`;
@@ -3620,7 +3635,7 @@ function webSiteMock(dev){const id=webId(),sp=webSpecialist(),tag=`<span class="
    <div class="wsd-status"><b>9:41</b><span></span></div>
    <div class="wsc-site"><header class="wsc-nav"><div class="wsc-logo"><b>${id.pr}</b><small>${sub}</small></div><span class="wsc-burger" aria-hidden="true"><i></i><i></i><i></i></span></header>
    <div class="wsc-hero" style="${wsHeroBg('180deg')}"><div class="wsc-copy"><div class="wsc-kick">${kick}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div></div>
-   <div class="wsd-dim"></div>${wsChat(id,'wsc-sheet')}</div></div></div></div>`;
+   <div class="wsd-dim"></div>${wsChat(id,'wsc-sheet')}${wsLaunch()}</div></div></div></div>`;
   return `<div class="wsc wsc-static open wsc-d"><div class="wsc-win"><div class="wsc-bar"><span class="wsc-dots"><i></i><i></i><i></i></span><span class="wsc-url">🔒 ${id.site}</span>${tag}</div>
    <div class="wsc-site"><header class="wsc-nav"><div class="wsc-logo"><b>${id.pr}</b><small>${sub}</small></div>
     <nav><span>Services ▾</span><span>About ▾</span><span>${P.vkey==='vet'?'Pet Insurance':'Insurance'}…</span></nav></header>
