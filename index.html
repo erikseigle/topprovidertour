@@ -1667,6 +1667,9 @@ section#tour.sec{padding-top:40px}
 .wsc-p .wsc-launch{display:none}.wsc-p:not(.open) .wsc-launch{display:grid;right:16px;bottom:18px;width:52px!important;height:52px!important}
 .wsc-p .wsd-dim{transition:opacity .25s}.wsc-p:not(.open) .wsd-dim{opacity:0;pointer-events:none}
 .wsc-p .wsc-sheet{transform-origin:bottom center}.wsc-p:not(.open) .wsc-sheet{transform:translateY(100%)}
+/* v71: closed-state launcher = Emily's photo (round, white ring + soft shadow); open keeps the green X */
+.wsc-static:not(.open) .wsc-launch{background:#E6E7EA url(assets/emily/emily-avatar.png) center 20%/cover no-repeat!important;border:3px solid #fff!important;box-sizing:border-box;box-shadow:0 8px 22px -6px rgba(16,24,40,.55),0 0 0 1px rgba(16,24,40,.08)!important}
+.wsc-static:not(.open) .wsc-launch .o{display:none!important}
 </style></head>
 <body>
 <div id="app"></div>
