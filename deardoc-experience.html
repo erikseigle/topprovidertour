@@ -1950,6 +1950,17 @@ section#tour.sec{padding-top:40px}
 .fb-frame,.dlr-bg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 2%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 2%,#000 96%,transparent);mask-composite:intersect}
 .a11y-vk .a11y-vh{display:flex;gap:4px;margin-bottom:2px}.a11y-vk .a11y-vh .a11y-vt{flex:1;margin:0}.a11y-vk .a11y-vx{max-width:none;flex:none;width:30px;height:auto;font-size:18px;text-transform:none}
 @media(max-width:560px){.a11y-menu{bottom:8px;top:38px}}
+.ytm-v video,.yv-frame video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.ydvs{grid-template-columns:repeat(2,minmax(0,1fr))}.yv-card figcaption small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:var(--mut,#64748b)}
+/* v81 compact Results tab: stats + full laptop image fit one laptop screen */
+.adr-cards{gap:10px;margin:0 0 10px}.adr-c{flex-direction:row;text-align:left;gap:12px;padding:8px 14px;border-radius:12px}
+.adr-ring{width:52px;height:52px;flex:none}.adr-ring b{font-size:14px}.adr-ring circle{stroke-width:7}
+.adr-big{height:auto;flex:none;min-width:84px;display:block}.adr-big b{font-size:32px;line-height:1}
+.adr-t{font-size:14px}
+.adr-chat{display:flex;justify-content:center}.adr-chat .svc-img,.adr-chat img{display:block;max-height:calc(100vh - 520px);min-height:150px;width:auto;max-width:100%;height:auto;object-fit:contain;margin:0 auto}
+@media(max-width:640px){.adr-cards{grid-template-columns:1fr;gap:8px}.adr-c{padding:8px 12px}.adr-chat .svc-img,.adr-chat img{max-height:none;width:100%;min-height:0}}
+.dlr-cp .u{text-decoration:none}.dlr-cp .u .w{text-decoration:underline;text-underline-offset:calc(var(--u)*4);text-decoration-thickness:calc(var(--u)*2)}
+.dlr-cp{box-sizing:border-box;padding:0 calc(var(--u)*6);overflow-wrap:break-word}.dlr-cp p{text-wrap:balance}.dlr .w{display:inline;white-space:normal}
 </style></head>
 <body>
 <div id="app"></div>
@@ -4140,7 +4151,7 @@ const DLR_F={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[77
 function adPhone(){
  const sv=(d,s=28,x='')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" ${x} aria-hidden="true">${d}</svg>`;
  const ph='<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/>';
- const cbtn=(k,lab,ic)=>`<button type="button" class="dlr-cb" data-dk="${k}"><span class="dlr-ci">${ic}</span><span class="dlr-cl">${lab}</span></button>`;
+ const cbtn=(k,lab,ic)=>`<button type="button" class="dlr-cb${k==='mute'?' act':''}" data-dk="${k}" aria-pressed="${k==='mute'}"><span class="dlr-ci">${ic}</span><span class="dlr-cl">${lab}</span></button>`;
  const w=(s,a='',b='')=>{const t=s.split(' ');return t.map((x,i)=>`<span class="w">${i===0?a:''}${x}${i===t.length-1?b:''}</span>`).join(' ');};
  return `<div class="dlr-wrap"><div class="dlr" data-dlr data-ph="incoming" data-kp="0" role="group" aria-label="Interactive AI Auto-Dialer phone demo">
  <img class="dlr-bg" src="assets/services/hd/ad-call-bg-495.webp" alt="" width="495" height="910" draggable="false">
@@ -4163,7 +4174,7 @@ function adPhone(){
 
 (function(){
  const ST=new WeakMap();let AC=null;
- const S=r=>{let s=ST.get(r);if(!s){s={tok:0,iv:0,t0:0,mute:false,voice:true,digits:'',drag:null,ph:'incoming'};ST.set(r,s);}return s;};
+ const S=r=>{let s=ST.get(r);if(!s){s={tok:0,iv:0,t0:0,mute:true,voice:false,digits:'',drag:null,ph:'incoming'};ST.set(r,s);}return s;};
  const q=(r,s)=>r.querySelector(s),qa=(r,s)=>[...r.querySelectorAll(s)];
  function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}return AC;}
  function tone(fs,ms,g){const a=ac();if(!a)return;try{const t=a.currentTime,o=fs.map(f=>{const x=a.createOscillator();x.type='sine';x.frequency.value=f;return x;}),G=a.createGain();G.gain.setValueAtTime(0,t);G.gain.linearRampToValueAtTime(g||.09,t+.01);G.gain.setValueAtTime(g||.09,t+ms/1000-.03);G.gain.linearRampToValueAtTime(0,t+ms/1000);o.forEach(x=>{x.connect(G);x.start(t);x.stop(t+ms/1000+.02);});G.connect(a.destination);}catch(e){}}
@@ -4182,11 +4193,12 @@ function adPhone(){
  function setPh(r,p){r.dataset.ph=p;S(r).ph=p;head(r);}
  function setKp(r,on){r.dataset.kp=on?'1':'0';}
  function startTimer(r){const s=S(r);clearInterval(s.iv);s.t0=Date.now();head(r);s.iv=setInterval(()=>{if(!r.isConnected){clearInterval(s.iv);stopSpeech();s.tok++;return;}head(r);},250);}
- function reset(r){const s=S(r);s.tok++;clearInterval(s.iv);stopSpeech();s.digits='';s.mute=false;s.voice=true;
+ function reset(r){const s=S(r);s.tok++;clearInterval(s.iv);stopSpeech();s.digits='';s.mute=true;s.voice=false;
   qa(r,'.w').forEach(x=>x.classList.remove('on'));r.classList.remove('arr-on');q(r,'[data-dg]').textContent='';q(r,'[data-cs]').textContent='';
-  qa(r,'[data-dk="mute"],[data-dk="spk"]').forEach(b=>b.classList.remove('act'));q(r,'[data-dk="spk"]').classList.add('act');
+  q(r,'[data-dk="spk"]').classList.remove('act');q(r,'[data-dk="mute"]').classList.add('act');
   const kb=q(r,'[data-kb]'),st=q(r,'.dlr-st');kb.style.transition='none';kb.style.transform='';st.style.opacity='';void kb.offsetWidth;kb.style.transition='';
   setKp(r,false);setPh(r,'incoming');hint(r);}
+ function sync(r){const s=S(r);q(r,'[data-dk="mute"]').classList.toggle('act',s.mute);q(r,'[data-dk="spk"]').classList.toggle('act',s.voice);}
  function hint(r){const inc=r.dataset.ph==='incoming',w=r.closest('.dlr-wrap');q(w,'[data-dh]').hidden=!inc;q(w,'.dlr-rp').hidden=inc;}
  async function reveal(r,sel,tok,text){const s=S(r),ws=qa(r,sel+' .w');const dur=ws.length*300;
   const sp=say(r,text,dur+3500);for(const w of ws){if(s.tok!==tok||!r.isConnected)return false;w.classList.add('on');await sleep(300);}
@@ -4222,19 +4234,19 @@ function adPhone(){
   if(k==='end'||k==='replay'){reset(r);}
   else if(k==='kp'){setKp(r,true);}
   else if(k==='hide'){setKp(r,false);}
-  else if(k==='mute'){s.mute=!s.mute;b.classList.toggle('act',s.mute);if(s.mute)stopSpeech();}
-  else if(k==='spk'){s.voice=!s.voice;b.classList.toggle('act',s.voice);if(!s.voice)stopSpeech();}
+  else if(k==='mute'){s.mute=!s.mute;if(s.mute){s.voice=false;stopSpeech();}else s.voice=true;sync(r);}
+  else if(k==='spk'){s.voice=!s.voice;s.mute=!s.voice;if(!s.voice)stopSpeech();sync(r);}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){/* native button click handles keyboard */}});
  addEventListener('hashchange',stopSpeech);addEventListener('pagehide',stopSpeech);
 })();
 // ===== Daily SEO YouTube Videos: example videos, interactive YouTube Studio dashboard (mock data, labeled), zoom, counters =====
-const YT_EX=[{id:'YC-GUvfjCBs',t:'Eye strain symptoms in Brooklyn | Downtown Eyecare on Flatbush Ave',img:'assets/services/yt-ex1.webp',alt:'A woman in a blue sweater in an eyewear shop, with captions'},
- {id:'IBGyGJz2fYI',t:'Anxiety in kids often looks like this | Child psychiatrist in Princeton, NJ',img:'assets/services/yt-ex2.webp',alt:'A woman in a light blue shirt in an office with bookshelves'}];
+const YT_EX=[{id:'YC-GUvfjCBs',src:'assets/services/vid/example-1.mp4',dur:'0:19',t:'Eye strain symptoms in Brooklyn | Downtown Eyecare on Flatbush Ave',img:'assets/services/yt-ex1.webp',alt:'A woman in a blue sweater in an eyewear shop, with captions'},
+ {id:'IBGyGJz2fYI',src:'assets/services/vid/example-2.mp4',dur:'0:20',t:'Anxiety in kids often looks like this | Child psychiatrist in Princeton, NJ',img:'assets/services/yt-ex2.webp',alt:'A woman in a light blue shirt in an office with bookshelves'}];
 const YT_PLAY='<svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.200 0 34 0 34 0S12.800 0 7.500 1.700a8.500 8.500 0 0 0-6 6C0 13 0 24 0 24s0 11 1.500 16.300a8.500 8.500 0 0 0 6 6C12.800 48 34 48 34 48s21.200 0 26.500-1.700a8.500 8.500 0 0 0 6-6C68 35 68 24 68 24s0-11-1.500-16.300z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>';
-function ytEmbed(i){return `<iframe src="https://www.youtube-nocookie.com/embed/${YT_EX[i].id}?autoplay=1&rel=0&modestbranding=1" title="${esc(YT_EX[i].t)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;}
-function ytVideosHTML(){return `<div class="yv"><div class="svc-kick">Example videos</div><div class="svc-h" style="margin-top:8px">Two example YouTube videos</div><p class="svc-p">Click a video to play it right here.</p><div style="margin-top:10px">${illus('Example')}</div>
- <div class="yv-grid">${YT_EX.map((v,i)=>`<figure class="yv-card"><button type="button" class="yv-poster" data-yv="${i}" aria-label="Play: ${esc(v.t)}"><img src="${v.img}" alt="${esc(v.alt)}" width="960" height="540" loading="lazy" decoding="async"><span class="yv-pl">${YT_PLAY}</span></button><figcaption>${esc(v.t)}<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption></figure>`).join('')}</div></div>`;}
+function ytEmbed(i){return `<video src="${YT_EX[i].src}" poster="${YT_EX[i].img}" controls autoplay playsinline preload="auto" aria-label="${esc(YT_EX[i].t)}"></video>`;}
+function ytVideosHTML(){return `<div class="yv"><div class="svc-kick">Example videos</div><div class="svc-h" style="margin-top:8px">Two example YouTube videos</div><p class="svc-p">Click a video to play it right here. No sign-in needed.</p><div style="margin-top:10px">${illus('Example')}</div>
+ <div class="yv-grid">${YT_EX.map((v,i)=>`<figure class="yv-card"><button type="button" class="yv-poster" data-yv="${i}" aria-label="Play: ${esc(v.t)}"><img src="${v.img}" alt="${esc(v.alt)}" width="960" height="540" loading="lazy" decoding="async"><span class="yv-pl">${YT_PLAY}</span></button><figcaption>${esc(v.t)}<small>Example video · ${v.dur}</small></figcaption></figure>`).join('')}</div></div>`;}
 // zoomable illustration
 function ytZoom(img,alt){return `<button type="button" class="yt-zoom" data-zoom="${img}" aria-label="Enlarge: ${esc(alt)}">${simg(img,alt)}<span class="yt-zh">Click to enlarge</span></button>`;}
 function ytModal(html,cls){let m=document.getElementById('ytm');if(m)m.remove();m=document.createElement('div');m.id='ytm';m.className='ytm '+(cls||'');m.innerHTML=`<div class="ytm-box" role="dialog" aria-modal="true"><button type="button" class="ytm-x" data-ytm-x aria-label="Close">×</button>${html}</div>`;document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('in'));const x=m.querySelector('.ytm-x');if(x)x.focus();}
@@ -4242,7 +4254,7 @@ function ytModalClose(){const m=document.getElementById('ytm');if(m)m.remove();}
 // ---------- dashboard ----------
 const YD={view:'dash',metric:'views',range:28,q:'',live:{subs:12412,views:1248,bars:null,t:0},fresh:true,like:{},replied:{}};
 const YD_NAV=[['dash','Dashboard','<path d="M3 3h8v8H3zm10 0h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/>'],['content','Content','<path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/>'],['analytics','Analytics','<path d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/>'],['comments','Comments','<path d="M4 4h16v12H8l-4 4z"/>'],['subtitles','Subtitles','<path d="M3 5h18v14H3zm3 8h4v2H6zm6 0h6v2h-6zM6 9h6v2H6z" fill-rule="evenodd"/>'],['copyright','Copyright','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 0 1 4.500 2l-1.600 1.200A4 4 0 1 0 12 16a4 4 0 0 0 2.900-1.200l1.600 1.200A6 6 0 1 1 12 6z"/>'],['earn','Earn','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15v1h-2v-1H9v-2h4v-1h-2a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2v-1h2v1h2v2h-4v1h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2z"/>'],['custom','Customization','<path d="M4 17.250V21h3.750L18.800 9.950l-3.750-3.750zM20.700 7.040a1 1 0 0 0 0-1.410l-2.340-2.340a1 1 0 0 0-1.410 0l-1.830 1.830 3.750 3.750z"/>'],['audio','Audio library','<path d="M12 3v10.500A4 4 0 1 0 14 17V7h4V3z"/>']];
-const YD_VIDS=[['Meet Our Care Team','4:32','3.8K','245',3800,'#0f766e,#14b8a6'],['First Visit: What to Expect','3:15','6.2K','198',6200,'#1d4ed8,#60a5fa'],['Physical Therapy Tips','4:20','8.9K','276',8900,'#b45309,#fbbf24'],['Patient Wellness Tips','3:48','5.4K','182',5400,'#7c3aed,#c4b5fd']];
+const YD_VIDS=[[YT_EX[0].t,YT_EX[0].dur,'6.2K','198',6200,0],[YT_EX[1].t,YT_EX[1].dur,'8.9K','276',8900,1]];
 const YD_COMM=[['Maria G.','Thank you for explaining this so clearly. I booked a visit after watching!','2 days ago'],['Sample viewer','Is there parking near the office?','3 days ago'],['Sample viewer','Really helpful tips, will share with my family.','5 days ago'],['Sample viewer','Do you see kids too?','1 week ago'],['Sample viewer','Great video, short and to the point.','1 week ago']];
 const ydNum=n=>Math.round(n).toLocaleString('en-US'),ydK=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(n));
 const ydMon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -4269,7 +4281,7 @@ function ydKpis(){const f=YD.range/28,vw=YD_TOT.views*f,wt=YD_TOT.watch*f,sg=YD_
   +ydKpi('w','Watch time (hours)',[wt,'k',ydK(wt)],'<i>↑</i> 198%',`${ydNum(wt)} hours watched, up 198% ${cmp} (example data)`,'watch')
   +ydKpi('g','Subscribers gained',[sg,'n',ydNum(sg)],'<i>↑</i> 241%',`${ydNum(sg)} new subscribers, up 241% ${cmp} (example data)`,'gained');}
 function ydBars(){const L=YD.live;if(!L.bars){L.bars=[...Array(48)].map((_,i)=>Math.round(14+12*Math.sin(i/4.200)+i*.35+((i*37)%11)));}const mx=Math.max(...L.bars);return L.bars.map((b,i)=>`<i style="height:${Math.round(b/mx*100)}%" data-tip="${b} views · ${48-i}h ago"></i>`).join('');}
-function ydThumb(c,dur,sm){return `<span class="ydt${sm?' sm':''}" style="background:linear-gradient(135deg,${c})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg><em>${dur}</em></span>`;}
+function ydThumb(c,dur,sm){return `<span class="ydt${sm?' sm':''} img"><img src="${YT_EX[c].img}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg><em>${dur}</em></span>`;}
 function ydLatest(){return YD_VIDS.map((v,i)=>`<button type="button" class="ydv" data-ydv="${i}" data-tip="Click to play an example video">${ydThumb(v[5],v[1])}<b>${esc(v[0])}</b><span>${v[2]} views <u>↑${v[3]}%</u></span></button>`).join('');}
 function ydTop(){const mx=Math.max(...YD_VIDS.map(v=>v[4]));return [...YD_VIDS].sort((a,b)=>b[4]-a[4]).map((v,i)=>`<button type="button" class="ydr" data-ydv="${YD_VIDS.indexOf(v)}" data-tip="${esc(v[0])}: ${ydNum(v[4])} views (example data)"><span class="ydr-n">${i+1}</span><span class="ydr-t">${esc(v[0])}</span><span class="ydr-b"><i style="width:${Math.round(v[4]/mx*100)}%"></i></span><span class="ydr-v">${v[2]}</span></button>`).join('');}
 function ydCardChart(title){const m=YD.metric;return `<div class="ydcard ydwide"><div class="ydh"><b>${title}</b>${ydRange()}</div><div class="ydsub">${YD_M[m][0]} · last ${YD.range} days · ${ydDate(ydDays(YD.range)[0])} – ${ydDate(ydDays(1)[0])}</div>${ydChart(m,YD.range)}</div>`;}
@@ -4278,8 +4290,8 @@ function ydViewHTML(){const v=YD.view;
  if(v==='dash')return `<h4 class="ydtt">Channel dashboard</h4><div class="ydk-row">${ydKpis()}</div>
   <div class="yd-g2"><div>${ydCardChart('Channel analytics')}</div><div class="ydcard ydlive"><div class="ydh"><b>Realtime</b><span class="ydlv"><i></i>Updating live</span></div><div class="ydrt"><div><b data-live="subs">${ydNum(YD.live.subs)}</b><span>Subscribers</span></div></div><div class="ydrt"><div><b data-live="views">${ydNum(YD.live.views)}</b><span>Views · Last 48 hours</span></div></div><div class="ydbars" data-live="bars">${ydBars()}</div><div class="ydax"><span>48h ago</span><span>Now</span></div></div></div>
   <div class="yd-g2 b"><div class="ydcard"><div class="ydh"><b>Latest videos</b><button type="button" class="ydlink" data-ydnav="content">See all</button></div><div class="ydvs">${ydLatest()}</div></div><div class="ydcard"><div class="ydh"><b>Top videos</b><span class="ydmut">by views</span></div><div class="ydtop">${ydTop()}</div></div></div>`;
- if(v==='content'){const q=YD.q.toLowerCase();const rows=YD_VIDS.map((x,i)=>[x[0],x[1],x[2]+' views',ydThumb(x[5],x[1],1),i]).concat(YT_EX.map((x,i)=>[x.t,'','Example video',`<span class="ydt sm img"><img src="${x.img}" alt="" loading="lazy"><em></em></span>`,'e'+i])).filter(r=>!q||r[0].toLowerCase().includes(q));
-  return `<h4 class="ydtt">Channel content</h4><div class="ydcard">${rows.length?rows.map(r=>`<button type="button" class="ydrow" data-ydv="${String(r[4])[0]==='e'?r[4].slice(1):r[4]%2}">${r[3]}<span class="ydrow-t"><b>${esc(r[0])}</b><small>${r[1]?'Public · '+r[1]:'Public'}</small></span><span class="ydrow-v">${r[2]}</span></button>`).join(''):'<p class="ydmut" style="padding:14px">No videos match “'+esc(YD.q)+'”.</p>'}</div>`;}
+ if(v==='content'){const q=YD.q.toLowerCase();const rows=YD_VIDS.map((x,i)=>[x[0],x[1],x[2]+' views',ydThumb(x[5],x[1],1),i]).filter(r=>!q||r[0].toLowerCase().includes(q));
+  return `<h4 class="ydtt">Channel content</h4><div class="ydcard">${rows.length?rows.map(r=>`<button type="button" class="ydrow" data-ydv="${r[4]}">${r[3]}<span class="ydrow-t"><b>${esc(r[0])}</b><small>${r[1]?'Public · '+r[1]:'Public'}</small></span><span class="ydrow-v">${r[2]}</span></button>`).join(''):'<p class="ydmut" style="padding:14px">No videos match “'+esc(YD.q)+'”.</p>'}</div>`;}
  if(v==='analytics')return `<h4 class="ydtt">Channel analytics</h4><div class="ydtabs" role="tablist">${[['views','Views'],['watch','Watch time'],['subs','Subscribers']].map(a=>`<button type="button" role="tab" aria-selected="${YD.metric===a[0]||(a[0]==='subs'&&YD.metric==='gained')}" class="${YD.metric===a[0]||(a[0]==='subs'&&YD.metric==='gained')?'on':''}" data-ydm="${a[0]}">${a[1]}</button>`).join('')}</div>${ydCardChart('Overview')}<div class="ydk-row" style="margin-top:12px">${ydKpis()}</div>`;
  if(v==='comments')return `<h4 class="ydtt">Channel comments</h4><p class="ydmut" style="margin:0 0 8px">Sample comments, for illustration only.</p><div class="ydcard">${YD_COMM.map((c,i)=>`<div class="ydcm"><span class="ydav">${esc(c[0][0])}</span><div><b>${esc(c[0])}</b> <small>${c[2]}</small><p>${esc(c[1])}</p><div class="ydcma"><button type="button" class="${YD.like[i]?'on':''}" data-ydlike="${i}">${YD.like[i]?'♥':'♡'} ${YD.like[i]?'Liked':'Like'}</button><button type="button" data-ydrep="${i}">Reply</button></div>${YD.replied[i]?'<div class="ydrp">Reply sent (example). Thanks for watching!</div>':''}</div></div>`).join('')}</div>`;
  const info={subtitles:['Subtitles','Add captions so more people can follow along. This is a placeholder panel in the example dashboard.'],copyright:['Copyright','No copyright issues found. (Sample status for this example.)'],earn:['Earn','Monetization settings would appear here. Placeholder panel in the example dashboard.'],custom:['Channel customization','Layout, branding and basic info for '+(C.pr||'the practice')+'’s channel. Placeholder panel in the example dashboard.'],audio:['Audio library','Free music and sound effects for videos. Placeholder panel in the example dashboard.']}[v];
@@ -4301,7 +4313,7 @@ function cntRun(el){const to=+el.dataset.cnt,f=el.dataset.fmt,d=+el.dataset.dur|
 function cntScan(){document.querySelectorAll('[data-cnt]:not(.cnt-on)').forEach(cntRun);}
 let _cs=0;new MutationObserver(()=>{cancelAnimationFrame(_cs);_cs=requestAnimationFrame(cntScan);}).observe(document.documentElement,{childList:true,subtree:true});
 // dialer Results tab
-function adResultsHTML(){return `<div class="adr"><div class="svc-kick">Results</div><div class="adr-cards"><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="r0"/><circle cx="40" cy="40" r="34" class="r1"/></svg><b data-cnt="60" data-fmt="clock" data-dur="1600">0:00</b></span><span class="adr-t">Connect with leads within <u>1 minute</u></span></button><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-big"><b data-cnt="391" data-fmt="pct" data-dur="1400">0%</b></span><span class="adr-t">Convert <u>391% more</u> online leads</span></button></div><div class="bul gp-bul">${chk('Connect with leads within 1 minute')}${chk('Convert 391% more online leads')}</div><div class="adr-chat">${simg('ad-chat','A website chat collecting a new patient’s name and phone number')}</div></div>`;}
+function adResultsHTML(){return `<div class="adr"><div class="adr-cards"><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="r0"/><circle cx="40" cy="40" r="34" class="r1"/></svg><b data-cnt="60" data-fmt="clock" data-dur="1600">0:00</b></span><span class="adr-t">Connect with leads within <u>1 minute</u></span></button><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-big"><b data-cnt="391" data-fmt="pct" data-dur="1400">0%</b></span><span class="adr-t">Convert <u>391% more</u> online leads</span></button></div><div class="adr-chat">${simg('ad-chat','A website chat collecting a new patient’s name and phone number')}</div></div>`;}
 // delegated interactions
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const yv=t.closest('[data-yv]');if(yv){const i=+yv.dataset.yv,po=yv.closest('.yv-card');po.querySelector('.yv-poster').outerHTML=`<div class="yv-frame">${ytEmbed(i)}</div>`;return;}
