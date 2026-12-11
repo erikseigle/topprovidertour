@@ -1998,6 +1998,86 @@ section#tour.sec{padding-top:40px}
 .adr-chat .svc-img,.adr-chat img{width:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;height:auto!important;margin:0}
 .adr-chat .svc-img,.adr-chat img{max-width:986px!important;margin:0 auto!important}
 .adr-chat .svc-img,.adr-chat img{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
+
+/* v86: prospect avatar layers: photo > practice logo > initials (never a stock face) */
+.me-av{position:relative;overflow:hidden;display:grid;place-items:center}
+.me-av>.me-ini{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:750;letter-spacing:.02em;font-size:15px}
+.me-av>.me-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:8%;box-sizing:border-box}
+.me-av>.me-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;background:#E5E7EB}
+.hg-av.me-av .me-ini{font-size:18px}.gc-ph.me-av .me-ini{font-size:26px}.doc-th-g.me-av .me-ini{font-size:20px}.doc-th-sm.me-av .me-ini,.doc-th-dir.me-av .me-ini,.comp-av.me-av .me-ini,.listing .av.me-av .me-ini{font-size:15px}
+
+.phf{display:flex;gap:10px;align-items:flex-start}.phf-prev{width:64px;height:64px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(15,23,42,.1)}.phf-prev .me-ini{font-size:20px}
+.phf-r{flex:1;min-width:0}.phf-b{display:flex;gap:8px;margin-top:6px}.phf-up,#phf-reset{font:600 13px/1 inherit;padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0f172a;cursor:pointer}
+.phf-up input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.phf-up{position:relative}.phf-up:focus-within{outline:2px solid var(--accent)}
+.phf-note{font-size:12px;color:#64748b;margin-top:6px;line-height:1.35}
+/* v86: Bella Dermatology example site (HTML rebuild) inside an iMac frame; sizes in cqw so it scales like the old picture but stays sharp */
+.bm{max-width:986px;margin:0 auto}
+.bm-tag{font-size:13px;color:#64748b;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bm-tag .tag-illus{position:static}
+.bm-mon{container-type:inline-size;position:relative}
+.bm-bezel{background:#0b0b0c;border-radius:2.4cqw 2.4cqw 0 0;padding:3.1cqw 3.1cqw 3.2cqw;box-shadow:inset 0 0 0 .15cqw #2a2a2e}
+.bm-scr{position:relative;aspect-ratio:924/532;background:#fff;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif;color:#1f2937}
+.bm-chin{height:9.4cqw;background:linear-gradient(#e9eaec,#c9ccd1 70%,#b9bcc2);border-radius:0 0 2.4cqw 2.4cqw;display:grid;place-items:center}.bm-chin span{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#9ca0a6;opacity:.6}
+.bm-neck{width:20cqw;height:2.2cqw;margin:0 auto;background:linear-gradient(#a7abb1,#d6d8dc);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.bm-top{height:3.1cqw;background:#5BC8E3;display:flex;align-items:center;gap:.7cqw;padding:0 3cqw;font-size:1.25cqw;color:#0b3a8f}
+.bm-hd{height:8.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3cqw 0 2.6cqw;background:#fff}
+.bm-logo{display:flex;flex-direction:column;line-height:.9;color:#1d2b6b;font-family:Georgia,"Times New Roman",serif}.bm-logo b{font-weight:400;font-size:4.1cqw;letter-spacing:.12em}.bm-logo span{font-size:1.85cqw;letter-spacing:.11em;margin-top:.25cqw}
+.bm-nav{display:flex;gap:2.3cqw;font-size:.95cqw;letter-spacing:.04em;color:#111}
+.bm-hero{position:absolute;left:0;right:0;top:11.3cqw;bottom:0;overflow:hidden;background:#d9dadc}
+.bm-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.bm-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.55) 34%,rgba(255,255,255,0) 58%);z-index:1}
+.bm-copy{position:absolute;z-index:2;left:7cqw;top:50%;transform:translateY(-50%);width:44cqw;text-align:center}
+.bm-copy h4{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:3.6cqw;letter-spacing:.02em;color:#111;line-height:1.05}
+.bm-copy p{margin:1.3cqw 0 2.4cqw;font-weight:700;font-size:1.45cqw;color:#111}
+.bm-cta{display:inline-block;background:#F5C518;color:#3b2f00;font-size:1.05cqw;letter-spacing:.05em;padding:1.1cqw 2.2cqw;border-radius:.25cqw}
+.bm-arr{position:absolute;z-index:2;top:50%;transform:translateY(-50%);font-size:3.4cqw;color:rgba(55,65,81,.75);line-height:1}.bm-arr.l{left:1.3cqw}.bm-arr.r{right:1.3cqw}
+.bm-testi{position:absolute;z-index:3;left:1.5cqw;bottom:1.3cqw;background:#2563eb;color:#fff;font-weight:700;font-size:1.15cqw;padding:.7cqw 1.4cqw;border-radius:.6cqw;display:flex;gap:.5cqw;align-items:center}
+.bm-chat{position:absolute;z-index:4;right:1.4cqw;top:3.6cqw;bottom:.9cqw;width:36cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.8cqw;pointer-events:none}
+.bm-chat>*{pointer-events:auto}
+.bm-chat .cb{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:1.1cqw;padding:.6cqw .6cqw .6cqw 3.4cqw;max-height:100%;scrollbar-width:thin}
+.bm-chat .msg{max-width:84%;font-size:1.32cqw;line-height:1.38;padding:1.1cqw 1.4cqw;border-radius:1cqw;box-shadow:0 .3cqw 1.2cqw rgba(15,23,42,.14);position:relative}
+.bm-chat .msg.bot{align-self:flex-start;background:#fff;color:#1f2937}
+.bm-chat .msg.bot::before{content:"";position:absolute;left:-3.2cqw;top:-.4cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#1d2b6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6'/%3E%3C/svg%3E") center/62% no-repeat}
+.bm-chat .msg.me{align-self:flex-end;background:#0B2545;color:#fff}
+.bm-chat .typing{align-self:flex-start;background:#fff;border-radius:1cqw;padding:1.1cqw 1.4cqw;display:flex;gap:.45cqw;box-shadow:0 .3cqw 1.2cqw rgba(15,23,42,.14)}
+.bm-chat .typing i{width:.7cqw;height:.7cqw;border-radius:50%;background:#94a3b8;animation:bmT 1s infinite}.bm-chat .typing i:nth-child(2){animation-delay:.15s}.bm-chat .typing i:nth-child(3){animation-delay:.3s}
+@keyframes bmT{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-.3cqw)}}
+.bm-in{display:flex;align-items:center;background:#fff;border-radius:99px;padding:.6cqw .6cqw .6cqw 2cqw;box-shadow:0 .4cqw 1.6cqw rgba(15,23,42,.2);margin-left:2.4cqw}
+.bm-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1.45cqw;color:#111;padding:.6cqw 0}
+.bm-in input:disabled{color:#94a3b8}
+.bm-in button{width:3.4cqw;height:3.4cqw;border-radius:50%;border:0;background:#0B2545;display:grid;place-items:center;cursor:pointer;flex:none}
+.bm-in:focus-within{box-shadow:0 0 0 .25cqw #5BC8E3,0 .4cqw 1.6cqw rgba(15,23,42,.2)}
+.bm-pulse{animation:bmP 1.8s ease-out 4}
+@keyframes bmP{0%{box-shadow:0 0 0 0 rgba(91,200,227,.85),0 .4cqw 1.6cqw rgba(15,23,42,.2)}100%{box-shadow:0 0 0 1.6cqw rgba(91,200,227,0),0 .4cqw 1.6cqw rgba(15,23,42,.2)}}
+.bm-pw{align-self:flex-end;display:flex;align-items:center;gap:.6cqw;background:#fff;border-radius:99px;padding:.4cqw .6cqw;font-size:1cqw;color:#111;box-shadow:0 .2cqw .8cqw rgba(15,23,42,.15)}
+.bm-pw b{background:#0B2545;color:#fff;border-radius:99px;padding:.35cqw 1cqw;font-weight:600}.bm-pw i{font-style:normal;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#f87171;color:#fff;display:grid;place-items:center}
+.bm-av{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#1d2b6b;display:grid;place-items:center}
+.bm-dial{align-self:stretch;display:flex;gap:1cqw;align-items:flex-start;background:#ecfdf5;border:.12cqw solid #10b981;border-radius:1cqw;padding:1.1cqw 1.3cqw;font-size:1.25cqw;color:#065f46}
+.bm-dial b{display:block;font-size:1.4cqw}.bm-dial small{display:block;font-size:1.15cqw;margin-top:.3cqw}.bm-cd{font-variant-numeric:tabular-nums;font-weight:700}
+.bm-ring{font-size:2cqw;animation:bmR 1s ease-in-out infinite}@keyframes bmR{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.bm-go{all:unset;cursor:pointer;margin-top:.7cqw;display:inline-block;font-weight:700;color:#047857;text-decoration:underline;font-size:1.2cqw}
+.bm-ctl{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.bm-replay{font:600 13px/1 inherit;padding:9px 14px;border-radius:99px;border:1px solid var(--line,#e2e8f0);background:#fff;cursor:pointer;color:#0f172a}.bm-replay:hover{border-color:var(--accent)}
+.bm-note{font-size:12px;color:#94a3b8}
+@media (max-width:760px){
+ .bm-scr{aspect-ratio:auto;display:flex;flex-direction:column}
+ .bm-top{height:auto;padding:5px 10px;font-size:11px}
+ .bm-hd{height:auto;padding:8px 10px}.bm-logo b{font-size:22px}.bm-logo span{font-size:10px}.bm-nav{display:none}
+ .bm-hero{position:relative;top:auto;height:150px;flex:none}
+ .bm-copy{left:4%;width:60%}.bm-copy h4{font-size:16px}.bm-copy p{font-size:9.5px;margin:5px 0 8px}.bm-cta{font-size:8px;padding:5px 8px}.bm-arr{display:none}
+ .bm-testi{font-size:9px;padding:3px 7px;left:6px;bottom:6px}
+ .bm-chat{position:relative;inset:auto;width:auto;padding:10px 8px 8px;background:#f1f5f9;gap:8px;pointer-events:auto}
+ .bm-chat .cb{height:230px;max-height:none;padding:4px 4px 4px 30px;gap:8px}
+ .bm-chat .msg{font-size:13px;padding:8px 10px;border-radius:10px}.bm-chat .msg.bot::before{left:-28px;width:22px;height:22px;top:-2px}
+ .bm-chat .typing{padding:9px 11px;border-radius:10px;gap:4px}.bm-chat .typing i{width:6px;height:6px}
+ .bm-in{margin-left:0;padding:4px 4px 4px 12px}.bm-in input{font-size:16px;padding:6px 0}.bm-in button{width:34px;height:34px}
+ .bm-pw{font-size:10px;gap:5px;padding:3px 5px}.bm-pw b{padding:3px 8px}.bm-pw i{width:16px;height:16px}.bm-av{width:16px;height:16px}
+ .bm-dial{font-size:12px;padding:9px 10px;gap:8px;border-radius:10px}.bm-dial b{font-size:13px}.bm-dial small{font-size:11.5px}.bm-ring{font-size:18px}.bm-go{font-size:12.5px;margin-top:5px}
+ .bm-in:focus-within{box-shadow:0 0 0 2px #5BC8E3}
+ @keyframes bmP{0%{box-shadow:0 0 0 0 rgba(91,200,227,.85)}100%{box-shadow:0 0 0 12px rgba(91,200,227,0)}}
+}
+.adr-chat .bm-hero img{height:100%!important;width:100%!important;max-width:none!important;margin:0!important}
+@media (max-width:760px){#settings .phf-r input{font-size:16px}}
+#settings .phf-up,#settings #phf-reset{text-transform:none;letter-spacing:0;color:#0f172a;font-size:13px;font-weight:600;margin:0;display:inline-flex;align-items:center;height:34px;padding:0 12px;opacity:1;width:auto;background:#fff;border:1px solid #CBD5E1;border-radius:8px}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2172,7 +2252,7 @@ function resolveVertical(v,spec){
   if(/physical therap|physio|sports|rehab|orthoped|occupational|\bpt\b/.test(s))return'pt';
   return'generic';
 }
-const DEFAULTS={practice:'Bright Smile Dental',doctor:'',photo:'',vertical:'',vcustom:'',specialty:'',city:'Austin',state:'TX',website:'',rep:'',rating:'',reviews:'',audit:'',addons:'rep,blog,web,mca,rr,hgn,emr,ada,seo,gp,yt,ad,esm,cc'};
+const DEFAULTS={practice:'Bright Smile Dental',doctor:'',photo:'',logo:'',vertical:'',vcustom:'',specialty:'',city:'Austin',state:'TX',website:'',rep:'',rating:'',reviews:'',audit:'',addons:'rep,blog,web,mca,rr,hgn,emr,ada,seo,gp,yt,ad,esm,cc'};
 let P={};
 function readParams(){
   const q=new URLSearchParams(location.search);P={};
@@ -2339,7 +2419,7 @@ function specList(){const s=C.s||specResolve();const own=safePhoto(P.photo);cons
   const take=c=>{const L=left[c.g];if(!L.length)return false;if(c.real){const k=L.indexOf(c.real);if(k<0)return false;L.splice(k,1);c.ph=c.real;}else c.ph=L.shift();return true;};
   const out=[];for(const c of cand){if(out.length===3)break;if(take(c))out.push(c);}
   for(const c of cand){if(out.length===3)break;if(!out.includes(c)){const g=left.m.length?'m':'f';c.ph=left[g].shift();out.push(c);}}
-  const mePh=own||HG_PHOTOS[resv||left.m[0]||left.f[0]]||'';
+  const mePh=own; // v86: never a stock headshot for the prospect (logo / initials layers instead)
   _spListKey=key;_spList={out,mePh};return _spList;}
 function mePhoto(){return specList().mePh;}
 // competitor i for the current specialty; ratings/counts/distances come from the existing mock rows
@@ -2381,14 +2461,14 @@ function siteMock(h,openId){return `<div class="browser">${openId?`<button class
 function compP(i){return specComp(i);}
 const compAv=(d,sz)=>d.photo?`<div class="av comp-av" style="width:${sz}px;height:${sz}px"><img src="${d.photo}" alt="${esc(d.doc)}"></div>`:`<div class="av comp-av comp-ini" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.36)}px" aria-hidden="true">${esc(initials(d.n.replace(/^Dr\.\s*/,'').replace(/,.*$/,'')))}</div>`;
 // doctor photo thumbnail (photo field from Salesforce lookup / website search / manual); initials fallback if missing or broken
-const docThumb=(cls)=>{const ph=mePhoto();const alt=esc(docName().replace(/<[^>]+>/g,''));return `<div class="doc-th ${cls||''}" aria-hidden="${ph?'false':'true'}"><span class="doc-th-ini">${C.ini}</span>${ph?`<img src="${esc(ph)}" alt="${alt}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;};
+const docThumb=(cls)=>`<div class="doc-th me-av ${cls||''}">${meLayers(docName().replace(/<[^>]+>/g,''))}</div>`;
 function dirMock(platform,featured,openId){
   const P2={webmd:['#0B3B6E','<span class="wm" style="color:#fff;font-style:italic;font-family:Georgia,serif">WebMD</span> <span style="font-weight:500;opacity:.8;font-size:12px">Care</span>',`${vetW('www.webmd.com','doctor.webmd.com')}/results?q=${encodeURIComponent(C.v.noun)}&city=${encodeURIComponent(P.city||'')}`],
    hg:['#1B2F7A','<span class="wm" style="color:#fff">♥ healthgrades</span>',`healthgrades.com/${C.v.noun.replace(/ /g,'-')}-directory/${(P.city||'').toLowerCase().replace(/ /g,'-')}`],
    mnt:['#0E7490','<span class="wm" style="color:#fff;font-family:Georgia,serif;letter-spacing:.04em">MEDICAL NEWS TODAY</span>',`medicalnewstoday.com/find-care/${C.v.noun.replace(/ /g,'-')}`]}[platform];
   let oi=0;const other=()=>{const d=compP(oi++);return `<div class="listing comp">${compAv(d,46)}<div style="flex:1;min-width:0"><div class="nm">${esc(d.doc)}</div><div class="meta">${esc(d.sp)}</div><div class="meta"><span class="stars">${stars(5)}</span> <b style="color:#111">${d.r}</b> (${d.cnt} reviews)</div><div class="meta">${d.mi} mi · ${C.loc}</div></div><button class="btn ghost" data-vp style="align-self:center">View profile</button></div>`;};
   const me=featured?`<div class="listing feat feat-gold"><div class="feat-ph"><span class="badge-rec badge-gold">Recommended</span>${docThumb('doc-th-dir')}</div><div style="flex:1"><div class="nm" style="font-size:16px">${C.pr}</div><div class="meta">${C.doc?C.doc+' · ':''}${esc(C.s.label)}</div><div class="meta dir-rt"><span class="stars">${stars(5)}</span> <b>${esc(myRating().rt)}</b> <span>(${esc(myRating().rvTxt)} reviews)</span></div><div class="meta">${esc(((C.s&&C.s.how==='typed'&&C.s.svc)||C.v.services).slice(0,3).join(' · '))}</div><div class="meta" style="margin-top:4px"><span class="verified">${ic('shield',13,2.2)} Verified</span> &nbsp; ${C.loc}</div></div><div style="display:flex;flex-direction:column;gap:6px;align-self:center"><button class="btn" data-open="${openId||'chat-d'}" data-mode="bubble">Chat now</button><span class="btn ghost">Book</span></div></div>`
-   :`<div class="listing">${compAv({photo:mePhoto(),doc:C.pr.replace(/<[^>]+>/g,''),n:C.pr},46)}<div style="flex:1"><div class="nm">${C.pr}</div><div class="meta">${esc(C.s.label)} · ${C.loc}</div><div class="meta">No online booking · No chat</div></div><span class="btn ghost" style="align-self:center">View profile</span></div>`;
+   :`<div class="listing"><div class="av comp-av me-av" style="width:46px;height:46px">${meLayers(C.pr.replace(/<[^>]+>/g,''))}</div><div style="flex:1"><div class="nm">${C.pr}</div><div class="meta">${esc(C.s.label)} · ${C.loc}</div><div class="meta">No online booking · No chat</div></div><span class="btn ghost" style="align-self:center">View profile</span></div>`;
   return `<div class="browser"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 ${esc(P2[2])}</div></div><div class="dir-head" style="background:${P2[0]}">${P2[1]}</div>
    <div class="dir-title" style="font-size:15px">${esc(C.v.nouns)} near ${C.loc}${featured?' <span class="pill" style="float:right;font-size:11px;padding:3px 9px">Recommended results</span>':''}</div>
    ${featured?me+other()+other()+other():other()+other()+me+other()}</div>`;
@@ -2435,7 +2515,7 @@ function getChosen(){const nm=docName();const {rt,rvTxt}=myRating();const ph=meP
     <div class="gc-search"><span class="gc-in"><b>${esc(C.v.nouns)}</b> near ${C.loc}</span><span class="gc-in sm"></span><span class="gc-go">${ic('search',13,2.6)}</span></div>
     <div class="gc-main"><div class="gc-side">${[60,80,50,70,40].map(w=>`<i style="width:${w}%"></i>`).join('')}</div>
      <div class="gc-list"><div class="gc-h">Recommended ${esc(C.v.noun)}</div><div class="gc-slot"></div>${sk()}${sk()}${sk()}</div></div></div>
-   <div class="gc-card"><div class="gc-ph">${HG_SIL}${ph?`<img src="${esc(ph)}" alt="${esc(nm.replace(/<[^>]+>/g,''))}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
+   <div class="gc-card"><div class="gc-ph me-av">${meLayers(nm.replace(/<[^>]+>/g,''))}</div>
     <div class="gc-ci"><div class="gc-nm">${nm}</div><div class="gc-pr">${P.doctor?C.pr+' · ':''}${esc(C.v.label)} · ${C.loc}</div>
      <div class="gc-rt"><b>${esc(rt)}</b><span class="gc-st">★★★★★</span><span class="gc-cnt">(${esc(rvTxt)})</span><span class="gc-lr">Leave a Review</span></div></div>
     <div class="gc-acts"><span class="gc-book">${ic('cal',13,2.4)} Book appointment</span><span class="gc-call">${ic('phone',13,2.4)} Call office</span></div></div>
@@ -2541,12 +2621,20 @@ const HG_CK=`<svg class="hg-ck" viewBox="0 0 16 16" aria-hidden="true"><circle c
 const hgStars=n=>`<span class="hg-stars">${'★'.repeat(5)}</span>`;
 const docName=()=>{const d=(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');return d?`Dr. ${esc(d)}${C.v.cred?', '+esc(C.v.cred):''}`:C.pr;};
 const HG_SIL=`<svg class="hg-sil" viewBox="0 0 58 66" aria-hidden="true"><rect width="58" height="66" fill="#E5E7EB"/><circle cx="29" cy="25" r="11" fill="#9CA3AF"/><path d="M7 66c1.5-14 10.5-22 22-22s20.5 8 22 22z" fill="#9CA3AF"/></svg>`;
-const safePhoto=u=>{u=(u||'').trim();return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';};
+const safePhoto=u=>{u=(u||'').trim();if(/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<90000)return u;return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';};
+// v86: the prospect's own avatar never uses a stock or other person's face. Layers (top wins, a failed image removes itself):
+// doctor photo (Salesforce / practice website / the rep's Doctor photo field) -> practice logo -> initials on the brand colour.
+const meIni=()=>{const d=String(P.doctor||'').replace(/\(.*?\)/g,' ').split(',')[0].replace(/^\s*dr\.?\s+/i,'').trim();
+  if(d){const w=d.split(/\s+/).filter(x=>x&&!/^(md|do|dds|dmd|dc|np|pa|phd|od|dpm|dvm|lac|jr|sr|ii|iii)\.?$/i.test(x));if(w.length)return esc(((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase());}
+  return C.ini||'';};
+const meLogo=()=>safePhoto(P.logo);
+const meLayers=(alt,photo)=>{const ph=photo===undefined?safePhoto(P.photo):photo,lg=meLogo();
+  return `<span class="me-ini" aria-hidden="true">${meIni()}</span>${lg?`<img class="me-logo" src="${esc(lg)}" alt="${esc(C.pr?String(C.pr).replace(/<[^>]+>/g,''):'')} logo" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${ph?`<img class="me-ph" src="${esc(ph)}" alt="${esc(alt||'')}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}`;};
 const hgPhoto=(src,alt)=>`<div class="hg-av">${HG_SIL}${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
 // compact Healthgrades rows (same density as the Google example): photo · name/credential · stars · specialty · distance/city · buttons
-function hgRow({me,rec,photo,alt,name,sp,rt,cnt,loc}){
+function hgRow({me,rec,photo,alt,name,sp,rt,cnt,loc}){const av=me?`<div class="hg-av me-av">${meLayers(alt)}</div>`:hgPhoto(photo,alt);
   return `<div class="hg-card hg-rowc${me?' me':''}${rec?' rec':''}">${rec?'<span class="hg-rec">RECOMMENDED</span>':''}
-   ${hgPhoto(photo,alt)}<div class="hg-info"><a class="hg-nm">${name}</a><div class="hg-sp">${sp}</div>
+   ${av}<div class="hg-info"><a class="hg-nm">${name}</a><div class="hg-sp">${sp}</div>
    <div class="hg-rt">${hgStars()} <b>${esc(rt)}</b> <a>(${esc(cnt)} ratings)</a></div><div class="hg-ad"><span class="hg-pin">●</span>${loc}</div></div>
    <div class="hg-btns"><span class="hg-vp">View Profile</span>${rec?`<button class="hg-cn" data-open="chat-m" data-mode="bubble">Chat Now</button>`:''}</div></div>`;}
 function hgCard(i,me,after){
@@ -3605,7 +3693,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
 });
 // settings
-const FIELDS=[['practice','Practice name'],['doctor','Doctor / contact'],['photo','Doctor photo URL (optional)'],['city','City'],['state','State'],['website','Website'],['audit','Website audit link (Insites)'],['rep','Rep name'],['rating','Star rating (default 4.9)'],['reviews','Review count (default 104)']];
+const FIELDS=[['practice','Practice name'],['doctor','Doctor / contact'],['photo','Doctor photo'],['logo','Practice logo'],['city','City'],['state','State'],['website','Website'],['audit','Website audit link (Insites)'],['rep','Rep name'],['rating','Star rating (default 4.9)'],['reviews','Review count (default 104)']];
 function buildSettings(){
   const el=document.getElementById('settings');
   el.innerHTML=`<h4>Personalize this page <button class="close" onclick="toggleSettings()">×</button></h4>
@@ -3614,7 +3702,7 @@ function buildSettings(){
   <label for="f-opp">Opportunity link (Salesforce)</label><input id="f-opp" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste the Salesforce opportunity link" value="${P.opp?esc(oppUrl(P.opp)):''}"><div class="opp-hint" id="opp-hint">${oppHint(P.opp?{id:P.opp}:null,'')}</div>
   <div class="sf-box" id="sf-box">${sfBoxHtml()}</div>
   <label for="f-vkey">Specialty / vertical</label>${vcHTML()}
-  ${FIELDS.map(([k,l])=>(k==='city'||k==='rating'?'<div class="two"><div>':k==='state'||k==='reviews'?'<div>':'')+`<label>${l}</label><input id="f-${k}" value="${esc(P[k]===DEFAULTS[k]&&!['practice','city','state'].includes(k)?'':P[k])}" placeholder="${k==='photo'?'https://… headshot image':k==='website'?'e.g. brightsmile.com':k==='audit'?'https://app.insites.com/… (optional)':k==='rating'?'e.g. 4.9':k==='reviews'?'e.g. 104':''}">`+(k==='city'||k==='rating'?'</div>':k==='state'||k==='reviews'?'</div></div>':'')).join('')}
+  ${FIELDS.map(([k,l])=>k==='logo'?`<input id="f-logo" type="hidden" value="${esc(P.logo||'')}">`:k==='photo'?phFieldHTML():(k==='city'||k==='rating'?'<div class="two"><div>':k==='state'||k==='reviews'?'<div>':'')+`<label>${l}</label><input id="f-${k}" value="${esc(P[k]===DEFAULTS[k]&&!['practice','city','state'].includes(k)?'':P[k])}" placeholder="${k==='photo'?'https://… headshot image':k==='website'?'e.g. brightsmile.com':k==='audit'?'https://app.insites.com/… (optional)':k==='rating'?'e.g. 4.9':k==='reviews'?'e.g. 104':''}">`+(k==='city'||k==='rating'?'</div>':k==='state'||k==='reviews'?'</div></div>':'')).join('')}
   <label>Optional modules</label><div class="checks">${[['rep','Reputation'],['blog','Blog'],['web','Website'],['mca','Missed Call AI'],['rr','AI Review Removal'],['hgn','Healthgrades Network'],['emr','EMR Integrations'],['ada','ADA Compliance'],['seo','Premium SEO'],['gp','Daily Google Posts'],['yt','Daily SEO YouTube Videos'],['ad','AI Auto-Dialer'],['esm','Elite Social Media Management'],['cc','CareCredit Integration']].map(([k,n])=>`<label><input type="checkbox" data-addon="${k}" ${P.addonSet.has(k)?'checked':''}>${n}</label>`).join('')}</div>
   <div class="actions"><button onclick="copyLink()">Copy personalized link</button><button class="sec" onclick="resetDeck()">Reset</button></div>
   <div class="sub" style="margin-top:14px">Specialty from Salesforce: <b>${esc(P.specialty||'—')}</b></div>`;
@@ -3695,6 +3783,22 @@ addEventListener('DOMContentLoaded',()=>{readParams();
 document.addEventListener('submit',e=>{const f=e.target.closest('.dd-in');if(!f)return;e.preventDefault();const i=f.querySelector('input');const v=i.value.trim();if(!v)return;i.value='';runChat(f.closest('[data-chat]'),v);});
 // v85: a link to Daily SEO YouTube Videos while already on it still resets to the On Google tab
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#/included/daily-seo-youtube-videos"]');if(a&&window._route==='yt'){delete TAB.yt;closeIncMenu();renderPanel('yt');scrollTo(0,0);}});
+
+// v86: Doctor photo field: paste an image URL or upload a file (shrunk to a 192px JPEG so it fits in the link), preview, reset.
+function phFieldHTML(){const v=P.photo===DEFAULTS.photo?'':(P.photo||'');
+ return `<label for="f-photo">Doctor photo</label><div class="phf"><div class="phf-prev me-av" id="phf-prev">${meLayers('Doctor photo preview',safePhoto(v))}</div>
+  <div class="phf-r"><input id="f-photo" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste an image URL, or upload" value="${esc(v)}">
+  <div class="phf-b"><label class="phf-up">Upload photo<input id="f-photo-file" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="phf-reset">Reset</button></div>
+  <div class="phf-note" id="phf-note">${phNote(v)}</div></div></div>`;}
+function phNote(v){return !v?'No photo: the practice logo or initials are shown (never a stock face).':/^data:/.test(v)?'Uploaded photo (saved in the personalized link).':safePhoto(v)?(SF_PHOTO&&v===SF_PHOTO?'Photo from Salesforce / the practice website.':'Photo from this link.'):'That isn’t an https image link.';}
+function phPaint(){const i=document.getElementById('f-photo'),p=document.getElementById('phf-prev'),n=document.getElementById('phf-note');if(!i||!p)return;const v=i.value.trim();p.innerHTML=meLayers('Doctor photo preview',safePhoto(v));if(n)n.textContent=phNote(v);}
+function phShrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+  const s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=Math.max(0,(im.height-s)*0.22);x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(im,sx,sy,s,s,0,0,S,S);ok(c.toDataURL('image/jpeg',0.82));};im.src=r.result;};r.readAsDataURL(file);});}
+document.addEventListener('input',e=>{if(e.target.id==='f-photo')phPaint();});
+document.addEventListener('change',async e=>{if(e.target.id!=='f-photo-file')return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const d=await phShrink(f);const i=document.getElementById('f-photo');i.value=d;i.classList.remove('sf-filled');applySettings();phPaint();}catch(err){const n=document.getElementById('phf-note');if(n)n.textContent='Couldn’t read that image. Try a JPG or PNG.';}e.target.value='';});
+document.addEventListener('click',e=>{if(e.target.id!=='phf-reset')return;const i=document.getElementById('f-photo');if(!i)return;i.value=SF_PHOTO||'';i.classList.toggle('sf-filled',!!SF_PHOTO);applySettings();phPaint();});
+{const _aS=applySettings;applySettings=function(){_aS();try{phPaint();}catch(e){}};}
 // ===== Product tally: reps tick the FCA products they're proposing; a badge counts them =====
 // State lives only in this browser (localStorage), keyed by the opportunity Id (or the practice when no opp is loaded),
 // so a refresh keeps it and reps never share it. No server state.
@@ -3895,7 +3999,7 @@ const LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbyUKrkApJ2wupiZjTw4o
 const SF_ST={alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE','district of columbia':'DC',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI','south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY','puerto rico':'PR'};
 // Extra Business_Category__c values (beyond SF_MAP in part3) that fit a deck vertical
 Object.assign(SF_MAP,{'Orthopedic Clinics':'pt','Occupational Therapy':'pt','Massage Therapy':'functional'});
-let SF={st:'idle',msg:'',oppId:'',oppName:'',seq:0,timer:0,ctl:null},SF_LOAD_OPP='';
+let SF_PHOTO=null;let SF={st:'idle',msg:'',oppId:'',oppName:'',seq:0,timer:0,ctl:null},SF_LOAD_OPP='';
 const sfReady=()=>/^https:\/\//.test(LOOKUP_URL);
 // Plain GET, no custom headers (so the browser sends no preflight); Apps Script answers with a redirect that fetch follows.
 async function sfLookup(id){
@@ -3924,7 +4028,8 @@ function sfMap(d){const g=k=>d[k]==null?'':String(d[k]).trim();
   const photo=pic&&!/(^|\.)(salesforce|force)\.com$/i.test((()=>{try{return new URL(pic).hostname}catch(e){return 'force.com'}})())?pic:'';
   const au=d.audit&&typeof d.audit==='object'?d.audit:{};   // v4 lookup only; v3 responses have no audit
   const rt=parseFloat(g('rating')),rc=parseFloat(g('reviews'));
-  return {practice:g('practice'),doctor:g('doctor'),photo,
+  const lp=(g('logo').match(/^https:\/\/[^\s"'<>]+$/)||[''])[0];
+  return {practice:g('practice'),doctor:g('doctor'),photo,logo:lp,
     specialty:spec,vertical:spec?(SF_MAP[spec]||'generic'):'',
     city:g('city'),state:st,
     website:g('website').replace(/^https?:\/\//i,'').replace(/\/+$/,''),
@@ -3951,7 +4056,7 @@ async function sfFill(id){if(!id)return;const my=++SF.seq;SF.oppId=id;
   if(SF.ctl)try{SF.ctl.abort()}catch(e){}
   sfSet('busy','Pulling from Salesforce\u2026');
   try{const d=await sfLookup(id);if(my!==SF.seq)return;
-    const m=sfMap(d);sfApply(m,id===SF_LOAD_OPP);SF.oppName=d.oppName||'';
+    const m=sfMap(d);SF_PHOTO=m.photo||'';sfApply(m,id===SF_LOAD_OPP);SF.oppName=d.oppName||'';
     sfSet('ok','Filled from Salesforce \u2713'+(d.photoSource==='website'&&m.photo?' \u00b7 photo from the practice website':''));}
   catch(e){if(my===SF.seq)sfErr(e);}}
 // Customized link saved before the audit link existed: quietly fill only what is still empty (mainly the audit link).
@@ -4359,7 +4464,7 @@ function cntRun(el){const to=+el.dataset.cnt,f=el.dataset.fmt,d=+el.dataset.dur|
 function cntScan(){document.querySelectorAll('[data-cnt]:not(.cnt-on)').forEach(cntRun);}
 let _cs=0;new MutationObserver(()=>{cancelAnimationFrame(_cs);_cs=requestAnimationFrame(cntScan);}).observe(document.documentElement,{childList:true,subtree:true});
 // dialer Results tab
-function adResultsHTML(){return `<div class="adr"><div class="adr-cards"><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="r0"/><circle cx="40" cy="40" r="34" class="r1"/></svg><b data-cnt="60" data-fmt="clock" data-dur="1600">0:00</b></span><span class="adr-t">Connect with leads within <u>1 minute</u></span></button><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-big"><b data-cnt="391" data-fmt="pct" data-dur="1400">0%</b></span><span class="adr-t">Convert <u>391% more</u> online leads</span></button></div><div class="adr-chat">${simg('ad-mon','A website chat collecting a new patient’s name and phone number')}</div></div>`;}
+function adResultsHTML(){return `<div class="adr"><div class="adr-cards"><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="r0"/><circle cx="40" cy="40" r="34" class="r1"/></svg><b data-cnt="60" data-fmt="clock" data-dur="1600">0:00</b></span><span class="adr-t">Connect with leads within <u>1 minute</u></span></button><button type="button" class="adr-c" data-adr="replay" aria-label="Replay the counters"><span class="adr-big"><b data-cnt="391" data-fmt="pct" data-dur="1400">0%</b></span><span class="adr-t">Convert <u>391% more</u> online leads</span></button></div><div class="adr-chat">${bellaMock()}</div></div>`;}
 // delegated interactions
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const yv=t.closest('[data-yv]');if(yv){const i=+yv.dataset.yv,po=yv.closest('.yv-card');po.querySelector('.yv-poster').outerHTML=`<div class="yv-frame">${ytEmbed(i)}</div>`;return;}
@@ -4495,6 +4600,61 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;cons
  const pt=t.closest('[data-yg-ptab]');if(pt){const i=pt.dataset.ygPtab;pt.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===pt));r.querySelectorAll('[data-ygp-b]').forEach(p=>p.hidden=p.dataset.ygpB!==i);return;}
  const jp=t.closest('[data-yg-jump]');if(jp){const i=jp.dataset.ygJump;jp.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===jp));const s=r.querySelector(`[data-yg-sec="${i}"]`),sc=r.querySelector('.yg-scroll');if(s&&sc)sc.scrollTo({top:s.offsetTop-8,behavior:'smooth'});return;}
 });
+// ===== v86: Auto-Dialer Results: crisp HTML rebuild of DearDoc's example practice site (Bella Dermatology) inside an iMac frame,
+// with an interactive DearDoc chat (name -> phone -> confirmation -> dialer cue). Bubbles/typing use the shared addMsg/typing helpers.
+// Hero photo: Pexels photo 6543619 by Polina (pexels.com) (Pexels License, free to use), cropped. Phone numbers are placeholders.
+const BM_AV='<span class="bm-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>';
+function bellaMock(){return `<div class="bm" data-bm>
+ <div class="bm-tag"><span class="tag-illus">Example website</span> Bella Dermatology is DearDoc’s example practice. Try the chat: type a name, then a phone number.</div>
+ <div class="bm-mon"><div class="bm-bezel"><div class="bm-scr">
+  <div class="bm-top"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><u>(555) 010-4477</u></div>
+  <div class="bm-hd"><div class="bm-logo"><b>BELLA</b><span>DERMATOLOGY</span></div><nav class="bm-nav"><span>HOME</span><span>SERVICES ▾</span><span>RESOURCES ▾</span><span>ABOUT ▾</span><span>PATIENT PORTAL</span></nav></div>
+  <div class="bm-hero"><picture><img src="assets/services/hd/bella-hero-1600.webp" srcset="assets/services/hd/bella-hero-900.webp 900w, assets/services/hd/bella-hero-1600.webp 1600w, assets/services/hd/bella-hero-2000.webp 2000w" sizes="(max-width:760px) 94vw, 986px" alt="Smiling woman with skincare cream (stock photo)" loading="lazy" decoding="async"></picture>
+   <span class="bm-arr l" aria-hidden="true">‹</span><span class="bm-arr r" aria-hidden="true">›</span>
+   <div class="bm-copy"><h4>BELLA DERMATOLOGY</h4><p>Your skin represents you. Let it look it’s best.</p><span class="bm-cta">SCHEDULE APPOINTMENT</span></div>
+   <span class="bm-testi"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>Testimonials</span>
+  </div>
+  <div class="bm-chat" data-bmchat aria-label="Example DearDoc chat on Bella Dermatology's website">
+   <div class="cb" aria-live="polite"></div>
+   <form class="bm-in" data-bmform onsubmit="return false"><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Type your answer" placeholder="Type your name…"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></form>
+   <div class="bm-pw"><span>‹</span>${BM_AV}<b>Powered by DearDoc</b><i aria-hidden="true">×</i></div>
+  </div>
+ </div></div><div class="bm-chin"><span></span></div><div class="bm-neck"></div></div>
+ <div class="bm-ctl"><button type="button" class="bm-replay" data-bmreplay>↺ Replay chat</button><span class="bm-note">Example conversation · numbers shown are placeholders</span></div>
+</div>`;}
+const BM={};
+function bmFmt(d){d=d.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:'';}
+function bmLive(d){d=d.replace(/\D/g,'').slice(0,11);if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length<4)return d;if(d.length<7)return `(${d.slice(0,3)}) ${d.slice(3)}`;return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6,10)}`;}
+function bmCap(n){return n.replace(/\s+/g,' ').trim().split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ').slice(0,40);}
+function bmInit(c){if(!c)return;c._gen=(c._gen||0)+1;clearInterval(c._cd);c.dataset.step='name';c.dataset.busy='';
+  const cb=c.querySelector('.cb');cb.innerHTML='';
+  addMsg(c,'bot','Great 😊 I’m more than happy to help you with that. Just need to collect a few things from you to get started. It’ll only take a second…');
+  addMsg(c,'bot','First off, may I have your name please?');
+  const i=c.querySelector('input');i.value='';i.disabled=false;i.type='text';i.removeAttribute('inputmode');i.placeholder='Type your name…';i.setAttribute('aria-label','Your name');
+  c.querySelector('.bm-in').classList.add('bm-pulse');cb.scrollTop=0;}
+async function bmSend(c,raw){const st=c.dataset.step,i=c.querySelector('input'),g=c._gen,alive=()=>c._gen===g&&c.isConnected;let t=String(raw||'').trim();if(!t||c.dataset.busy)return;
+  c.querySelector('.bm-in').classList.remove('bm-pulse');c.dataset.busy='1';i.value='';
+  try{
+  if(st==='name'){const nm=bmCap(t.replace(/[^\p{L}\p{M}' .-]/gu,''));
+    addMsg(c,'me',t.slice(0,40));
+    if(!nm){await typing(c,700);if(!alive())return;addMsg(c,'bot','Sorry, I didn’t catch that. What’s your name?');return;}
+    c._nm=nm;await typing(c,800);if(!alive())return;addMsg(c,'bot',`Hey ${nm}!`);
+    await typing(c,1100);if(!alive())return;addMsg(c,'bot',`In order for us to reach you to confirm your appointment, what’s your best phone number ${nm}?`);
+    c.dataset.step='phone';i.type='tel';i.setAttribute('inputmode','tel');i.placeholder='(555) 012-3456';i.setAttribute('aria-label','Your phone number');return;}
+  if(st==='phone'){const f=bmFmt(t);addMsg(c,'me',f||t.slice(0,20));
+    if(!f){await typing(c,700);if(!alive())return;addMsg(c,'bot','Hmm, that doesn’t look like a full phone number. Could you check it? (10 digits, e.g. (555) 012-3456)');return;}
+    await typing(c,900);if(!alive())return;
+    addMsg(c,'bot',`Thanks ${c._nm}! The Bella Dermatology team will call you at ${f} in just a moment to confirm your appointment.`);
+    c.dataset.step='done';i.disabled=true;i.placeholder='Chat complete · Replay to retry';
+    const cb=c.querySelector('.cb'),s=document.createElement('div');s.className='bm-dial';
+    s.innerHTML=`<span class="bm-ring" aria-hidden="true">📞</span><div><b>Calling the office now…</b><small>DearDoc’s AI Auto-Dialer connects the office to ${esc(c._nm)} within <span class="bm-cd">1:00</span></small><button type="button" class="bm-go" data-tabto="ad:0">See the call →</button></div>`;
+    cb.appendChild(s);cb.scrollTop=cb.scrollHeight;let left=60;const cd=s.querySelector('.bm-cd');
+    c._cd=setInterval(()=>{if(!alive()){clearInterval(c._cd);return;}left--;cd.textContent=`0:${String(Math.max(0,left)).padStart(2,'0')}`;if(left<=0){clearInterval(c._cd);s.querySelector('b').textContent='The office is calling '+c._nm+' now';}},1000);}
+  }finally{if(alive())c.dataset.busy='';}}
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[data-bmform]');if(!f)return;e.preventDefault();e.stopPropagation();const c=f.closest('[data-bmchat]');bmSend(c,f.querySelector('input').value);},true);
+document.addEventListener('input',e=>{const i=e.target;if(!i.closest||!i.closest('form[data-bmform]'))return;const c=i.closest('[data-bmchat]');i.closest('.bm-in').classList.remove('bm-pulse');if(c.dataset.step==='phone'){const v=bmLive(i.value);if(v!==i.value)i.value=v;}});
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-bmreplay]');if(!r)return;bmInit(r.closest('[data-bm]').querySelector('[data-bmchat]'));});
+new MutationObserver(()=>{document.querySelectorAll('[data-bmchat]:not([data-step])').forEach(bmInit);}).observe(document.documentElement,{childList:true,subtree:true});
 // ===== Website tab: "Fully Responsive Websites from DearDoc" (Desktop / Tablet / Phone) =====
 // A recreation of the DearDoc example practice website (white header with serif name, full-width interior photo hero, DearDoc chat
 // open on top). Everything follows the pitched specialty: name, subline, tagline, services in Emily's greeting, URL and hero photo.
