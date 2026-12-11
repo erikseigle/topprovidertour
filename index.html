@@ -2200,6 +2200,7 @@ function pluralPro(n){n=String(n).trim();const t=n.toLowerCase();
   if(/ surgery$/i.test(n)||/^surgery$/i.test(n))return n.replace(/surgery$/i,'Surgeons');
   if(/ology$/i.test(n))return n.replace(/ology$/i,'ologists');
   if(/(ist|ian|on|or|er|doctor|physician|provider|practitioner|therapist)$/i.test(n))return n+'s';
+  if(/(spa|clinic|center|studio|practice)$/i.test(n))return n+'s';
   if(/s$/i.test(n)&&!/(ics|ss)$/i.test(n))return n;
   return n+' providers';}
 function genericFor(spec){
@@ -2311,10 +2312,16 @@ function specResolve(){const txt=String(P.vcustom||P.specialty||'').trim();const
   let how=s?'typed':'';
   if(!s&&SPEC_BY_V[P.vkey]){s=SPECS.find(x=>x.id===SPEC_BY_V[P.vkey]);how='vertical';}
   if(!s){const g=genericFor(txt);s={id:'generic',noun:g.noun,nouns:g.nouns,label:txt||'Healthcare',cred:'',pool:GENERIC_POOL,generic:true};how=txt?'generic-typed':'generic';}
+  // v85: a custom specialty typed in the panel (not a list label) drives every vertical-facing label in the search/directory mockups;
+  // the fallback vertical still supplies images and copy. Credentials are kept only when the typed text matched that specialty.
+  const cust=String(P.vcustom||'').trim();
+  if(cust&&P.vkey!=='generic'&&!Object.values(V).some(v=>v.label.toLowerCase()===cust.toLowerCase())){const g=genericFor(cust);const keep=how==='typed';
+    const base=s.real?HG_PEOPLE.map(b=>[b.n,b.cred||'']):(s.pool||GENERIC_POOL);
+    s=Object.assign({},s,{label:cust,noun:g.noun,nouns:g.nouns,cred:keep?s.cred:'',real:false,custom:true,pool:base.map(e=>[e[0],keep?(e[1]||''):'',cust])});how='custom';}
   _specKey=key;_spec=Object.assign({},s,{how,src:txt});return _spec;}
 function specApply(){const s=specResolve();C.s=s;
   // only refine wording when the exact specialty was recognized (or typed); the vertical's own defaults stay otherwise
-  if(s.how==='typed'){const v=Object.assign({},C.v,{noun:s.noun,nouns:s.nouns,search:s.noun+' near me',cred:s.cred});C.v=v;
+  if(s.how==='typed'||s.how==='custom'){const v=Object.assign({},C.v,{noun:s.noun,nouns:s.nouns,search:s.noun+' near me',cred:s.cred});C.v=v;
     C.search=esc(`${v.search} in ${P.city||'your city'}`);}}
 // ---- default headshots (the deck's existing Healthgrades-slide photos), matched by gender, no repeats per list ----
 const SP_FN=new Set('priya elena nadia amanda laura claire megan julia hannah sarah victoria leila rachel monica ashley brianna nicole jasmine alyssa melissa natalie imani lauren sofia aisha mei emily rebecca anna jennifer katie tanya grace michelle olivia kelsey rosa amira dana erin stephanie lily mira jessica kristen lisa tara angela heather sheena jill mary patricia linda barbara elizabeth susan karen nancy betty margaret sandra kimberly donna carol amy kathleen shirley cynthia deborah janet catherine maria christine samantha debra kelly diane joanna allison andrea alicia christina courtney erica holly kate kristin lindsay meredith molly morgan paige shannon tiffany vanessa wendy yvonne zoe chloe ava mia isabella sophia madison abigail ella hailey jenna kayla kristy leah lori marissa naomi nina renee robin sabrina tracy valerie whitney gina jacqueline jane joan julie kathryn lynn marie melanie pamela sara sharon teresa theresa tina caroline denise beth anne ann ellen carla cristina fatima gabriela isabel ingrid leslie lucia mariana natasha noor olga ruth simone sonia stacy suzanne veronica victoria'.split(' '));
@@ -2326,7 +2333,7 @@ const SP_REAL_G={ragan:'m',allen:'f',fleming:'m',denson:'f'};
 let _spListKey=null,_spList=null;
 // the 3 competitor rows + the photo for the practice (its own photo if it has one, else the headshot left over)
 function specList(){const s=C.s||specResolve();const own=safePhoto(P.photo);const pg=own?'':spGender(P.doctor);
-  const key=s.id+'|'+(s.pool?s.pool.map(e=>e[0]).join():'')+'|'+pg+'|'+(own?1:0);if(key===_spListKey)return _spList;
+  const key=s.id+'|'+(s.how||'')+'|'+(s.label||'')+'|'+(s.pool?s.pool.map(e=>e.join('/')).join():'')+'|'+pg+'|'+(own?1:0);if(key===_spListKey)return _spList;
   const cand=s.real?HG_PEOPLE.map(b=>({b,n:b.n,g:SP_REAL_G[b.ph],real:b.ph})):s.pool.map(e=>({e,n:e[0],g:spGender(e[0])||'m'}));
   const left={m:SP_PH.m.slice(),f:SP_PH.f.slice()};const resv=pg?left[pg].shift():null;
   const take=c=>{const L=left[c.g];if(!L.length)return false;if(c.real){const k=L.indexOf(c.real);if(k<0)return false;L.splice(k,1);c.ph=c.real;}else c.ph=L.shift();return true;};
@@ -2572,7 +2579,7 @@ function hgMock(after){
   <div class="hg-top"><span class="hg-burger"><i></i><i></i><i></i></span><img class="hg-logo" src="${LOGOS.hgc.src}" alt="healthgrades">
    <div class="hg-fields"><div><small>Search</small>${esc(C.v.noun)}</div><div><small>Location</small>${C.loc}</div><span class="hg-go">${ic('search',14,2.4)}</span></div>
    <div class="hg-acct"><span>Healthgrades for Professionals</span><span>Account · Sign In</span></div></div>
-  <div class="hg-ban"><small>Results for</small><b>${esc(cap(C.v.noun))} near ${C.loc}</b></div>
+  <div class="hg-ban"><small>Results for</small><b>${esc(C.s&&C.s.custom?C.s.label:cap(C.v.noun))} near ${C.loc}</b></div>
   <div class="hg-body"><div class="hg-list">${list.join('')}</div>${hgMap()}<div class="hg-scrim"></div>${after?hgChat():''}</div></div>`;}
 // real DearDoc-built client websites (links open in a new tab)
 const WEB_EX=[['Apex Dentistry','apexdentistryva.com','https://apexdentistryva.com/'],['Green Hills Plastic Surgery','greenhillsplasticsurgery.com','https://greenhillsplasticsurgery.com/'],['Boise Hears','boisehears.com','https://boisehears.com/']];
@@ -2738,7 +2745,7 @@ const HG_NONUS=new Set('AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' ')); // 
 function hgSearch(){
   const city=String(P.city||'').trim(),st=String(P.state||'').trim().toUpperCase();
   if(!city||HG_NONUS.has(st)||P.vkey==='vet')return null;
-  const id=C.s&&C.s.id;let t=Object.prototype.hasOwnProperty.call(HG_TERM,id)?HG_TERM[id]:undefined;
+  const id=C.s&&C.s.id;let t=C.s&&C.s.custom?[C.s.label,C.s.nouns]:undefined;if(t===undefined)t=Object.prototype.hasOwnProperty.call(HG_TERM,id)?HG_TERM[id]:undefined;
   if(t===undefined&&HG_V[P.vkey])t=HG_TERM[HG_V[P.vkey]];
   if(t===undefined){const typed=String(P.vcustom||P.specialty||'').trim();t=typed?[typed,typed]:null;}
   if(!t)return null;
@@ -3496,7 +3503,7 @@ document.addEventListener('keydown',e=>{const dd=document.getElementById('kol-dd
 function render(keep){
   // a different opportunity starts fresh: every Today / With DearDoc toggle (and other tab picks) go back to their defaults
   {const ok=P.opp||'';if(window._renderOpp!==undefined&&window._renderOpp!==ok)Object.keys(TAB).forEach(k=>delete TAB[k]);window._renderOpp=ok;}
-  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
+  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();if(pk==='yt'&&window._route!=='yt')delete TAB.yt; /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
   document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
   `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}
@@ -3582,7 +3589,7 @@ document.addEventListener('click',e=>{
   const sg=t.closest('[data-seg] button');if(sg){TAB[sg.parentNode.dataset.seg]=+sg.dataset.tab;renderPanel(modOf(sg));return;}
   const fl=t.closest('[data-flip] button');if(fl){TAB[fl.parentNode.dataset.flip]=+fl.dataset.v;renderPanel(modOf(fl));return;}
   const tt=t.closest('[data-tabto]');if(tt){const [k,i]=tt.dataset.tabto.split(':');openMod(k,+i);const el=document.getElementById('mod-'+k);if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'});return;}
-  const gt=t.closest('[data-goto]');if(gt){e.stopPropagation();openMod(gt.dataset.goto,null,true);return;}
+  const gt=t.closest('[data-goto]');if(gt){e.stopPropagation();openMod(gt.dataset.goto,gt.dataset.goto==='yt'?0:null,true);return;}
   const rg=t.closest('[data-rfgo]');if(rg){const r=rg.closest('.rf');if(r)r.dataset.rf=rg.dataset.rfgo;return;}
   const vp=t.closest('[data-vp]');if(vp){e.preventDefault();toast('Example listing for this demo');return;}
   const op=t.closest('[data-open]');if(op){openChat(op.dataset.open,op.dataset.mode||'auto');return;}
@@ -3686,6 +3693,8 @@ addEventListener('DOMContentLoaded',()=>{readParams();
 
 // typed message in the DearDoc chat input
 document.addEventListener('submit',e=>{const f=e.target.closest('.dd-in');if(!f)return;e.preventDefault();const i=f.querySelector('input');const v=i.value.trim();if(!v)return;i.value='';runChat(f.closest('[data-chat]'),v);});
+// v85: a link to Daily SEO YouTube Videos while already on it still resets to the On Google tab
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#/included/daily-seo-youtube-videos"]');if(a&&window._route==='yt'){delete TAB.yt;closeIncMenu();renderPanel('yt');scrollTo(0,0);}});
 // ===== Product tally: reps tick the FCA products they're proposing; a badge counts them =====
 // State lives only in this browser (localStorage), keyed by the opportunity Id (or the practice when no opp is loaded),
 // so a refresh keeps it and reps never share it. No server state.
