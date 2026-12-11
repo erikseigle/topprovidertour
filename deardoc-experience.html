@@ -2078,6 +2078,16 @@ section#tour.sec{padding-top:40px}
 .adr-chat .bm-hero img{height:100%!important;width:100%!important;max-width:none!important;margin:0!important}
 @media (max-width:760px){#settings .phf-r input{font-size:16px}}
 #settings .phf-up,#settings #phf-reset{text-transform:none;letter-spacing:0;color:#0f172a;font-size:13px;font-weight:600;margin:0;display:inline-flex;align-items:center;height:34px;padding:0 12px;opacity:1;width:auto;background:#fff;border:1px solid #CBD5E1;border-radius:8px}
+/* v87: previews for sites that block automated checks */
+.ins-scr-fb .ins-fb-av{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-bottom:3px;flex:none}
+.ins-scr-fb .ins-fb-av i{font-style:normal;font-weight:750;font-size:12px}
+.ins-scr-fb .ins-fb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;background:#e5e7eb}
+.ins-scr-fb .ins-fb-av.lg img{object-fit:contain;background:#fff;padding:12%;box-sizing:border-box}
+.ins-scr-fb em{font-style:normal;font-size:8.5px;opacity:.75;margin-top:2px}
+.ins-ph .ins-scr-fb .ins-fb-av{width:22px;height:22px}.ins-ph .ins-scr-fb .ins-fb-av i{font-size:8px}
+.ins img[data-ins-own]{opacity:1}
+.ins-msg .ins-set{font:inherit;font-weight:700;font-size:13px;min-height:36px;padding:7px 14px;border-radius:8px;border:1px solid #cfd3d9;background:#fff;color:#1f2933;cursor:pointer;margin-top:4px}
+.ins-msg .ins-set:hover{background:#f3f4f6}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3062,13 +3072,14 @@ document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-hgq-
 // ===== DearDoc website audit (Premium SEO > Website Audit), laid out like the Insites audit report =====
 // Facts come from the Apps Script lookup: GET LOOKUP_URL?audit=<website>[&fresh=1] (v5 facts, v6 adds the Insites-style checks).
 // Every value is a real measurement (scan, Salesforce fields on the deck) or "Unable to determine". Nothing is estimated or copied from Insites.
+const AU_BLOCKED=[401,403,406,429,451,503,520,521,522,523,524,525,526,527,530];   // answers that mean 'a bot wall', not 'site down'
 const AUD={};   // host -> {st:'busy'|'ok'|'down'|'pending'|'fail', d}
 const audHost=()=>P.siteGiven?String(P.website||'').toLowerCase().replace(/^https?:\/\//,'').replace(/[\/?#].*$/,''):'';
 function audRun(host,force){if(!host||!sfReady())return;const c=AUD[host];if(c&&!force&&c.st!=='fail')return;const prev=c&&c.st==='ok'?c:null;AUD[host]={st:'busy',prev};
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),70000);
   fetch(LOOKUP_URL+(LOOKUP_URL.indexOf('?')<0?'?':'&')+'audit='+encodeURIComponent(host)+(force?'&fresh=1':''),{method:'GET',redirect:'follow',credentials:'omit',cache:'no-store',signal:ctl.signal})
    .then(r=>r.json()).then(j=>{
-     if(j&&j.ok&&j.data&&typeof j.data==='object')AUD[host]=j.data.reachable?{st:'ok',d:audClean(j.data)}:{st:'down',d:{status:+j.data.status||0}};
+     if(j&&j.ok&&j.data&&typeof j.data==='object')AUD[host]=j.data.reachable?{st:'ok',d:audClean(j.data)}:{st:'down',d:{status:+j.data.status||0,blocked:j.data.error==='blocked'||AU_BLOCKED.indexOf(+j.data.status)>=0}};
      else if(j&&j.error==='rate_limited'&&prev)AUD[host]=prev;
      else AUD[host]={st:j&&j.error==='bad_id'?'pending':'fail'};   // bad_id = the lookup is still v4 (no audit mode yet)
    }).catch(()=>{AUD[host]=prev||{st:'fail'};}).finally(()=>{clearTimeout(tm);audRefresh();});}
@@ -3087,6 +3098,9 @@ function audClean(d){const num=v=>{v=Number(v);return isFinite(v)&&v>=0?v:0},nul
   ['httpToHttps','sslValid','robotsBlocksAll','sitemapFound'].forEach(k=>o[k]=tri(d[k]));
   o.title=str(d.title);o.metaDescription=str(d.metaDescription,400);o.viewport=str(d.viewport,120);o.lang=str(d.lang,20);o.h1=str(d.h1,140);
   o.phoneLast4=str(d.phoneLast4,4).replace(/\D/g,'');o.schemaTypes=arr(d.schemaTypes);o.social=arr(d.social);o.widgets=arr(d.widgets);o.scanned=str(d.scanned,40);
+  if(d.https==null)o.https=null;   // v9: unknown (e.g. only a cached copy was readable)
+  o.src=str(d.src,20);o.blocked=!!o.src;o.htmlRead=d.htmlRead!==false;o.archivedAt=Date.parse(d.archivedAt)||0;
+  const shot=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v||'')&&v.length<100000?v:'';o.shotM=shot(d.shotMobile);o.shotD=shot(d.shotDesktop);
   o.finalUrl=/^https?:\/\/[a-z0-9.-]+(\/|$)/i.test(str(d.finalUrl))?str(d.finalUrl):'';
   ['analytics','vendor','adTags','chatWidgets','reviewWidgets'].forEach(k=>o[k]=d[k]===undefined?null:arr(d[k]));
   const sm=u=>/^https:\/\/(www\.|m\.)?(facebook|instagram)\.com\/[A-Za-z0-9.\-_\/]+$/i.test(str(u,120))?str(u,120):'';o.facebookUrl=sm(d.facebookUrl);o.instagramUrl=sm(d.instagramUrl);
@@ -3121,7 +3135,7 @@ const AU_SECTIONS=[
   ['Broken links',2,d=>d.linksChecked?{s:d.brokenLinks?'f':'p',v:d.brokenLinks?`${d.brokenLinks} broken`:'None detected',sub:`(${d.linksChecked} links checked)`,det:'Same-site links on the homepage, checked one by one.'}:AU_U()],
   ['Images',1,d=>d.largeImages==null?AU_U():{s:d.largeImages===0?'p':d.largeImages<=2?'w':'f',v:d.largeImages?`${d.largeImages} oversized`:'Optimized',det:d.largeImages?'Images over 300 KB slow the page down.':'No homepage image over 300 KB.'}],
   ['Analytics',1,d=>d.analytics==null?AU_U():d.analytics.length?{s:'p',v:d.analytics.slice(0,2).join(', '),det:'Detected: '+d.analytics.join(', ')}:{s:'f',v:'None detected',det:'No analytics tag in the homepage or its first-party scripts.'}],
-  ['SSL encryption',3,d=>!d.https?{s:'f',v:'Not secure',det:'The site loads without HTTPS.'}:(d.mixedContent||d.httpToHttps===false||d.sslValid===false)?{s:'w',v:'SSL issues',det:[d.mixedContent?`${d.mixedContent} insecure files`:'',d.httpToHttps===false?'http:// does not redirect to https://':''].filter(Boolean).join(' · ')}:{s:'p',v:'Secure',det:'Valid certificate'+(d.httpToHttps?', http:// redirects to https://':'')+'.'}],
+  ['SSL encryption',3,d=>d.https==null?AU_U():!d.https?{s:'f',v:'Not secure',det:'The site loads without HTTPS.'}:(d.mixedContent||d.httpToHttps===false||d.sslValid===false)?{s:'w',v:'SSL issues',det:[d.mixedContent?`${d.mixedContent} insecure files`:'',d.httpToHttps===false?'http:// does not redirect to https://':''].filter(Boolean).join(' · ')}:{s:'p',v:'Secure',det:'Valid certificate'+(d.httpToHttps?', http:// redirects to https://':'')+'.'}],
   ['Web Vitals check',2,d=>d.psi&&d.psi.lcpMs!=null?(()=>{const ok=d.psi.lcpMs<=2500&&(d.psi.cls==null||d.psi.cls<=.1)&&(d.psi.tbtMs==null||d.psi.tbtMs<=200);return {s:ok?'p':'f',v:ok?'Passed':'Failed',det:`LCP ${(d.psi.lcpMs/1000).toFixed(1)}s`+(d.psi.cls!=null?` · CLS ${d.psi.cls}`:'')};})():AU_U('','Needs the PageSpeed Insights key on the audit engine.')],
   ['404 page',1,d=>!d.notFound?AU_U():d.notFound==='ok'?{s:'p',v:'Detected',det:'Unknown addresses return a proper 404.'}:{s:'w',v:d.notFound==='soft'?'Not detected':d.notFound==='redirect'?'Redirects':'Error',det:d.notFound==='soft'?'Unknown addresses return a normal page (soft 404).':d.notFound==='redirect'?'Unknown addresses redirect instead of showing a 404 page.':'Unknown addresses return a server error.'}],
   ['Page errors',1,d=>d.resourceErrors==null?AU_U():{s:d.resourceErrors?'f':'p',v:d.resourceErrors?`${d.resourceErrors} errors found`:'No errors found',det:'Scripts, styles and images on the homepage that fail to load.'}],
@@ -3158,9 +3172,13 @@ const AU_SECTIONS=[
   ['Facebook ads',0,d=>d.facebookUrl||d.social.indexOf('facebook')>=0?AU_U('','Needs the Meta Ad Library.'):{s:'u',v:'Facebook page not detected',det:'No Facebook page is linked from the website.'}]]},
  {name:'Live Engagement',rows:[
   ['Live chat',2,d=>{const w=d.chatWidgets||[];return w.length?{s:'p',v:'Detected',sub:`(${w.slice(0,2).join(', ')})`,det:'Chat or messaging widget on the website.'}:{s:'f',v:'Not detected',det:'No chat or messaging widget on the website.'};}]]}];
+const AU_BLK_MSG='This site blocks automated checks, so this item could not be measured.',AU_BLK_OK=['Performance score','Web Vitals check','SSL encryption'],
+  AU_BLK_LIVE=['Broken links','Images','404 page','Page errors','Last update','Indexing errors'],AU_BLK_PSI=['Performance score','Web Vitals check','SSL encryption'];
 const AU_YN={};   // host -> {'Google Posts': true|false}, answered in the page
 function audScore(d,host){const val={p:1,w:.5,f:0};let tw=0,ts=0;
   const secs=AU_SECTIONS.map(sec=>{let w=0,sc=0;const rows=sec.rows.map(([label,wt,fn])=>{let r;try{r=fn(d)}catch(e){r=AU_U()}
+      if(d.blocked&&fn.length){   // v9: only a cached copy and/or PageSpeed could be read: never score what wasn't read
+        if(!d.htmlRead&&AU_BLK_OK.indexOf(label)<0)r=AU_U('',AU_BLK_MSG);else if(AU_BLK_LIVE.indexOf(label)>=0||(r.s==='u'&&AU_BLK_PSI.indexOf(label)>=0))r=AU_U('',AU_BLK_MSG);}
       if(r.yn){const a=(AU_YN[host]||{})[label];if(a!=null){r={...r,s:a?'p':'f',v:'',ans:a};wt=1;}}
       if(val[r.s]!=null&&wt){w+=wt;sc+=wt*val[r.s];}return {label,...r};});
     tw+=w;ts+=sc;return {name:sec.name,rows,score:w?Math.round(100*sc/w):null,crit:rows.filter(r=>r.s==='f').length,warn:rows.filter(r=>r.s==='w').length,pass:rows.filter(r=>r.s==='p').length};});
@@ -3183,8 +3201,14 @@ function insHead(d,host){const s=d&&d.schema,loc=s&&s.address?s.address:C.loc,l4
    <div><div class="ins-name">${C.pr}</div><div class="ins-meta"><a href="https://${esc(host)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a><span>Location, ${esc(loc)}</span>${l4?`<span>Phone ending ${esc(l4)}</span>`:''}</div></div></div></div>
    <div class="ins-tabs" aria-hidden="true">${INS_TABS.map(([t,p])=>`<span class="${t==='Audit'?'on':''}"><svg viewBox="0 0 16 16" width="14" height="14"><path d="${p}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</span>`).join('')}</div>`;}
 const insShotUrl=(u,m)=>'https://s0.wp.com/mshots/v1/'+encodeURIComponent(u)+(m?'?vpw=390&vph=844&w=390&h=844':'?vpw=1280&vph=720&w=1200&h=675');
-function insDevice(d,host,sc,busy){const u=(d&&d.finalUrl)||('https://'+host+'/');
-  const scr=m=>`<div class="ins-scr-fb"><b>${C.pr}</b><small>${esc(host)}</small></div><img alt="${m?'Mobile':'Desktop'} view of ${esc(host)}" data-ins-shot="${esc(insShotUrl(u,m))}" src="${esc(insShotUrl(u,m))}" onload="insShotLoad(this)" onerror="insShotLoad(this,1)" referrerpolicy="no-referrer">`;
+const insNoShot=s=>!!(s&&(s.st==='down'||(s.st==='ok'&&s.d&&s.d.blocked)));   // mshots can't render a site that blocks us / is down: use real captures or a card
+function insFb(host,m,note){const lg=meLogo(),ph=safePhoto(P.photo),im=lg||ph;   // practice logo, else the Google listing photo, else initials
+  return `<div class="ins-scr-fb"><span class="ins-fb-av ${lg?'lg':''}"><i>${C.ini||meIni()||'•'}</i>${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><b>${C.pr}</b><small>${esc(host)}</small>${note&&!m?`<em>${esc(note)}</em>`:''}</div>`;}
+function insDevice(d,host,sc,busy,s){const u=(d&&d.finalUrl)||('https://'+host+'/'),skip=insNoShot(s);
+  const scr=m=>{const own=d&&(m?d.shotM:d.shotD)||'',al=`${m?'Mobile':'Desktop'} view of ${esc(host)}`;
+    if(own)return `<img class="ok" alt="${al}" src="${esc(own)}" data-ins-own>`;
+    if(skip)return insFb(host,m,d&&d.blocked?'Preview blocked by the site':'');
+    return `${insFb(host,m)}<img alt="${al}" data-ins-shot="${esc(insShotUrl(u,m))}" src="${esc(insShotUrl(u,m))}" onload="insShotLoad(this)" onerror="insShotLoad(this,1)" referrerpolicy="no-referrer">`;};
   return `<div class="ins-dev">${busy&&sc==null?`<div class="ins-ring ins-big ins-ring-busy" style="width:82px;height:82px"><svg viewBox="0 0 100 100" width="82" height="82"><circle cx="50" cy="50" r="44" fill="none" stroke="#d2d5da" stroke-width="12"/><circle cx="50" cy="50" r="38" fill="#3b434b"/></svg><b>…</b></div>`:insRing(sc,82,'ins-big')}
    <div class="ins-mon"><div class="ins-mon-scr">${scr(false)}</div><div class="ins-mon-chin"></div><div class="ins-mon-neck"></div><div class="ins-mon-foot"></div></div>
    <div class="ins-ph"><div class="ins-ph-scr">${scr(true)}</div></div></div>`;}
@@ -3204,16 +3228,16 @@ function auditBlock(){const host=audHost();if(!host)return P.audit?`<div class="
   let right;
   if(R)right=R.secs.map(insSec).join('');
   else if(s.st==='busy')right=AU_SECTIONS.map(x=>`<section class="ins-sec ins-skel" style="--ins-b:#d2d5da"><header><div><h4>${x.name}</h4><div class="ins-cnt"><i class="ins-sk"></i></div></div><div class="ins-hr"><div class="ins-ring" style="width:46px;height:46px"><svg viewBox="0 0 100 100" width="46" height="46"><circle cx="50" cy="50" r="44" fill="none" stroke="#e3e6ea" stroke-width="12"/><circle cx="50" cy="50" r="38" fill="#e3e6ea"/></svg></div>${INS_CHEV('d')}</div></header></section>`).join('');
-  else right=`<section class="ins-sec open" style="--ins-b:#d2d5da"><header><div><h4>${s.st==='pending'?'Live audit is almost ready':s.st==='down'?`We couldn’t reach ${esc(host)}`:'The scan didn’t finish'}</h4></div></header><div class="ins-body"><div class="ins-msg">${s.st==='pending'?`The audit engine is being updated. The report for ${esc(host)} will appear here once it is live.`:s.st==='down'?`The site answered ${s.d&&s.d.status?'HTTP '+esc(s.d.status):'with no response'}, so there is nothing to score yet. Check the website address in Settings.`:`We couldn’t complete the scan of ${esc(host)} just now. Try Re-run audit.`}${audLinks()?`<div class="ins-links">${audLinks()}</div>`:''}</div></div></section>`;
+  else right=`<section class="ins-sec open" style="--ins-b:#d2d5da"><header><div><h4>${s.st==='pending'?'Live audit is almost ready':s.st==='down'?(s.d&&s.d.blocked?`${esc(host)} blocks automated checks`:`We couldn’t reach ${esc(host)}`):'The scan didn’t finish'}</h4></div></header><div class="ins-body"><div class="ins-msg">${s.st==='pending'?`The audit engine is being updated. The report for ${esc(host)} will appear here once it is live.`:s.st==='down'?(s.d&&s.d.blocked?`This site blocks automated checks, so ${esc(host)} can’t be scored here. Paste the Insites audit link instead (Settings › Website audit link), or try Re-run audit.<div class="ins-links"><button type="button" class="ins-set" data-wa-settings>Open Settings</button></div>`:`We couldn’t reach ${esc(host)} (the site ${s.d&&s.d.status?'answered HTTP '+esc(s.d.status):'did not respond'}). Check the website address in Settings.<div class="ins-links"><button type="button" class="ins-set" data-wa-settings>Open Settings</button></div>`):`We couldn’t complete the scan of ${esc(host)} just now. Try Re-run audit.`}${audLinks()?`<div class="ins-links">${audLinks()}</div>`:''}</div></div></section>`;
   const pages=d?Math.max(1,d.pagesChecked||1):0;
   return `<div class="ins" data-au="${esc(host)}">${insHead(d,host)}
-  <div class="ins-main"><div class="ins-left">${insDevice(d,host,R?R.score:null,busy)}
-    <div class="ins-checked">${busy&&!d?`Scanning ${esc(host)}…`:d?`Checked ${pages} page${pages>1?'s':''} on ${date}`:'Not checked yet'}</div>
+  <div class="ins-main"><div class="ins-left">${insDevice(d,host,R?R.score:null,busy,s)}
+    <div class="ins-checked">${busy&&!d?`Scanning ${esc(host)}…`:d?(d.blocked?(d.archivedAt?`Cached copy from ${new Date(d.archivedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`:`Checked on ${date} via Google PageSpeed`):`Checked ${pages} page${pages>1?'s':''} on ${date}`):(s.st==='down'?(s.d&&s.d.blocked?'Blocked by the site':'Site unreachable'):'Not checked yet')}</div>
     <div class="ins-btns"><button data-au-retry ${busy||s.st==='pending'?'disabled':''}><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Re-run audit${busy?'<i class="ins-spin"></i>':''}</button><button disabled title="Scheduling isn’t available in this report"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="9" cy="9.2" r="4.8" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M9 7v2.4l1.5 1M7.6 2.2h2.8M1.5 6.5h2.5M1 9h2.5M1.5 11.5h2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Schedule</button></div>
     ${busy?`<div class="ins-prog"><i></i></div><div class="ins-note">This page will reload automatically when the report is ready</div>`:''}
     ${R&&audLinks()?`<div class="ins-links">${audLinks()}</div>`:''}</div>
    <div class="ins-right">${right}</div></div>
-  ${R?`<div class="ins-foot">Scanned by DearDoc on ${date}. Rows marked “Unable to determine” need data a website scan can’t see (rankings, listings, backlinks, ads).</div>`:''}</div>`;}
+  ${R?`<div class="ins-foot">${d.blocked?`${esc(host)} blocks automated checks, so ${d.htmlRead?'the page content comes from a cached copy'+(d.archivedAt?' captured '+new Date(d.archivedAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'')+' (it may differ from the live page)':'only speed and security could be read'}${d.psi?' and the speed scores from Google PageSpeed':''}. Items that need the live site show “Unable to determine”. `:''}Scanned by DearDoc on ${date}. Rows marked “Unable to determine” need data a website scan can’t see (rankings, listings, backlinks, ads).</div>`:''}</div>`;}
 const audLinks=()=>{const a=auditState();return (a.url?`<a class="au-ext" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">View Insites report ↗</a>`:'')+(a.grid?`<a class="au-ext" href="${esc(a.grid)}" target="_blank" rel="noopener noreferrer">Local grid audit ↗</a>`:'');};
 document.addEventListener('click',e=>{const t=e.target.closest?e.target:null;if(!t)return;
   const b=t.closest('[data-au-retry]');if(b){if(b.disabled)return;const h=audHost();if(h){audRun(h,true);audRefresh();}return;}
