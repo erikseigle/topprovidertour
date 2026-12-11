@@ -2088,6 +2088,13 @@ section#tour.sec{padding-top:40px}
 .ins img[data-ins-own]{opacity:1}
 .ins-msg .ins-set{font:inherit;font-weight:700;font-size:13px;min-height:36px;padding:7px 14px;border-radius:8px;border:1px solid #cfd3d9;background:#fff;color:#1f2933;cursor:pointer;margin-top:4px}
 .ins-msg .ins-set:hover{background:#f3f4f6}
+/* v88: chat name on the Auto-Dialer phone */
+.dlr-t1{padding:0 calc(var(--u)*24);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlr-cs{overflow-wrap:anywhere}
+/* v88: Daily Google Posts images ~30% larger (image column wider; full-bleed to the screen edge on phones) */
+.svc-split.gp-split{grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:26px}
+@media (max-width:860px){.svc-split.gp-split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.panel:has(.gp-split){margin-left:-10px;margin-right:-10px}.gp-split .svc-img{width:calc(100% + 36px);max-width:none;margin:0 -18px;border-radius:0}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2880,7 +2887,7 @@ function igDM(){const h=esc(igHandle()),ini=esc(String(C.ini||igHandle().slice(0
 
 // HD images: when a WebP set exists in HDI (src/hdmap.js) serve it with srcset (browser picks 1x/2x), else the original JPEG
 const hdSet=(n,dir,sizes)=>{const v=HDI[n];if(!v)return null;const u=w=>`${dir}${n.replace(/^kol:/,'')}-${w}.webp`;return `src="${u(v[0][0])}" srcset="${v.map(x=>u(x[0])+' '+x[0]+'w').join(', ')}" sizes="${sizes}" width="${v[v.length-1][0]}" height="${v[v.length-1][1]}"`;};
-const simg=(n,alt,cls='')=>{const sz=/^gp-/.test(n)?'(max-width:760px) 94vw, 520px':'(max-width:760px) 94vw, 980px',h=hdSet(n,SVC_IMG+'hd/',sz);return `<img class="svc-img ${cls}" ${h||`src="${SVC_IMG}${n}.jpg"`} alt="${esc(alt)}" loading="lazy" decoding="async">`;};
+const simg=(n,alt,cls='')=>{const sz=/^gp-/.test(n)?'(max-width:520px) 100vw, (max-width:860px) 94vw, 700px':'(max-width:760px) 94vw, 980px',h=hdSet(n,SVC_IMG+'hd/',sz);return `<img class="svc-img ${cls}" ${h||`src="${SVC_IMG}${n}.jpg"`} alt="${esc(alt)}" loading="lazy" decoding="async">`;};
 const svcLink=(href,label)=>`<a class="svc-link" href="${href}" target="_blank" rel="noopener">${label} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`;
 const arrowSVG=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M9 18l6-6-6-6':'M15 18l-6-6 6-6'}"/></svg>`;
 let SVC_RUN=0; // token so timers from an old render stop
@@ -3007,8 +3014,8 @@ const SVC_MODS=[
    ${t===0?`<div>${a11yMock()}</div>`:`<div class="svc-stack">${f[3]?f[3].map(n=>simg(n,f[0])).join(''):auditBlock()}</div>`}</div>${f[3]?'':auditFull()}`;}},
 {key:'gp',addon:'gp',slug:'daily-google-posts',iname:'Daily Google Posts',name:'Daily Google Posts',short:'Dominate Local Search in 2026',icon:'search',tabs:()=>['The Reality','The Solution'],
  head:()=>({t:'Daily Google Posts',s:'Dominate Local Search in 2026'}),
- body:(t)=>t===0?`<div class="svc-split"><div><div class="svc-kick">The Reality</div><div class="svc-h" style="margin-top:8px">When was the last time you posted?</div><p class="svc-p">Your competitors are building their community every single day.</p><p class="svc-p">Google’s 2026 algorithm prioritizes active profiles.</p></div>${simg('gp-reality','Google search results and Google Business Profile with a recent Google Post, on desktop and mobile')}</div>`+gpExamples()
-  :`<div class="svc-split"><div><div class="svc-kick">The Solution</div><div class="svc-h" style="margin-top:8px">We Handle Everything</div><div class="bul gp-bul">${chk('SEO-optimized content posted daily')}${chk('Custom images &amp; expert copywriting')}${chk('Rank 3-4 positions higher')}${chk('Live in 48 hours')}</div></div>${simg('gp-solution','Google Posts highlighted on a Google Business Profile, on desktop and mobile')}</div>`+gpExamples()},
+ body:(t)=>t===0?`<div class="svc-split gp-split"><div><div class="svc-kick">The Reality</div><div class="svc-h" style="margin-top:8px">When was the last time you posted?</div><p class="svc-p">Your competitors are building their community every single day.</p><p class="svc-p">Google’s 2026 algorithm prioritizes active profiles.</p></div>${simg('gp-reality','Google search results and Google Business Profile with a recent Google Post, on desktop and mobile')}</div>`+gpExamples()
+  :`<div class="svc-split gp-split"><div><div class="svc-kick">The Solution</div><div class="svc-h" style="margin-top:8px">We Handle Everything</div><div class="bul gp-bul">${chk('SEO-optimized content posted daily')}${chk('Custom images &amp; expert copywriting')}${chk('Rank 3-4 positions higher')}${chk('Live in 48 hours')}</div></div>${simg('gp-solution','Google Posts highlighted on a Google Business Profile, on desktop and mobile')}</div>`+gpExamples()},
 {key:'esm',addon:'esm',slug:'elite-social-media',iname:'Elite Social Media Management',name:'Elite Social Media Management',short:'Social AI · Daily Social Posts · Review Marketing',icon:'social',tabs:()=>['The Package','Results','What’s Included','Review Marketing','Instagram AI','Facebook AI'],
  head:()=>({t:'DearDoc’s Elite Social Media Management Package',s:`Stop Losing ${vetW('Pet Parents',bhW('Clients','Patients'))} to More Visible Competitors`}),
  body:(t)=>{const G=(a)=>`<div class="es-gal">${a.map(([n,alt,w])=>`<figure class="${w?'w':''}">${simg(n,alt)}</figure>`).join('')}</div>`;
@@ -3042,7 +3049,7 @@ const SVC_MODS=[
 // AI Auto-Dialer: from the "AI Auto-Dialer - Slide Deck" (Google Slides). Its "Flat monthly rate" line is pricing and is left out.
 {key:'ad',addon:'ad',slug:'ai-auto-dialer',iname:'AI Auto-Dialer',name:'AI Auto-Dialer',short:'Connect with leads within 1 minute',icon:'call',tabs:()=>['The Call','Results'],
  head:()=>({t:'AI Auto-Dialer',s:'Connect with leads within 1 minute.'}),
- body:(t)=>t===0?`<div class="svc-split"><div><div class="svc-kick">The Call</div><div class="svc-h" style="margin-top:8px">New Patient, from DearDoc</div><p class="svc-p ad-q">“Hey this is DearDoc, we just received a referral from a <b>new patient</b> named Sarah Smith on your website… press 1 if you would like to be connected to them now.”</p></div>${adPhone()}</div>`
+ body:(t)=>t===0?`<div class="svc-split"><div><div class="svc-kick">The Call</div><div class="svc-h" style="margin-top:8px">New Patient, from DearDoc</div><p class="svc-p ad-q">“Hey this is DearDoc, we just received a referral from a <b>new patient</b> named <span data-dlr-nm2>${esc(dlrName())}</span> on your website… press 1 if you would like to be connected to them now.”</p></div>${adPhone()}</div>`
   :adResultsHTML()},
 ];
 SVC_MODS.forEach(m=>{MODULES.push(m);INC_SLUG[m.key]=m.slug;INC_NAME[m.key]=m.iname;});
@@ -4323,6 +4330,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ===== AI Auto-Dialer: interactive iPhone incoming-call → slide to answer → in-call script → keypad → press 1 → connected =====
 const DLR_KEYS=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
 const DLR_F={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'*':[941,1209],'0':[941,1336],'#':[941,1477]};
+// v88: the caller's name (and last 4 digits) from the Bella chat "See the call →"; null = the stock Sarah Smith example
+var DLR_WHO=null;
+const dlrName=()=>DLR_WHO&&DLR_WHO.name||'Sarah Smith';
+const dlrW=(s,a='',b='')=>{const t=s.split(' ');return t.map((x,i)=>`<span class="w">${i===0?a:''}${esc(x)}${i===t.length-1?b:''}</span>`).join(' ');};
+const dlrNm=()=>dlrW('named '+dlrName()+' on your website…');
 function adPhone(){
  const sv=(d,s=28,x='')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" ${x} aria-hidden="true">${d}</svg>`;
  const ph='<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/>';
@@ -4338,7 +4350,7 @@ function adPhone(){
    <div class="dlr-sl" data-sl><span class="dlr-st">slide to answer</span><button type="button" class="dlr-kb" data-kb aria-label="Slide to answer. Tap or press Enter to answer">${sv(ph,38,'style="color:#34C759"')}</button></div>
   </div>
   <div class="dlr-call">
-   <div class="dlr-cp" data-cp aria-live="polite"><p class="c1">${w('Hey this is DearDoc, we just received a referral from a'.replace('Hey','Hey'),'“')} <span class="u">${w('new patient')}</span> ${w('named Sarah Smith on your website…')}</p><svg class="arr" viewBox="0 0 40 56" aria-hidden="true"><path d="M13 2h14v26h11L20 54 2 28h11z" fill="#FFEB00" stroke="#8a7d00" stroke-width="1.5" stroke-linejoin="round"/></svg><p class="c2">${w('… press 1 if you would like to be connected to them now.','','”')}</p></div>
+   <div class="dlr-cp" data-cp aria-live="polite"><p class="c1">${w('Hey this is DearDoc, we just received a referral from a'.replace('Hey','Hey'),'“')} <span class="u">${w('new patient')}</span> <span class="dlr-nm" data-nm>${dlrNm()}</span></p><svg class="arr" viewBox="0 0 40 56" aria-hidden="true"><path d="M13 2h14v26h11L20 54 2 28h11z" fill="#FFEB00" stroke="#8a7d00" stroke-width="1.5" stroke-linejoin="round"/></svg><p class="c2">${w('… press 1 if you would like to be connected to them now.','','”')}</p></div>
    <div class="dlr-cs" data-cs></div>
    <div class="dlr-grid">${cbtn('mute','mute',sv('<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/>',34))}${cbtn('kp','keypad',sv('<g><circle cx="5" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="4" r="2"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="19" cy="11" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="24" r="0"/></g>',34))}${cbtn('spk','speaker',sv('<path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/>',34))}${cbtn('add','add call',sv('<path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>',34))}${cbtn('ft','FaceTime',sv('<path d="M3 6h11a2 2 0 0 1 2 2v2.500l5-3.500v10l-5-3.500V16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',34))}${cbtn('ct','contacts',sv('<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.300 0-8 1.700-8 5v2h16v-2c0-3.300-4.700-5-8-5z"/>',34))}</div>
    <div class="dlr-keys"><div class="dlr-dg" data-dg aria-live="polite"></div>${DLR_KEYS.map(k=>`<button type="button" class="dlr-k" data-key="${k[0]}" aria-label="${k[0]==='*'?'star':k[0]==='#'?'pound':k[0]}"><b>${k[0]}</b><i>${k[1]}</i></button>`).join('')}<button type="button" class="dlr-hide" data-dk="hide">Hide</button></div>
@@ -4363,8 +4375,8 @@ function adPhone(){
  function head(r){const s=S(r),p=r.dataset.ph,t1=q(r,'[data-t1]'),t2=q(r,'[data-t2]'),el=fmt(Date.now()-s.t0);
   if(p==='incoming'){t1.textContent='New Patient';t2.textContent='from DearDoc';}
   else if(p==='call'){t1.textContent='New Patient';t2.textContent='from DearDoc · '+el;}
-  else if(p==='connecting'){t1.textContent='Sarah Smith';t2.textContent='Connecting…';}
-  else{t1.textContent='Sarah Smith';t2.textContent='New Patient · '+el;}}
+  else if(p==='connecting'){t1.textContent=dlrName();t2.textContent='Connecting…';}
+  else{t1.textContent=dlrName();t2.textContent=(DLR_WHO&&DLR_WHO.last4?'(•••) •••-'+DLR_WHO.last4:'New Patient')+' · '+el;}}
  function setPh(r,p){r.dataset.ph=p;S(r).ph=p;head(r);}
  function setKp(r,on){r.dataset.kp=on?'1':'0';}
  function startTimer(r){const s=S(r);clearInterval(s.iv);s.t0=Date.now();head(r);s.iv=setInterval(()=>{if(!r.isConnected){clearInterval(s.iv);stopSpeech();s.tok++;return;}head(r);},250);}
@@ -4372,7 +4384,7 @@ function adPhone(){
   qa(r,'.w').forEach(x=>x.classList.remove('on'));r.classList.remove('arr-on');q(r,'[data-dg]').textContent='';q(r,'[data-cs]').textContent='';
   q(r,'[data-dk="spk"]').classList.remove('act');q(r,'[data-dk="mute"]').classList.add('act');
   const kb=q(r,'[data-kb]'),st=q(r,'.dlr-st');kb.style.transition='none';kb.style.transform='';st.style.opacity='';void kb.offsetWidth;kb.style.transition='';
-  setKp(r,false);setPh(r,'incoming');hint(r);}
+  setKp(r,false);const nm=q(r,'[data-nm]');if(nm)nm.innerHTML=dlrNm();document.querySelectorAll('[data-dlr-nm2]').forEach(x=>x.textContent=dlrName());setPh(r,'incoming');hint(r);}
  function sync(r){const s=S(r);q(r,'[data-dk="mute"]').classList.toggle('act',s.mute);q(r,'[data-dk="spk"]').classList.toggle('act',s.voice);}
  function hint(r){const inc=r.dataset.ph==='incoming',w=r.closest('.dlr-wrap');q(w,'[data-dh]').hidden=!inc;q(w,'.dlr-rp').hidden=inc;}
  async function reveal(r,sel,tok,text){const s=S(r),ws=qa(r,sel+' .w');const dur=ws.length*300;
@@ -4381,7 +4393,7 @@ function adPhone(){
  async function answer(r){const s=S(r);if(r.dataset.ph!=='incoming')return;ac();s.tok++;const tok=s.tok;
   setPh(r,'call');hint(r);startTimer(r);S(r).digits='';
   await sleep(600);if(s.tok!==tok)return;
-  if(!await reveal(r,'.c1',tok,'Hey this is DearDoc, we just received a referral from a new patient named Sarah Smith on your website.'))return;
+  if(!await reveal(r,'.c1',tok,'Hey this is DearDoc, we just received a referral from a new patient named '+dlrName()+' on your website.'))return;
   r.classList.add('arr-on');await sleep(900);if(s.tok!==tok)return;
   if(!await reveal(r,'.c2',tok,'Press 1 if you would like to be connected to them now.'))return;
   await sleep(700);if(s.tok!==tok||r.dataset.ph!=='call')return;setKp(r,true);}
@@ -4389,7 +4401,7 @@ function adPhone(){
   qa(r,'.w').forEach(x=>x.classList.add('on'));r.classList.add('arr-on');
   setPh(r,'connecting');q(r,'[data-cs]').textContent='Connecting…';await sleep(1500);if(s.tok!==tok)return;
   tone([880],110,.07);setTimeout(()=>tone([1175],160,.07),140);
-  setPh(r,'connected');startTimer(r);q(r,'[data-cs]').textContent='Connected to Sarah Smith';}
+  setPh(r,'connected');startTimer(r);q(r,'[data-cs]').textContent='Connected to '+dlrName();}
  function press(r,k){const s=S(r);if(!s.mute)tone(DLR_F[k],130,.09);s.digits=(s.digits+k).slice(-14);q(r,'[data-dg]').textContent=s.digits;if(k==='1')connect(r);}
  // slide-to-answer
  function travel(r){const sl=q(r,'[data-sl]'),kb=q(r,'[data-kb]');return Math.max(10,sl.clientWidth-kb.offsetWidth-2*kb.offsetLeft);}
@@ -4406,13 +4418,14 @@ function adPhone(){
   const kb=t.closest('[data-kb]');if(kb&&e.detail===0){complete(kb.closest('[data-dlr]'));return;}   // keyboard Enter/Space
   const key=t.closest('[data-key]');if(key){press(key.closest('[data-dlr]'),key.dataset.key);return;}
   const b=t.closest('[data-dk]');if(!b)return;const r=b.closest('.dlr-wrap').querySelector('[data-dlr]'),s=S(r),k=b.dataset.dk;
-  if(k==='end'||k==='replay'){reset(r);}
+  if(k==='replay'){DLR_WHO=null;reset(r);}else if(k==='end'){reset(r);}
   else if(k==='kp'){setKp(r,true);}
   else if(k==='hide'){setKp(r,false);}
   else if(k==='mute'){s.mute=!s.mute;if(s.mute){s.voice=false;stopSpeech();}else s.voice=true;sync(r);}
   else if(k==='spk'){s.voice=!s.voice;s.mute=!s.voice;if(!s.voice)stopSpeech();sync(r);}
  });
  document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){/* native button click handles keyboard */}});
+ window.dlrReset=r=>{if(r)reset(r);};
  addEventListener('hashchange',stopSpeech);addEventListener('pagehide',stopSpeech);
 })();
 // ===== Daily SEO YouTube Videos: example videos, interactive YouTube Studio dashboard (mock data, labeled), zoom, counters =====
@@ -4649,8 +4662,10 @@ function bellaMock(){return `<div class="bm" data-bm>
 const BM={};
 function bmFmt(d){d=d.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:'';}
 function bmLive(d){d=d.replace(/\D/g,'').slice(0,11);if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length<4)return d;if(d.length<7)return `(${d.slice(0,3)}) ${d.slice(3)}`;return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6,10)}`;}
-function bmCap(n){return n.replace(/\s+/g,' ').trim().split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ').slice(0,40);}
-function bmInit(c){if(!c)return;c._gen=(c._gen||0)+1;clearInterval(c._cd);c.dataset.step='name';c.dataset.busy='';
+// trim, title-case each word (and after ' or -), cap at 24 characters on a word boundary so the phone caption never overflows
+function bmCap(n){let s=n.replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|[\s'’\-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  if(s.length>24){const c=s.slice(0,24),i=c.lastIndexOf(' ');s=(i>=8?c.slice(0,i):c).replace(/[\s'’.\-]+$/,'');}return s;}
+function bmInit(c){if(!c)return;c._gen=(c._gen||0)+1;c._nm='';c._l4='';if(c.dataset.step)DLR_WHO=null;clearInterval(c._cd);c.dataset.step='name';c.dataset.busy='';
   const cb=c.querySelector('.cb');cb.innerHTML='';
   addMsg(c,'bot','Great 😊 I’m more than happy to help you with that. Just need to collect a few things from you to get started. It’ll only take a second…');
   addMsg(c,'bot','First off, may I have your name please?');
@@ -4662,10 +4677,10 @@ async function bmSend(c,raw){const st=c.dataset.step,i=c.querySelector('input'),
   if(st==='name'){const nm=bmCap(t.replace(/[^\p{L}\p{M}' .-]/gu,''));
     addMsg(c,'me',t.slice(0,40));
     if(!nm){await typing(c,700);if(!alive())return;addMsg(c,'bot','Sorry, I didn’t catch that. What’s your name?');return;}
-    c._nm=nm;await typing(c,800);if(!alive())return;addMsg(c,'bot',`Hey ${nm}!`);
+    c._nm=nm;c._l4='';await typing(c,800);if(!alive())return;addMsg(c,'bot',`Hey ${nm}!`);
     await typing(c,1100);if(!alive())return;addMsg(c,'bot',`In order for us to reach you to confirm your appointment, what’s your best phone number ${nm}?`);
     c.dataset.step='phone';i.type='tel';i.setAttribute('inputmode','tel');i.placeholder='(555) 012-3456';i.setAttribute('aria-label','Your phone number');return;}
-  if(st==='phone'){const f=bmFmt(t);addMsg(c,'me',f||t.slice(0,20));
+  if(st==='phone'){const f=bmFmt(t);c._l4=f?f.slice(-4):'';addMsg(c,'me',f||t.slice(0,20));
     if(!f){await typing(c,700);if(!alive())return;addMsg(c,'bot','Hmm, that doesn’t look like a full phone number. Could you check it? (10 digits, e.g. (555) 012-3456)');return;}
     await typing(c,900);if(!alive())return;
     addMsg(c,'bot',`Thanks ${c._nm}! The Bella Dermatology team will call you at ${f} in just a moment to confirm your appointment.`);
@@ -4679,6 +4694,10 @@ document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closes
 document.addEventListener('input',e=>{const i=e.target;if(!i.closest||!i.closest('form[data-bmform]'))return;const c=i.closest('[data-bmchat]');i.closest('.bm-in').classList.remove('bm-pulse');if(c.dataset.step==='phone'){const v=bmLive(i.value);if(v!==i.value)i.value=v;}});
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-bmreplay]');if(!r)return;bmInit(r.closest('[data-bm]').querySelector('[data-bmchat]'));});
 new MutationObserver(()=>{document.querySelectorAll('[data-bmchat]:not([data-step])').forEach(bmInit);}).observe(document.documentElement,{childList:true,subtree:true});
+// "See the call →": hand the chat's name (+ last 4 digits only) to the Auto-Dialer phone, open The Call tab, phone reset to incoming and scrolled into view
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.bm-go');if(!g)return;const c=g.closest('[data-bmchat]');
+  DLR_WHO=c&&c._nm?{name:c._nm,last4:/^\d{4}$/.test(c._l4||'')?c._l4:''}:null;
+  setTimeout(()=>{const r=document.querySelector('#mod-ad [data-dlr]');if(!r)return;window.dlrReset&&dlrReset(r);r.closest('.dlr-wrap').scrollIntoView({behavior:'smooth',block:'center'});},80);},true);
 // ===== Website tab: "Fully Responsive Websites from DearDoc" (Desktop / Tablet / Phone) =====
 // A recreation of the DearDoc example practice website (white header with serif name, full-width interior photo hero, DearDoc chat
 // open on top). Everything follows the pitched specialty: name, subline, tagline, services in Emily's greeting, URL and hero photo.
