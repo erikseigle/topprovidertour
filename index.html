@@ -2095,6 +2095,13 @@ section#tour.sec{padding-top:40px}
 .svc-split.gp-split{grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:26px}
 @media (max-width:860px){.svc-split.gp-split{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.panel:has(.gp-split){margin-left:-10px;margin-right:-10px}.gp-split .svc-img{width:calc(100% + 36px);max-width:none;margin:0 -18px;border-radius:0}}
+/* v89: Premium SEO opens on Your Website Audit; the feature list sits above the audit as a compact row */
+.seo-aud-top{margin-bottom:18px}
+.seo-list.seo-row{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px}
+.seo-list.seo-row button{padding:10px 12px;align-items:center;gap:10px}
+.seo-list.seo-row button small{display:none}.seo-list.seo-row button b{font-size:13px;line-height:1.25}
+@media (max-width:860px){.seo-list.seo-row{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .seo-list.seo-row button{flex:none;max-width:220px}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3006,12 +3013,14 @@ const SVC_MODS=[
   :`<div class="svc-split"><div><div class="svc-kick">Google’s Algorithm</div><div class="svc-h4" style="margin-top:8px">Giving people with vision or hearing impairment a better user experience will help you rank higher.</div>${svcLink('https://support.google.com/business/answer/7091?hl=en','Google Support')}
    <div class="card ada-law"><div class="svc-h">Small Businesses Being Targeted by ADA Lawsuits</div>${svcLink('https://instituteforlegalreform.com/blog/small-businesses-targeted-with-ada-lawsuits/','Full Article Here')}</div></div>${simg('ada-google-support','Google Support: How to improve your local ranking on Google')}</div>`},
 
-{key:'seo',addon:'seo',slug:'premium-seo',iname:'Premium SEO',name:'Premium SEO',short:'Ranking over 1,000 practices to #1 on Google',icon:'search',tabs:()=>['AI Accessibility Tool','Testimonial Displayer','Listings Management','Voice Search Optimization'].concat(P.audit||P.siteGiven?['Your Website Audit']:[]),
+{key:'seo',addon:'seo',slug:'premium-seo',iname:'Premium SEO',name:'Premium SEO',short:'Ranking over 1,000 practices to #1 on Google',icon:'search',tabs:()=>(P.audit||P.siteGiven?['Your Website Audit']:[]).concat(['AI Accessibility Tool','Testimonial Displayer','Listings Management','Voice Search Optimization']),   /* v89: Website Audit first + default */
  head:()=>({t:'DearDoc’s Premium SEO Package',s:'Ranking over 1,000 practices to #1 on Google.'}),
- body:(t)=>{const F=[['AI Accessibility Tool','AI Accessibility tool','Gives equal access to your website & fixes all ADA violations immediately',['seo-accessibility']],['Testimonial Displayer','Testimonial Displayer','Unlimited five star reviews on your website',['seo-testimonials']],['Listings Management','Listings Updates','unlimited fixes on all inaccurate listings across the web',['seo-listings','seo-listings-devices']],['Voice Search Optimization','Voice Search Optimization','optimized searches on devices like Amazon Alexa & Google Home.',['seo-voice','seo-voice-phones']]];if(P.audit||P.siteGiven)F.push(['Website Audit','Website Audit',P.siteGiven?'a live, scored review of your current website: speed, SEO, mobile, accessibility, security and local presence.':'the full audit of your current website, one click away.',null]);const f=F[Math.min(t,F.length-1)];t=F.indexOf(f);if(!f[3])return auditBlock();
+ body:(t)=>{const F=[['AI Accessibility Tool','AI Accessibility tool','Gives equal access to your website & fixes all ADA violations immediately',['seo-accessibility']],['Testimonial Displayer','Testimonial Displayer','Unlimited five star reviews on your website',['seo-testimonials']],['Listings Management','Listings Updates','unlimited fixes on all inaccurate listings across the web',['seo-listings','seo-listings-devices']],['Voice Search Optimization','Voice Search Optimization','optimized searches on devices like Amazon Alexa & Google Home.',['seo-voice','seo-voice-phones'],'chat']];F[0].push('eye');F[1].push('star');F[2].push('globe');if(P.audit||P.siteGiven)F.unshift(['Website Audit','Website Audit',P.siteGiven?'a live, scored review of your current website: speed, SEO, mobile, accessibility, security and local presence.':'the full audit of your current website, one click away.',null,'search']);const f=F[Math.min(t,F.length-1)];t=F.indexOf(f);
+  const list=(cls)=>`<div class="seo-list ${cls||''}">${F.map((x,i)=>`<button data-seo-tab="${i}" class="${i===t?'on':''}" aria-pressed="${i===t}"><span class="mi">${ic(x[4]||'search',15)}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`;
+  if(!f[3])return `<div class="seo-aud-top"><div class="svc-h">${f[0]}</div><p class="svc-p"><b>${f[1]}</b> - ${f[2]}</p>${list('seo-row')}</div>`+auditBlock();
   return `<div class="svc-split top"><div><div class="svc-h">${f[0]}</div><p class="svc-p"><b>${f[1]}</b> - ${f[2]}</p>
-   <div class="seo-list">${F.map((x,i)=>`<button data-seo-tab="${i}" class="${i===t?'on':''}"><span class="mi">${ic(['eye','star','globe','chat','search'][i],15)}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div></div>
-   ${t===0?`<div>${a11yMock()}</div>`:`<div class="svc-stack">${f[3]?f[3].map(n=>simg(n,f[0])).join(''):auditBlock()}</div>`}</div>${f[3]?'':auditFull()}`;}},
+   ${list()}</div>
+   ${f[0]==='AI Accessibility Tool'?`<div>${a11yMock()}</div>`:`<div class="svc-stack">${f[3]?f[3].map(n=>simg(n,f[0])).join(''):auditBlock()}</div>`}</div>${f[3]?'':auditFull()}`;}},
 {key:'gp',addon:'gp',slug:'daily-google-posts',iname:'Daily Google Posts',name:'Daily Google Posts',short:'Dominate Local Search in 2026',icon:'search',tabs:()=>['The Reality','The Solution'],
  head:()=>({t:'Daily Google Posts',s:'Dominate Local Search in 2026'}),
  body:(t)=>t===0?`<div class="svc-split gp-split"><div><div class="svc-kick">The Reality</div><div class="svc-h" style="margin-top:8px">When was the last time you posted?</div><p class="svc-p">Your competitors are building their community every single day.</p><p class="svc-p">Google’s 2026 algorithm prioritizes active profiles.</p></div>${simg('gp-reality','Google search results and Google Business Profile with a recent Google Post, on desktop and mobile')}</div>`+gpExamples()
@@ -3622,7 +3631,7 @@ document.addEventListener('keydown',e=>{const dd=document.getElementById('kol-dd
 function render(keep){
   // a different opportunity starts fresh: every Today / With DearDoc toggle (and other tab picks) go back to their defaults
   {const ok=P.opp||'';if(window._renderOpp!==undefined&&window._renderOpp!==ok)Object.keys(TAB).forEach(k=>delete TAB[k]);window._renderOpp=ok;}
-  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();if(pk==='yt'&&window._route!=='yt')delete TAB.yt; /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
+  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();if(pk==='yt'&&window._route!=='yt')delete TAB.yt;if(pk==='seo'&&window._route!=='seo')delete TAB.seo; /* v89: Premium SEO always opens on Your Website Audit */ /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
   document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
   `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}
@@ -3814,6 +3823,7 @@ addEventListener('DOMContentLoaded',()=>{readParams();
 document.addEventListener('submit',e=>{const f=e.target.closest('.dd-in');if(!f)return;e.preventDefault();const i=f.querySelector('input');const v=i.value.trim();if(!v)return;i.value='';runChat(f.closest('[data-chat]'),v);});
 // v85: a link to Daily SEO YouTube Videos while already on it still resets to the On Google tab
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#/included/daily-seo-youtube-videos"]');if(a&&window._route==='yt'){delete TAB.yt;closeIncMenu();renderPanel('yt');scrollTo(0,0);}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#/included/premium-seo"]');if(a&&window._route==='seo'){delete TAB.seo;closeIncMenu();renderPanel('seo');scrollTo(0,0);}});
 
 // v86: Doctor photo field: paste an image URL or upload a file (shrunk to a 192px JPEG so it fits in the link), preview, reset.
 function phFieldHTML(){const v=P.photo===DEFAULTS.photo?'':(P.photo||'');
