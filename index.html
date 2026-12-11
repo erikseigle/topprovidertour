@@ -1693,6 +1693,22 @@ section#tour.sec{padding-top:40px}
 .kol-dd-ck{flex:none;color:var(--accent);opacity:0}.kol-dd-m li.on .kol-dd-ck{opacity:1}
 .kol-dash .kol-dh{font-size:28px;line-height:1.2;margin-top:10px}.kol-dash .kol-bq{max-width:820px}.kol-dash .kol-stats{margin-top:16px}
 @media(max-width:640px){.kol-dd-b{padding:11px 14px}.kol-dd-v b,.kol-dd-m b{font-size:14.5px}.kol-dash .kol-dh{font-size:23px}}
+/* v74: proposal pill sits in the nav next to "See your numbers"; hidden until a product is checked */
+#nav #tally{position:relative;top:auto!important;right:auto;left:auto;z-index:130;display:inline-flex;flex:none}
+#nav #tally[hidden]{display:none}
+#nav #tally-b{box-sizing:border-box;height:38px;padding:0 14px;gap:7px;border-radius:12px;font-size:13.5px;font-weight:700;max-width:none;box-shadow:0 6px 16px -6px rgba(22,163,74,.6)}
+#nav #tally-b .tl-bi{flex:none}
+#nav .tally-p{right:0;left:auto;top:calc(100% + 10px)}
+@media (max-width:640px){#nav #tally-b{height:34px;padding:0 10px;gap:5px;font-size:12px;border-radius:10px}#nav #tally.open{left:auto}#nav #tally.open #tally-b{margin:0;width:auto;display:inline-flex}
+ #nav .tally-p{position:fixed;left:10px!important;right:10px!important;width:auto}}
+@media (max-width:420px){#nav #tally-b .tl-w{display:none}}
+#nav #tally-b{height:32px;border-radius:10px;font-size:13px}
+@media (max-width:640px){#nav #tally-b{height:32px;padding:0 10px}}
+/* make room in the nav while the proposal pill is showing */
+@media (min-width:981px) and (max-width:1440px){body.tl-on #nav .lg .x,body.tl-on #nav .lg .pn{display:none}body.tl-on #nav .lg{flex:none}body.tl-on #nav .wrap{gap:10px}body.tl-on #nav .links{gap:0}body.tl-on #nav .links a,body.tl-on #nav .inc-dd{padding:8px 7px;font-size:13px}}
+@media (min-width:981px) and (max-width:1120px){body.tl-on #nav #tally-b .tl-w{display:none}}
+@media (max-width:600px){body.tl-on #nav .lg{flex:none;width:30px;overflow:hidden}}
+@media (max-width:380px){body.tl-on #nav a.btn{padding:7px 9px;font-size:12px}body.tl-on #nav .wrap{column-gap:6px}body.tl-on #nav .gear{width:28px}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -3278,15 +3294,20 @@ const tlMods=()=>{const s=tlGet();return incMods().sort((a,b)=>(b.key==='cc')-(a
 const TL_CK=`<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // the checkbox used in the FCA menu
 const tlBox=(k,label)=>{const on=tlGet().has(k);return `<button type="button" class="tl-ck${on?' on':''}" data-tally="${k}" role="checkbox" aria-checked="${on}" aria-label="${on?'Remove':'Add'} ${esc(label)} ${on?'from':'to'} the proposal" title="${on?'Added to the proposal':'Add to the proposal'}">${TL_CK}</button>`;};
-function tlEnsure(){let el=document.getElementById('tally');if(el)return el;el=document.createElement('div');el.id='tally';el.hidden=true;
- el.innerHTML=`<button type="button" id="tally-b" aria-haspopup="true" aria-expanded="false"></button><div id="tally-p" class="tally-p" role="dialog" aria-label="Products in this proposal" hidden></div>`;document.body.appendChild(el);return el;}
-function tlPos(){const el=document.getElementById('tally'),n=document.getElementById('nav');if(!el||!n)return;el.style.top=Math.max(8,Math.round(n.getBoundingClientRect().bottom)+10)+'px';}
+// the pill lives in the nav, right before "See your numbers" (re-attached after every nav re-render)
+function tlEnsure(){let el=document.getElementById('tally');
+ if(!el){el=document.createElement('div');el.id='tally';el.hidden=true;
+  el.innerHTML=`<button type="button" id="tally-b" aria-haspopup="true" aria-expanded="false"></button><div id="tally-p" class="tally-p" role="dialog" aria-label="Products in this proposal" hidden></div>`;}
+ const cta=document.querySelector('#nav a.btn[href="#/calculator"]');
+ if(cta){if(el.nextElementSibling!==cta)cta.parentNode.insertBefore(el,cta);}else if(!el.isConnected)document.body.appendChild(el);
+ return el;}
+function tlPos(){const p=document.getElementById('tally-p'),b=document.getElementById('tally-b');if(!p||!b)return;p.style.top=innerWidth<=640?Math.round(b.getBoundingClientRect().bottom+8)+'px':'';}
 function tlPaint(){const el=tlEnsure(),s=tlGet(),mods=tlMods(),n=mods.length+1;
  document.querySelectorAll('[data-tally]').forEach(b=>{const on=s.has(b.dataset.tally);b.classList.toggle('on',on);b.setAttribute('aria-checked',on);const i=b.querySelector('.tl-ck');if(i)i.classList.toggle('on',on);});
- el.hidden=false;document.getElementById('tally-b').innerHTML=`<span class="tl-t"><b>${n}</b> product${n===1?'':'s'} for ${C.pr}</span>`;
+ el.hidden=!mods.length;document.body.classList.toggle('tl-on',!!mods.length);/* only once a rep checks a product; Universal AI then rides along pinned first */document.getElementById('tally-b').innerHTML=`<svg class="tl-bi" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl-t"><b>${n}</b><span class="tl-w"> product${n===1?'':'s'}</span></span>`;document.getElementById('tally-b').setAttribute('aria-label',`${n} products in the proposal for ${C.pr}`);
  const p=document.getElementById('tally-p');
  p.innerHTML=`<div class="tl-h"><b>Proposal for ${C.pr}</b><span>${n} product${n===1?'':'s'} selected</span></div><ul><li class="tl-main"><span class="tl-ic">${ic(TL_MAIN.icon,18)}</span><div><a href="${TL_MAIN.href}" class="tl-n">${TL_MAIN.name}</a><span class="tl-tag">Main product</span><p>${TL_MAIN.sum}</p></div><span class="tl-lock" title="Always included" aria-label="Always included">${TL_CK}</span></li>${mods.map(m=>`<li><span class="tl-ic">${ic(m.icon,18)}</span><div><a href="#/included/${INC_SLUG[m.key]}" class="tl-n">${esc(INC_NAME[m.key]||m.name)}</a><p>${TALLY_SUM[m.key]||esc(m.short||'')}</p></div><button type="button" class="tl-x" data-tally="${m.key}" aria-label="Remove ${esc(INC_NAME[m.key]||m.name)}">✕</button></li>`).join('')}</ul>`;
- tlPos();}
+ if(!mods.length)tlOpen(false);tlPos();}
 function tlOpen(v){const p=document.getElementById('tally-p'),b=document.getElementById('tally-b');if(!p)return;p.hidden=!v;b.setAttribute('aria-expanded',!!v);document.getElementById('tally').classList.toggle('open',!!v);}
 document.addEventListener('click',e=>{const t=e.target.closest?e.target:null;if(!t)return;
  const ck=t.closest('[data-tally]');if(ck){e.preventDefault();e.stopPropagation();const s=tlGet(),k=ck.dataset.tally;if(k===TL_MAIN.key){tlPaint();return;}s.has(k)?s.delete(k):s.add(k);tlSave(s);tlPaint();return;}
