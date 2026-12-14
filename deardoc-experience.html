@@ -2169,6 +2169,42 @@ section#tour.sec{padding-top:40px}
 .gpp-nav{all:unset;cursor:pointer;position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #dadce0;box-shadow:0 2px 8px rgba(60,64,67,.3);display:grid;place-items:center;font-size:28px;line-height:1;color:#3c4043;z-index:3}.gpp-nav[hidden]{display:none}.gpp-nav:hover{background:#f8f9fa}.gpp-nav.next{right:-14px}.gpp-nav.prev{left:-14px}
 .gpp-note{margin:10px 0 0;font-size:12.5px;color:#70757a}
 @media (max-width:560px){.gpp-body{padding:18px 14px 18px}.gpp-h{font-size:21px}.gpp-card{width:min(74vw,248px)}.gpp-q{display:none}.gpp-bar{gap:10px;padding:8px 10px}.gpp-bar .gpm-word{margin-right:auto}.gpp-nav.next{right:-6px}.gpp-nav.prev{left:-6px}}
+
+/* v93: doctor photo (else logo, else initials) as the channel / page avatar in the YouTube + social mockups */
+.ycp-av,.ydchl,.ydme,.fb-av,.ig-av,.ydav{position:relative}
+.av-in{position:absolute!important;inset:0;border-radius:50%;overflow:hidden}
+.av-in>.me-ini{font-size:inherit!important;font-weight:inherit;letter-spacing:.02em;border-radius:50%}
+.ycp-av .av-in>.me-ini{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.ig-av i{z-index:2}
+.ygv-m{display:flex!important;align-items:center;gap:6px;min-width:0}.ygv-m>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ygv-ch{position:relative;flex:none;width:20px;height:20px;border-radius:50%;font-size:8px;font-weight:700;color:#fff}
+.ydrp-me{display:flex;gap:8px;margin-top:8px;padding:8px;border-radius:10px;background:#f6f7f9}.ydrp-me .ydav{width:24px;height:24px;font-size:9px;color:#fff}.ydrp-me p{margin:2px 0 0}
+.fb-phone[data-avimg] .fb-scr .msg.bot::before{content:'';background:var(--avimg) center 22%/cover no-repeat,#E5E7EB}
+.fb-phone[data-avimg="lg"] .fb-scr .msg.bot::before{background:#fff var(--avimg) center/78% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+/* v93: Website-tab mock chat is interactive (was pointer-events:none) */
+.wsc-static .wsc-chat[data-wsm-chat]{pointer-events:auto}
+.wsc-static .wsc-chat[data-wsm-chat] .qr button,.wsc-static .wsc-chat[data-wsm-chat] .wsc-send,.wsc-static .wsc-chat[data-wsm-chat] .bk-opts button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wsc-static .wsc-chat[data-wsm-chat] .wsc-in{display:flex;align-items:center;gap:8px}
+.wsc-static .wsc-chat[data-wsm-chat] .wsc-input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#111827;padding:6px 0}
+.wsc-static .wsc-chat[data-wsm-chat] .wsc-input::placeholder{color:#9CA3AF}
+.wsc-static .wsc-chat[data-wsm-chat] .wsc-send{border:0;padding:0}
+.wsc-static.wsc-static .wsc-chat[data-wsm-chat]{display:flex;flex-direction:column}
+.wsc-static.wsc-static .wsc-chat[data-wsm-chat] .cb{flex:1 1 auto;min-height:60px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wsc-p .wsc-chat.wsc-sheet[data-wsm-chat]{max-height:calc(100% - 64px)}
+.wsc-d .wsc-chat[data-wsm-chat]{max-height:calc(100% - 130px)}.wsc-t .wsc-chat[data-wsm-chat]{max-height:calc(100% - 110px)}
+@media (max-width:760px){.wsc-static.wsc-d .wsc-chat[data-wsm-chat],.wsc-static.wsc-t .wsc-chat[data-wsm-chat]{max-height:calc(100% - 130px)}}
+.wsc-chat[data-wsm-chat] .wsm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.wsm-form{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px;padding:10px;border:1px solid #E5E7EB;border-radius:12px;background:#F9FAFB}
+.wsm-form input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #D1D5DB;border-radius:8px;background:#fff;color:#111827;min-width:0}
+.wsc-chat .wsm-form input{font-size:13px}@media (hover:none){.wsc-chat .wsm-form input{font-size:16px}}
+.wsm-form button{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border:0;border-radius:8px;background:var(--wt,#0F766E);color:#fff;cursor:pointer}
+.wsm-form small{font-size:10.5px;color:#6B7280}
+@media (hover:none){.wsc-static .wsc-chat[data-wsm-chat] .wsc-input{font-size:16px}}
+.wsc-chat[data-wsm-chat] .wsm-chips{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;margin:4px 0 6px auto}
+.wsc-chat[data-wsm-chat] .wsm-chips button{background:#fff;color:var(--wt,#0F766E);box-shadow:inset 0 0 0 1.5px var(--wt,#0F766E);border-radius:999px;padding:7px 12px;font-size:12.5px;line-height:1.25}
+.wsc-chat[data-wsm-chat] .wsm-chips button:hover{background:color-mix(in srgb,var(--wt,#0F766E) 8%,#fff);filter:none}
+.wsc-static.wsc-static .wsc-chat[data-wsm-chat] .cb{max-height:none}
+.wsc-p .wsc-chat.wsc-sheet[data-wsm-chat]{max-height:74%}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2386,7 +2422,7 @@ function ctx(){
   // a typed (custom) specialty is shown exactly as typed; content comes from the closest vertical (or generic)
   const b=P.vkey==='generic'?genericFor(P.vcustom||P.specialty):V[P.vkey];
   const v=P.vcustom&&P.vkey!=='generic'?Object.assign({},b,{label:P.vcustom}):b;
-  const city=P.city||'your city', st=P.state||'';
+  const st=P.state||'',stw=String(st).replace(/[^A-Za-z ]/g,''),city=String(P.city||'your city').replace(stw?new RegExp(',\\s*'+stw+'$','i'):/$^/,'')||'your city';   // v93: a city that already ends in its state ("San Francisco, CA") isn't shown as "San Francisco, CA, CA"
   C={v,pr:esc(P.practice),city:esc(city),st:esc(st),loc:esc(st?`${city}, ${st}`:city),doc:esc(P.doctor),rep:esc(P.rep),site:esc(P.website),
      search:esc(`${v.search} in ${city}`),hero:esc(v.hero.replace('{city}',city)),heroSub:esc(v.heroSub.replace('{city}',city)),ini:initials(P.practice)};
   if(typeof specApply==='function')specApply();
@@ -2721,6 +2757,9 @@ const meIni=()=>{const d=String(P.doctor||'').replace(/\(.*?\)/g,' ').split(',')
 const meLogo=()=>safePhoto(P.logo);
 const meLayers=(alt,photo)=>{const ph=photo===undefined?safePhoto(P.photo):photo,lg=meLogo();
   return `<span class="me-ini" aria-hidden="true">${meIni()}</span>${lg?`<img class="me-logo" src="${esc(lg)}" alt="${esc(C.pr?String(C.pr).replace(/<[^>]+>/g,''):'')} logo" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${ph?`<img class="me-ph" src="${esc(ph)}" alt="${esc(alt||'')}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}`;};
+// v93: the practice's channel / page avatar in social + YouTube mockups: the doctor photo (circle crop), else the logo, else initials
+const avIn=()=>`<span class="av-in me-av">${meLayers(String(C.pr||P.practice||'').replace(/<[^>]+>/g,''))}</span>`;
+const avImg=()=>{const ph=safePhoto(P.photo),lg=meLogo();return ph?{u:ph,k:'ph'}:lg?{u:lg,k:'lg'}:null;};
 const hgPhoto=(src,alt)=>`<div class="hg-av">${HG_SIL}${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
 // compact Healthgrades rows (same density as the Google example): photo · name/credential · stars · specialty · distance/city · buttons
 function hgRow({me,rec,photo,alt,name,sp,rt,cnt,loc}){const av=me?`<div class="hg-av me-av">${meLayers(alt)}</div>`:hgPhoto(photo,alt);
@@ -2953,7 +2992,7 @@ function igDM(){const h=esc(igHandle()),ini=esc(String(C.ini||igHandle().slice(0
  const sv=(d,w=24)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
  return `<div class="ig-wrap"><div class="ig-phone"><div class="ig-scr" id="chat-ig" data-chat data-no-carriers="1" role="region" aria-label="Instagram direct message demo">
   <div class="ig-sb"><b>11:44</b><span>${sv('<path d="M2 20h2v-3H2zM7 20h2v-6H7zM12 20h2v-9h-2zM17 20h2V8h-2z" fill="currentColor" stroke="none"/>',16)}${sv('<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',16)}<i class="ig-bat"></i></span></div>
-  <div class="ig-hd">${sv('<path d="M15 5l-7 7 7 7"/>',26)}<span class="ig-av"><span>${ini}</span><i></i></span><div class="ig-who"><b>${h}</b><small>Active Now</small></div><span class="ig-hi">${sv('<rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/>',26)}${sv('<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/>',26)}</span></div>
+  <div class="ig-hd">${sv('<path d="M15 5l-7 7 7 7"/>',26)}<span class="ig-av">${avIn()}<i></i></span><div class="ig-who"><b>${h}</b><small>Active Now</small></div><span class="ig-hi">${sv('<rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/>',26)}${sv('<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/>',26)}</span></div>
   <div class="cb"><div class="ig-ts">Today 5:13 PM</div><div class="msg bot">How can I help you today?</div></div>
   <div class="ig-qr">${['What insurance do you accept?','What are your hours?','I’d like to book an appointment'].map(q=>`<button type="button" data-igq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
   <form class="ig-in" data-chat-form autocomplete="off"><span class="ig-cam">${sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',20)}</span><input class="cin-i ig-i" type="text" name="msg" maxlength="240" placeholder="Message..." aria-label="Message ${h}" enterkeyhint="send" autocomplete="off" autocapitalize="sentences"><span class="ig-ic">${sv('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',22)}${sv('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',22)}${sv('<path d="M15 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h5l8-8V8a5 5 0 0 0-5-5z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/>',22)}</span><button type="submit" class="ig-send">Send</button></form>
@@ -4304,11 +4343,12 @@ function bookingPanel(c,S,existing,alive){return new Promise(res=>{
 // Uses the personalized practice / doctor / city / services. Never quotes prices or invents hours.
 const chNorm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'");
 // A person's name in the practice field (solo practitioners) reads oddly as "here at Ryan LaMarca"; use "Ryan LaMarca's office".
-function chatPractice(){const p=String(P.practice||'').trim(),d=String(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');
+function chatPractice(){if(_chC&&_chC.dataset&&_chC.dataset.pr)return _chC.dataset.pr;   // v93: the Website-tab mock chat may use a sample practice name
+  const p=String(P.practice||'').trim(),d=String(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');
   const nz=x=>x.toLowerCase().replace(/^dr\.?\s+/,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
   if(p&&d&&nz(p)===nz(d))return p+"'s office";return p||'our practice';}
 const chDoc=()=>{const d=String(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');return d?'Dr. '+d:'';};
-const chLoc=()=>[P.city,P.state].filter(Boolean).join(', ');
+const chLoc=()=>{const c=String(P.city||'').trim(),s=String(P.state||'').trim().replace(/[^A-Za-z ]/g,'');return c&&s&&new RegExp(',\\s*'+s+'$','i').test(c)?c:[c,s].filter(Boolean).join(', ');};   // v93: no "San Francisco, CA, CA"
 const chList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'');
 function chSvc(){try{return (typeof webServices==='function'?webServices():C.v.services.slice(0,5)).filter(Boolean);}catch(e){return [];}}
 // returns {t:text, opts:bool (show the option buttons again), book:bool (start the booking flow after replying)}
@@ -4585,13 +4625,13 @@ function ydViewHTML(){const v=YD.view;
  if(v==='content'){const q=YD.q.toLowerCase();const rows=YD_VIDS.map((x,i)=>[x[0],x[1],x[2]+' views',ydThumb(x[5],x[1],1),i]).filter(r=>!q||r[0].toLowerCase().includes(q));
   return `<h4 class="ydtt">Channel content</h4><div class="ydcard">${rows.length?rows.map(r=>`<button type="button" class="ydrow" data-ydv="${r[4]}">${r[3]}<span class="ydrow-t"><b>${esc(r[0])}</b><small>${r[1]?'Public · '+r[1]:'Public'}</small></span><span class="ydrow-v">${r[2]}</span></button>`).join(''):'<p class="ydmut" style="padding:14px">No videos match “'+esc(YD.q)+'”.</p>'}</div>`;}
  if(v==='analytics')return `<h4 class="ydtt">Channel analytics</h4><div class="ydtabs" role="tablist">${[['views','Views'],['watch','Watch time'],['subs','Subscribers']].map(a=>`<button type="button" role="tab" aria-selected="${YD.metric===a[0]||(a[0]==='subs'&&YD.metric==='gained')}" class="${YD.metric===a[0]||(a[0]==='subs'&&YD.metric==='gained')?'on':''}" data-ydm="${a[0]}">${a[1]}</button>`).join('')}</div>${ydCardChart('Overview')}<div class="ydk-row" style="margin-top:12px">${ydKpis()}</div>`;
- if(v==='comments')return `<h4 class="ydtt">Channel comments</h4><p class="ydmut" style="margin:0 0 8px">Sample comments, for illustration only.</p><div class="ydcard">${YD_COMM.map((c,i)=>`<div class="ydcm"><span class="ydav">${esc(c[0][0])}</span><div><b>${esc(c[0])}</b> <small>${c[2]}</small><p>${esc(c[1])}</p><div class="ydcma"><button type="button" class="${YD.like[i]?'on':''}" data-ydlike="${i}">${YD.like[i]?'♥':'♡'} ${YD.like[i]?'Liked':'Like'}</button><button type="button" data-ydrep="${i}">Reply</button></div>${YD.replied[i]?'<div class="ydrp">Reply sent (example). Thanks for watching!</div>':''}</div></div>`).join('')}</div>`;
+ if(v==='comments')return `<h4 class="ydtt">Channel comments</h4><p class="ydmut" style="margin:0 0 8px">Sample comments, for illustration only.</p><div class="ydcard">${YD_COMM.map((c,i)=>`<div class="ydcm"><span class="ydav">${esc(c[0][0])}</span><div><b>${esc(c[0])}</b> <small>${c[2]}</small><p>${esc(c[1])}</p><div class="ydcma"><button type="button" class="${YD.like[i]?'on':''}" data-ydlike="${i}">${YD.like[i]?'♥':'♡'} ${YD.like[i]?'Liked':'Like'}</button><button type="button" data-ydrep="${i}">Reply</button></div>${YD.replied[i]?`<div class="ydrp ydrp-me"><span class="ydav">${avIn()}</span><div><b>${C.pr}</b> <small>just now</small><p>Thanks for watching! (example reply)</p></div></div>`:''}</div></div>`).join('')}</div>`;
  const info={subtitles:['Subtitles','Add captions so more people can follow along. This is a placeholder panel in the example dashboard.'],copyright:['Copyright','No copyright issues found. (Sample status for this example.)'],earn:['Earn','Monetization settings would appear here. Placeholder panel in the example dashboard.'],custom:['Channel customization','Layout, branding and basic info for '+(C.pr||'the practice')+'’s channel. Placeholder panel in the example dashboard.'],audio:['Audio library','Free music and sound effects for videos. Placeholder panel in the example dashboard.']}[v];
  return `<h4 class="ydtt">${info[0]}</h4><div class="ydcard"><p class="ydmut" style="margin:0;padding:6px 2px">${info[1]}</p></div>`;}
 function ydHTML(){const pr=C.pr||'Your practice',ini=esc(String(C.ini||(C.pr||'DD').split(/\s+/).map(w=>w[0]).join('').slice(0,2)).toUpperCase());
  return `<div class="ydw"><div class="mbp" data-ytd><div class="mbp-lid"><i class="mbp-cam"></i><div class="yds">
- <div class="ydtop-b"><span class="ydlogo"><svg viewBox="0 0 28 20" width="26" height="18" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 5.500v9l8-4.500z" fill="#fff"/></svg><b>Studio</b></span><label class="ydsr"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.200 12.600l5 5 1.400-1.400-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z" fill="currentColor"/></svg><input type="search" data-ydq placeholder="Search across your channel" aria-label="Search across your channel"></label><span class="ydic" data-tip="Help">?</span><span class="ydic" data-tip="Notifications"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.900V4a1 1 0 0 0-2 0v1.100A6 6 0 0 0 6 11v5l-2 2v1h16v-1z" fill="currentColor"/></svg><u></u></span><button type="button" class="ydup" data-ydup>UPLOAD</button><span class="ydme">${ini}</span></div>
- <div class="ydbody"><nav class="ydnav" aria-label="Studio menu"><div class="ydch"><span class="ydchl">${ini}</span><b>${pr}</b><small>Your channel</small></div>${YD_NAV.map(n=>`<button type="button" class="${YD.view===n[0]?'on':''}" data-ydnav="${n[0]}"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">${n[2]}</svg><span>${n[1]}</span></button>`).join('')}</nav>
+ <div class="ydtop-b"><span class="ydlogo"><svg viewBox="0 0 28 20" width="26" height="18" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 5.500v9l8-4.500z" fill="#fff"/></svg><b>Studio</b></span><label class="ydsr"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.200 12.600l5 5 1.400-1.400-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z" fill="currentColor"/></svg><input type="search" data-ydq placeholder="Search across your channel" aria-label="Search across your channel"></label><span class="ydic" data-tip="Help">?</span><span class="ydic" data-tip="Notifications"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.900V4a1 1 0 0 0-2 0v1.100A6 6 0 0 0 6 11v5l-2 2v1h16v-1z" fill="currentColor"/></svg><u></u></span><button type="button" class="ydup" data-ydup>UPLOAD</button><span class="ydme">${avIn()}</span></div>
+ <div class="ydbody"><nav class="ydnav" aria-label="Studio menu"><div class="ydch"><span class="ydchl">${avIn()}</span><b>${pr}</b><small>Your channel</small></div>${YD_NAV.map(n=>`<button type="button" class="${YD.view===n[0]?'on':''}" data-ydnav="${n[0]}"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">${n[2]}</svg><span>${n[1]}</span></button>`).join('')}</nav>
  <main class="ydmain" data-ydmain>${ydViewHTML()}</main></div><div class="yd-ex">Example dashboard · sample data</div></div></div><div class="mbp-base"></div></div></div>`;}
 function ydRender(){document.querySelectorAll('[data-ytd]').forEach(r=>{const m=r.querySelector('[data-ydmain]');if(!m)return;m.innerHTML=ydViewHTML();r.querySelectorAll('[data-ydnav]').forEach(b=>{if(b.closest('.ydnav'))b.classList.toggle('on',b.dataset.ydnav===YD.view);});});YD.fresh=false;cntScan();}
 // live ticker
@@ -4631,10 +4671,11 @@ document.addEventListener('pointermove',e=>{const h=e.target.closest&&e.target.c
 // ===== Interactive Messenger chat (Elite Social Media → Facebook AI). Replies come from chatSend()/emilyReply() in chatinput.js (no carriers). =====
 function fbDM(){const nm=String(C.pr||P.practice||'Your practice'),ini=esc(String(C.ini||String(C.pr||'DD').slice(0,2)).toUpperCase());
  const sv=(d,w=22,x='')=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="currentColor" ${x} aria-hidden="true">${d}</svg>`;
- return `<div class="fb-phone" style="--ini:'${ini}'"><img class="fb-frame" src="assets/services/hd/ad-call-bg-495.webp" alt="" width="495" height="910" draggable="false">
+ const ai=avImg();
+ return `<div class="fb-phone" style="--ini:'${ini}'${ai?`;--avimg:url(&quot;${esc(ai.u)}&quot;)`:''}"${ai?` data-avimg="${ai.k}"`:''}><img class="fb-frame" src="assets/services/hd/ad-call-bg-495.webp" alt="" width="495" height="910" draggable="false">
  <div class="fb-scr" id="chat-fb" data-chat data-no-carriers="1" role="region" aria-label="Messenger chat demo">
   <div class="fb-sb"><b>11:44</b><span class="fb-sbi">${sv('<path d="M2 20h2v-3H2zM7 20h2v-6H7zM12 20h2v-9h-2zM17 20h2V8h-2z"/>',14)}${sv('<path d="M12 6a13 13 0 0 1 10 4.500l-2 2A10 10 0 0 0 12 9a10 10 0 0 0-8 3.500l-2-2A13 13 0 0 1 12 6zm0 6a7 7 0 0 1 5 2l-2 2a4 4 0 0 0-6 0l-2-2a7 7 0 0 1 5-2zm0 6l1.500 1.500L12 21l-1.500-1.500z"/>',14)}<i class="fb-bat"></i></span></div>
-  <div class="fb-hd"><span class="fb-bk">${sv('<path d="M15.500 3.500 7 12l8.500 8.500 1.500-1.500L10 12l7-7z"/>',24)}</span><span class="fb-av"><span>${ini}</span></span><b class="fb-nm">${nm}</b><span class="fb-hi">${sv('<path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/>',22)}${sv('<path d="M3 6h11a2 2 0 0 1 2 2v2.500l5-3.500v10l-5-3.500V16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',24)}${sv('<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/>',24)}</span></div>
+  <div class="fb-hd"><span class="fb-bk">${sv('<path d="M15.500 3.500 7 12l8.500 8.500 1.500-1.500L10 12l7-7z"/>',24)}</span><span class="fb-av">${avIn()}</span><b class="fb-nm">${nm}</b><span class="fb-hi">${sv('<path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/>',22)}${sv('<path d="M3 6h11a2 2 0 0 1 2 2v2.500l5-3.500v10l-5-3.500V16a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',24)}${sv('<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/>',24)}</span></div>
   <div class="cb"><div class="msg bot">How can I help you today?</div></div>
   <div class="ig-qr fb-qr">${['What insurance do you accept?','What are your hours?','I’d like to book an appointment'].map(q=>`<button type="button" data-igq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
   <form class="fb-in" data-chat-form autocomplete="off"><span class="fb-ap">${sv('<path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/>',20)}</span><span class="fb-ap fb-hm">${sv('<path d="M4 8h3l2-2.500h6L17 8h3v11H4zm8 2.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/>',20)}${sv('<path d="M4 4h16v16H4zm2 12 3.500-4.500 2.500 3 3-4 3 5.500zM9 8a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z" fill-rule="evenodd"/>',20)}${sv('<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V21h2v-3.100A7 7 0 0 0 19 11z"/>',20)}</span><span class="fb-fld"><input class="cin-i fb-i" type="text" name="msg" maxlength="240" placeholder="Aa" aria-label="Message ${nm}" enterkeyhint="send" autocomplete="off" autocapitalize="sentences">${sv('<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.500 9a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zm7 0a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zM12 17.500a5.500 5.500 0 0 1-4.800-2.800h9.600a5.500 5.500 0 0 1-4.800 2.800z"/>',20,'class="fb-em"')}</span><span class="fb-up" aria-hidden="true">${sv('<path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.300l1-4.600v-.3a1.500 1.500 0 0 0-.4-1L13.200 1 7.600 6.600A2 2 0 0 0 7 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 1.800-1.200l3-7A2 2 0 0 0 23 12v-2z"/>',26)}</span><button type="submit" class="fb-send" aria-label="Send">${sv('<path d="M2 21 23 12 2 3v7l15 2-15 2z"/>',24)}</button></form>
@@ -4702,8 +4743,8 @@ function a11yMock(){const m=A11Y.mode,L=A11Y_I18.en;
 function ygInfo(){const loc=(typeof chLoc==='function'?chLoc():'')||'Your city',ph=P.phone||'(555) 123-4567',ad=P.address||loc;return {pr:C.pr,loc,ph:esc(String(ph)),ad:esc(String(ad)),ini:esc(String(C.ini||String(C.pr).slice(0,2)).toUpperCase()),h:'@'+String(P.practice||C.pr).toLowerCase().replace(/&amp;|&/g,'and').replace(/[^a-z0-9]+/g,'').slice(0,30)};}
 const YG_REV=[['Sample reviewer A','5','Friendly team and a quick visit. Easy to book online.','2 weeks ago'],['Sample reviewer B','5','Explained everything clearly. Would recommend.','1 month ago'],['Sample reviewer C','4','Great care. Parking can be tight at busy times.','2 months ago']];
 const ygStars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
-function ygVidCard(i,cls){const v=YT_EX[i];return `<button type="button" class="ygv ${cls||''}" data-ydv="${i}"><span class="ydt img"><img src="${v.img}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg><em>${v.dur}</em></span><b>${esc(v.t)}</b><small>${i?'YouTube':'YouTube'} · Example video</small></button>`;}
-function ygChannel(back){const I=ygInfo();return `<div class="ycp" data-ycp>${back?'<button type="button" class="ycp-back" data-yg-back>← Back to Google</button>':''}<div class="ycp-ban"></div><div class="ycp-hd"><span class="ycp-av">${I.ini}</span><div><h4>${I.pr} <span class="ycp-ok" title="Verified">✓</span></h4><div class="ycp-m">${I.h} · 12.4K subscribers · 2 videos</div><div class="ycp-m">Videos from ${I.pr}, ${I.loc}.</div><button type="button" class="ycp-sub" data-yg-sub>Subscribe</button></div></div>
+function ygVidCard(i,cls){const v=YT_EX[i];return `<button type="button" class="ygv ${cls||''}" data-ydv="${i}"><span class="ydt img"><img src="${v.img}" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg><em>${v.dur}</em></span><b>${esc(v.t)}</b><small class="ygv-m"><span class="ygv-ch">${avIn()}</span><span>${C.pr} · Example video</span></small></button>`;}
+function ygChannel(back){const I=ygInfo();return `<div class="ycp" data-ycp>${back?'<button type="button" class="ycp-back" data-yg-back>← Back to Google</button>':''}<div class="ycp-ban"></div><div class="ycp-hd"><span class="ycp-av">${avIn()}</span><div><h4>${I.pr} <span class="ycp-ok" title="Verified">✓</span></h4><div class="ycp-m">${I.h} · 12.4K subscribers · 2 videos</div><div class="ycp-m">Videos from ${I.pr}, ${I.loc}.</div><button type="button" class="ycp-sub" data-yg-sub>Subscribe</button></div></div>
  <div class="ycp-tabs" role="tablist">${['Home','Videos','Shorts'].map((t,i)=>`<button type="button" data-yg-ctab="${i}" class="${i?'':'on'}">${t}</button>`).join('')}</div>
  <div class="ycp-b" data-ycp-b="0"><div class="ycp-feat">${ygVidCard(0,'big')}</div><h5>Latest videos</h5><div class="ycp-grid">${ygVidCard(0)}${ygVidCard(1)}</div></div>
  <div class="ycp-b" data-ycp-b="1" hidden><div class="ycp-grid">${ygVidCard(0)}${ygVidCard(1)}</div></div>
@@ -4728,7 +4769,7 @@ function ygGbp(){const I=ygInfo();return `<div class="ygw"><div class="mbp" data
  <section data-yg-sec="1"><h5>Reviews <small>(sample)</small></h5>${YG_REV.map(r=>`<div class="yg-rv"><b>${r[0]}</b> <span class="yg-st">${ygStars(+r[1])}</span> <small>${r[3]}</small><p>${r[2]}</p></div>`).join('')}<h5>Questions &amp; answers <small>(sample)</small></h5><div class="yg-rv"><b>Q:</b> Are you accepting new patients?<p><b>A:</b> Yes, please call the office or request an appointment online.</p></div></section>
  <section data-yg-sec="2"><h5>Photos</h5><div class="yg-ph">${[0,1,2,3,4,5].map(i=>`<i style="background-image:url(${webHero()});background-position:${[0,50,100,25,75,10][i]}% ${[0,40,100,70,20,90][i]}%"></i>`).join('')}</div><h5>Updates <small>(sample)</small></h5><div class="yg-rv"><b>Sample update</b> <small>1 week ago</small><p>Watch our latest videos on YouTube.</p></div></section>
  <section data-yg-sec="3"><h5>About</h5><p>Hours: Mon–Fri, Closes 6 PM (sample). ${I.pr}, ${I.loc}.</p></section></div><div class="yd-ex" style="position:sticky;float:right;bottom:6px">Example profile · sample data</div></div></div><div class="mbp-base"></div></div></div>`;}
-function ygPhone(){const I=ygInfo();return `<div class="fb-phone ygph" data-ygph><img class="fb-frame" src="assets/services/hd/ad-call-bg-495.webp" alt="" width="495" height="910" draggable="false"><div class="fb-scr"><div class="fb-sb"><b>11:44</b></div><div class="ygph-sc" tabindex="0" aria-label="Scrollable example YouTube channel"><div class="ycp-ban"></div><div class="ycp-hd"><span class="ycp-av">${I.ini}</span><div><h4>${I.pr} <span class="ycp-ok">✓</span></h4><div class="ycp-m">${I.h} · 12.4K subscribers</div></div></div><button type="button" class="ycp-sub wide" data-yg-sub>Subscribe</button>
+function ygPhone(){const I=ygInfo();return `<div class="fb-phone ygph" data-ygph><img class="fb-frame" src="assets/services/hd/ad-call-bg-495.webp" alt="" width="495" height="910" draggable="false"><div class="fb-scr"><div class="fb-sb"><b>11:44</b></div><div class="ygph-sc" tabindex="0" aria-label="Scrollable example YouTube channel"><div class="ycp-ban"></div><div class="ycp-hd"><span class="ycp-av">${avIn()}</span><div><h4>${I.pr} <span class="ycp-ok">✓</span></h4><div class="ycp-m">${I.h} · 12.4K subscribers</div></div></div><button type="button" class="ycp-sub wide" data-yg-sub>Subscribe</button>
  <div class="ycp-tabs" role="tablist">${['Home','Videos','Shorts','Community'].map((t,i)=>`<button type="button" data-yg-ptab="${i}" class="${i?'':'on'}">${t}</button>`).join('')}</div>
  <div data-ygp-b="0"><h5>Videos</h5>${ygVidCard(0,'row')}${ygVidCard(1,'row')}</div><div data-ygp-b="1" hidden>${ygVidCard(0,'row')}${ygVidCard(1,'row')}</div><div data-ygp-b="2" hidden><p class="ydmut" style="padding:16px">No Shorts yet in this example.</p></div><div data-ygp-b="3" hidden><p class="ydmut" style="padding:16px">No community posts yet in this example.</p></div><div class="yd-ex" style="position:static;display:inline-block;margin:8px 12px">Example · sample data</div></div></div></div>`;}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const r=t.closest('[data-ytg]')||t.closest('[data-ygph]');if(!r)return;
@@ -4862,7 +4903,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 // ===== Website tab: "Fully Responsive Websites from DearDoc" (Desktop / Tablet / Phone) =====
 // A recreation of the DearDoc example practice website (white header with serif name, full-width interior photo hero, DearDoc chat
 // open on top). Everything follows the pitched specialty: name, subline, tagline, services in Emily's greeting, URL and hero photo.
-// Display-only (the live, clickable chat demo is the "Website Chat" section).
+// v93: the chat on these mockups is live too (typed messages, quick buttons, a demo-only booking flow; nothing is stored).
 const WEB_SAMPLE={ortho:'Lakeview Orthodontics',oralsurg:'Summit Oral & Facial Surgery',perio:'Cedar Periodontics',endo:'Harbor Endodontics',peddent:'Little Smiles Pediatric Dentistry',
  plastic:'Riverstone Plastic Surgery',derm:'Clear Skin Dermatology',medspa:'Glow Aesthetics Med Spa',chiro:'Evergreen Chiropractic',pt:'Summit Physical Therapy',hearing:'Clear Sound Audiology',
  ophth:'Bright Eyes Ophthalmology',eye:'Lakeside Eye Care',vet:'Riverside Veterinary Clinic',peds:'Little Oaks Pediatrics',urgent:'Main Street Urgent Care',obgyn:'Willow Women’s Health',
@@ -4878,18 +4919,18 @@ function webId(){const given=P.practice&&P.practice!==DEFAULTS.practice||P.opp;l
 function webSpecialist(){const n=wsCap(C.v.noun||'');return /(ist|ian|or|er|doctor|surgeon|physician|provider|practitioner|nurse|therapist|specialist|spa|care|clinic)$/i.test(n)?n:(n?n+' Specialist':'Specialist');}
 function webGreetFor(pr){const sv=webServices();return `Hi! 👋\nMy name is Emily and I’m your assistant here at ${pr}. We offer ${sv.slice(0,-1).join(', ')} and ${sv[sv.length-1]}.`;}
 const WS_Q=[['Schedule Appointment','pri'],['Our services',''],['Insurance questions','']];
-const wsBtns=()=>`<div class="qr">${WS_Q.map(x=>`<button type="button" tabindex="-1" class="${x[1]}">${x[0]}</button>`).join('')}</div>`;
+const wsBtns=()=>`<div class="qr">${WS_Q.map(x=>`<button type="button" class="${x[1]}" data-wsm-q="${x[0]}">${x[0]}</button>`).join('')}</div>`;
 const wsHdr=(id)=>`<div class="wsc-h1"><span class="wsc-av"><img class="em-ph" src="assets/emily/emily-avatar.png" width="160" height="160" alt="Emily" decoding="async"></span><span class="wsc-who"><small>CHAT WITH</small>Emily</span><button type="button" class="wsc-x" data-wsm-toggle aria-label="Close chat">×</button></div><div class="wsc-lang">Chat with us in any language</div>`;
 const wsMsgs=(id)=>`<div class="cb"><div class="msg bot">${esc(webGreetFor(id.pr))}</div></div>`;
-const wsInput=()=>`<div class="wsc-in"><span class="wsc-input">Type a message…</span><span class="wsc-send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg></span></div><div class="wsc-pw">Powered by <b>DearDoc</b></div>`;
-const wsChat=(id,cls)=>`<div class="wsc-chat ${cls||''}" role="img" aria-label="DearDoc chat open on the practice website">${wsHdr(id)}${wsMsgs(id)}${wsBtns()}${wsInput()}</div>`;
+const wsInput=()=>`<form class="wsc-in" data-wsm-form autocomplete="off"><input class="wsc-input" type="text" name="msg" maxlength="240" placeholder="Type a message…" aria-label="Type a message to Emily" enterkeyhint="send" autocomplete="off" autocapitalize="sentences"><button class="wsc-send" type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg></button></form><div class="wsc-pw">Powered by <b>DearDoc</b></div>`;
+const wsChat=(id,cls)=>`<div class="wsc-chat ${cls||''}" data-wsm-chat data-pr="${id.pr}" role="region" aria-label="DearDoc chat on the example practice website (demo)">${wsHdr(id)}${wsMsgs(id)}${wsBtns()}${wsInput()}</div>`;
 const wsLaunch=()=>`<button type="button" class="wsc-launch" data-wsm-toggle aria-label="Open or close chat"><svg class="o" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="x">×</span></button>`;
 // X in the chat header and the launcher toggle the mock chat open/closed (pointer + click so taps work on phones); every render starts open
 function wsmToggle(b){const w=b.closest('.wsc-static');if(!w)return;const o=!w.classList.contains('open');w.classList.toggle('open',o);w.classList.toggle('wsm-closed',!o);const l=w.querySelector('.wsc-launch');if(l)l.setAttribute('aria-label',o?'Close chat':'Open chat');}
 let _wsmT=0;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wsm-toggle]');if(!b)return;e.preventDefault();e.stopPropagation();if(Date.now()-_wsmT<450)return;wsmToggle(b);},true);
 document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('[data-wsm-toggle]');if(!b)return;e.preventDefault();_wsmT=Date.now();wsmToggle(b);},{capture:true,passive:false});
 const wsHeroBg=(dir)=>`background-image:linear-gradient(${dir||'90deg'},rgba(10,20,35,.62),rgba(10,20,35,.15) 60%,rgba(10,20,35,0)),url(${webHero()})`;
-const wsNote=()=>`<div class="click-hint" style="margin-top:12px"><i></i>Example website. The live, clickable chat is in the Website Chat section</div>`;
+const wsNote=()=>`<div class="click-hint" style="margin-top:12px"><i></i>Example website. Try the chat: type a message or tap a button</div>`;
 function webSiteMock(dev){const id=webId(),sp=webSpecialist(),tag=`<span class="tag-illus wsc-tag">Example website</span>`;
   const kick=`Your Trusted ${C.city} ${esc(sp)}`,sub=`${esc(sp)} · ${C.loc}`;
   if(dev==='tablet')return `<div class="wsd-tablet"><div class="wsd-tag">${tag}</div><div class="wsd-tab"><div class="wsd-cam"></div><div class="wsc wsc-static open wsc-t"><div class="wsc-win">
@@ -4906,5 +4947,69 @@ function webSiteMock(dev){const id=webId(),sp=webSpecialist(),tag=`<span class="
     <nav><span>Services ▾</span><span>About ▾</span><span>${P.vkey==='vet'?'Pet Insurance':'Insurance'}…</span></nav></header>
    <div class="wsc-hero" style="${wsHeroBg()}"><div class="wsc-copy"><div class="wsc-kick">${kick}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div></div>
    ${wsChat(id)}${wsLaunch()}</div></div>`;}
+
+// ===== v93: live chat on the Website-tab mockups (desktop / tablet / iPhone). Scripted, keyword-based, client-side only; nothing typed is stored or sent. =====
+const wsmPr=c=>(c&&c.dataset.pr)||chatPractice();
+const wsmLoc=()=>chLoc();
+function wsmIntent(t){const q=chNorm(t);if(chEs(q))return '';
+  if(/suicid|kill (myself|me)|self[- ]?harm|overdos|want to die|crisis|emergenc|bleeding|can'?t breathe|chest pain|severe|urgent|\bpain\b|\bhurts?\b|toothache|swell/.test(q))return '';
+  if(/insur|coverage|covered|\bppo\b|\bhmo\b|medicaid|medicare|in[- ]network|out[- ]of[- ]network|aetna|cigna|blue ?cross|united ?health|humana|delta dental|metlife|\bvsp\b|eyemed/.test(q))return 'ins';
+  if(/price|pricing|\bcosts?\b|how much|\bfees?\b|afford|expens|quote|estimate|payment|financ|\bpay\b|cheap|discount|charge|\brates?\b|self[- ]pay|\bcash\b|\$/.test(q))return 'price';
+  if(/re-?schedul|cancel/.test(q))return '';
+  if(/appoint|schedul|\bbook|reserv|availab|opening|\bslots?\b|new patient|new client|come in|consult|see (the |a )?(doctor|dr)/.test(q))return 'book';
+  if(/\bhours?\b|\bopen\b|what time|weekend|saturday|sunday|where|locat|address|direction|parking/.test(q))return 'hours';
+  const sv=chSvc();if(sv.some(s=>{const w=chNorm(s);return q.includes(w)||w.split(/[^a-z]+/).some(x=>x.length>5&&q.includes(x));}))return '';
+  if(/services?\b|what do you (do|offer|treat)|do you offer|treatments?\b|what can you help/.test(q))return 'svc';
+  return '';}
+function wsmScroll(c){const cb=c.querySelector('.cb');if(cb)cb.scrollTop=cb.scrollHeight;}
+// a row of tappable chips under the last message: [label, action]
+function wsmChips(c,items){const cb=c.querySelector('.cb'),w=document.createElement('div');w.className='bk-opts wsm-chips';
+  items.forEach(([l,a])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.wsmAct=a;w.appendChild(b);});cb.appendChild(w);wsmScroll(c);}
+const wsmMain=c=>wsmChips(c,[['Schedule Appointment','book'],['Our services','svc'],['Insurance questions','ins']]);
+// a small inline form; fields: [name, type, placeholder, label]
+function wsmForm(c,kind,fields,btn,note){const cb=c.querySelector('.cb'),f=document.createElement('form');f.className='wsm-form';f.dataset.wsmKind=kind;f.setAttribute('autocomplete','off');
+  f.innerHTML=fields.map(x=>`<input name="${x[0]}" type="${x[1]}" placeholder="${esc(x[2])}" aria-label="${esc(x[3])}" maxlength="60" autocomplete="off"${x[1]==='tel'?' inputmode="tel"':''}>`).join('')+`<button type="submit">${esc(btn)}</button><small>${esc(note)}</small>`;
+  cb.appendChild(f);wsmScroll(c);}
+const wsmMask=p=>{const d=String(p||'').replace(/\D/g,'');return d.length>=4?'(•••) •••-'+d.slice(-4):'';};
+function wsmSlots(c,from){const ds=bkDays().slice(from,from+3),out=[];ds.forEach((d,i)=>{const s=BK_SLOTS[(i+from)%BK_SLOTS.length];out.push(fmtD(d,{weekday:'short',month:'short',day:'numeric'})+' · '+s[0]);if(i<1&&s[2])out.push(fmtD(d,{weekday:'short',month:'short',day:'numeric'})+' · '+s[2]);});
+  wsmChips(c,out.map(x=>[x,'slot:'+x]).concat(from?[]:[['Another time','more']]));}
+async function wsmRun(c,text,act){
+  text=String(text||'').trim().slice(0,240);if(!c||!text||c.dataset.busy)return;
+  c.dataset.busy='1';const g=c._wg=(c._wg||0)+1,alive=()=>c._wg===g&&c.isConnected;
+  const qr=c.querySelector('.qr');if(qr)qr.style.display='none';
+  c.querySelectorAll('.wsm-chips,.wsm-form').forEach(x=>x.remove());
+  const say=async(t,ms)=>{await typing(c,ms||Math.min(1300,500+t.length*5));if(!alive())throw 0;addMsg(c,'bot',t);};
+  const pr=wsmPr(c),loc=wsmLoc(),sv=chSvc();
+  try{
+    addMsg(c,'me',text);
+    act=act||wsmIntent(text);
+    if(act==='book'){await say(`I’d be happy to help you book a visit at ${pr}! Here are a few open times (example availability). Which works best for you?`);wsmSlots(c,0);}
+    else if(act==='more'){await say(`No problem! Here are a few more times. The ${pr} team can also find another time that suits you.`);wsmSlots(c,3);}
+    else if(act.startsWith('slot:')){const s=act.slice(5);c._wsmSlot=s;await say(`Great choice: ${s}. What name and phone number should the office use to confirm?`);
+      wsmForm(c,'book',[['name','text','Your name','Your name'],['phone','tel','Phone number','Phone number']],'Confirm','Demo only: nothing you type here is saved or sent.');}
+    else if(act==='svc'){await say(`Here’s what we offer at ${pr}${loc?' in '+loc:''}. Tap one to learn more:`);wsmChips(c,sv.map(s=>[s,'svc1:'+s]));}
+    else if(act.startsWith('svc1:')){const s=act.slice(5);await say(`${s} is one of the services we offer at ${pr}. The team will walk you through what to expect at your visit and confirm any costs with you first. Would you like to book a visit?`);wsmChips(c,[['Schedule Appointment','book'],['Other services','svc'],['Insurance questions','ins']]);}
+    else if(act==='ins'){await say(`Coverage depends on your specific plan. The ${pr} team will check your benefits before your visit, so you know what to expect.`);wsmChips(c,[['Verify my insurance','verify'],['Schedule Appointment','book']]);}
+    else if(act==='verify'){await say('Sure! Who is your insurance provider?');wsmForm(c,'ins',[['prov','text','Insurance provider','Insurance provider']],'Send','Demo only: nothing you type here is saved or sent.');}
+    else if(act==='price'){await say(`Costs depend on your visit and your insurance, so the ${pr} office will confirm pricing with you before any treatment. Would you like to book a consultation?`);wsmChips(c,[['Schedule Appointment','book'],['Insurance questions','ins']]);}
+    else if(act==='hours'){await say(`${loc?`We’re in ${loc}. `:''}The ${pr} team will confirm current hours and directions when you book, or you can tap “Call Us Today” at the top of the page. Would you like to book a visit?`);wsmChips(c,[['Schedule Appointment','book'],['Our services','svc']]);}
+    else if(act.startsWith('done:')){const k=act.slice(5);
+      if(k==='book'){const f=(c._wsmName||'').split(/\s+/)[0];await say(`You’re all set${f?', '+f:''}! In the live chat, ${pr} would get your request for ${c._wsmSlot||'that time'} and text you to confirm.`);addMsg(c,'sys','Demo only: nothing was saved or sent');}
+      else {await say(`Thanks! In the live chat, the ${pr} team would check your ${c._wsmProv||'insurance'} benefits and get back to you before your visit.`);addMsg(c,'sys','Demo only: nothing was saved or sent');}
+      if(alive())wsmMain(c);}
+    else {_chC=null;const r=emilyReply(text,c);_chC=null;c._await=null;const es=chEs(text.toLowerCase());
+      if(r.book){await say(r.t);wsmSlots(c,0);}
+      else if(r.fb){await say(es?`¡Buena pregunta! El equipo de ${pr}${loc?' en '+loc:''} puede ayudarte con eso. ¿Quieres que te ayude a agendar una cita?`:`Good question! The ${pr} team${loc?' in '+loc:''} can help with that. Would you like me to book a visit for you?`);wsmMain(c);}
+      else {await say(r.t);if(r.sys)addMsg(c,'sys',r.sys);wsmMain(c);}}
+  }catch(e){}finally{if(c._wg===g)c.dataset.busy='';}
+}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const c=t.closest('[data-wsm-chat]');if(!c)return;
+  const q=t.closest('[data-wsm-q]');if(q){e.stopPropagation();wsmRun(c,q.dataset.wsmQ,WS_Q.findIndex(x=>x[0]===q.dataset.wsmQ)===0?'book':/services/i.test(q.dataset.wsmQ)?'svc':'ins');return;}
+  const a=t.closest('[data-wsm-act]');if(a){e.stopPropagation();wsmRun(c,a.textContent,a.dataset.wsmAct);}},true);
+document.addEventListener('submit',e=>{const f=e.target;if(!f.closest)return;const c=f.closest('[data-wsm-chat]');if(!c)return;
+  if(f.matches('[data-wsm-form]')){e.preventDefault();const i=f.querySelector('input'),v=i.value;if(!v.trim()||c.dataset.busy)return;i.value='';wsmRun(c,v);return;}
+  if(f.matches('.wsm-form')){e.preventDefault();if(c.dataset.busy)return;const k=f.dataset.wsmKind,val=n=>{const x=f.querySelector(`[name="${n}"]`);return x?x.value.trim().slice(0,60):'';};
+    if(k==='book'){const n=val('name'),ph=val('phone');if(!n){const x=f.querySelector('[name="name"]');x.focus({preventScroll:true});return;}c._wsmName=n;wsmRun(c,n+(wsmMask(ph)?' · '+wsmMask(ph):''),'done:book');}
+    else {const pv=val('prov');if(!pv)return;c._wsmProv=pv;wsmRun(c,pv,'done:ins');}}},true);
 </script>
 </body></html>
