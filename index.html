@@ -2205,6 +2205,12 @@ section#tour.sec{padding-top:40px}
 .wsc-chat[data-wsm-chat] .wsm-chips button:hover{background:color-mix(in srgb,var(--wt,#0F766E) 8%,#fff);filter:none}
 .wsc-static.wsc-static .wsc-chat[data-wsm-chat] .cb{max-height:none}
 .wsc-p .wsc-chat.wsc-sheet[data-wsm-chat]{max-height:74%}
+
+/* v95: DearDoc nav dropdown (Ratio + DearDoc Dashboard) */
+.inc-menu.dd-menu{width:300px;max-width:calc(100vw - 20px);padding-bottom:6px;overflow:visible}
+.dd-menu a{align-items:center}
+#nav .dd-dd.cur{opacity:1;background:rgba(127,127,127,.12)}
+@media (max-width:760px){.inc-menu.dd-menu{left:10px;right:10px;width:auto;max-width:none;padding-bottom:6px}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -2945,7 +2951,8 @@ const routeCalc=()=>/^#\/calculator\b/.test(location.hash);
 const INC_OLD={'social':'elite-social-media','social-media':'elite-social-media'};
 const routeMod=()=>{const m=location.hash.match(/^#\/included\/([\w-]+)/);if(!m)return null;let sl=m[1];if(INC_OLD[sl]){sl=INC_OLD[sl];history.replaceState(null,'',location.pathname+location.search+'#/included/'+sl);}const k=Object.keys(INC_SLUG).find(k=>INC_SLUG[k]===sl);return k&&incMods().find(x=>x.key===k)?k:null;};
 function navHTML(){return `<div class="wrap"><a href="#hero" class="lg" style="color:inherit;text-decoration:none">${LOGO}DearDoc<span class="x">×</span><span class="pn">${C.pr}</span></a>
- <nav class="links"><a href="#why">Why</a><a href="#tour">Program tour</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="${window._route==='calc'?'cur':''}">Calculator</a><a href="#/deardoc/ratio-tutorial" class="${window._route==='dd'?'cur':''}">DearDoc</a><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}">Key Opinion Leaders</a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
+ <nav class="links"><a href="#why">Why</a><a href="#tour">Program tour</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="${window._route==='calc'?'cur':''}">Calculator</a><button type="button" class="inc-dd dd-dd ${window._route==='dd'?'cur':''}" id="dd-dd" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">DearDoc <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}">Key Opinion Leaders</a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
+ <div class="inc-menu dd-menu" id="dd-menu" role="menu" aria-label="DearDoc"><a href="#/deardoc/ratio-tutorial" role="menuitem" data-dd-item><span class="mi">${ic('pulse',16)}</span><span><b>Ratio</b><small>How clients see their Ratio breakdown</small></span></a><a href="https://my.getdeardoc.com/M4NgVpGmJjEKTfsxJfSc/q2Xkrkg9F0fM2QNyJyun/opportunities" target="_blank" rel="noopener noreferrer" role="menuitem" data-dd-item><span class="mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>DearDoc Dashboard</b><small>Opens in a new tab</small></span></a></div>
  <div class="inc-menu" id="inc-menu" role="menu"><a href="#included" role="menuitem" class="inc-ov"><b>First Call Appreciation</b><small>Everything included · core program overview</small></a><div class="inc-list">${incMods().sort((a,b)=>(b.key==='cc')-(a.key==='cc')).map(m=>`<div class="inc-it"><a href="#/included/${INC_SLUG[m.key]}" role="menuitem"><span class="mi">${ic(m.icon,16)}</span><span><b>${INC_NAME[m.key]}</b><small>${m.short}</small></span></a>${tlBox(m.key,INC_NAME[m.key])}</div>`).join('')}</div></div>
  <button class="gear" id="b-set" title="Personalize (S)">${ic('pen',17)}</button>${dtpHTML()}<a href="#/calculator" class="btn">See your numbers</a></div>`;}
 function heroHTML(){const pl=[['webmd','WebMD',40],['apple','Apple',46],['mnt','Medical News Today',26],['google','Google',44],['hg','Healthgrades',34]];
@@ -3847,7 +3854,7 @@ function render(keep){
   <section class="sec dark" id="included">${includedHTML()}</section>${footHTML()}`);
   if(isTP())tpMount();if(pr)rsMount();if(pk)renderPanel(pk);else renderPanel();watchMods();initCalc(document);observe();
   document.getElementById('b-set').onclick=toggleSettings;
-  {const cl=document.querySelector('#nav .links a.cur')||(/^#\/included\//.test(location.hash)&&document.getElementById('inc-dd'));if(cl&&innerWidth<=980){const l=cl.parentElement;l.scrollLeft=Math.max(0,cl.offsetLeft-20);}}
+  {const cl=document.querySelector('#nav .links a.cur')||(/^#\/included\//.test(location.hash)&&document.getElementById('inc-dd'))||(window._route==='dd'&&document.getElementById('dd-dd'));if(cl&&innerWidth<=980){const l=cl.parentElement;l.scrollLeft=Math.max(0,cl.offsetLeft-20);}}
   if(keep)scrollTo(0,y);
 }
 // hash routing: #/included/<product> opens that product's page; any other hash is the main page (anchors scroll normally)
@@ -3860,6 +3867,18 @@ function toggleIncMenu(){const m=document.getElementById('inc-menu'),b=document.
   m.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));}
 document.addEventListener('click',e=>{if(e.target.closest('#inc-dd')){e.preventDefault();toggleIncMenu();return;}if(!e.target.closest('#inc-menu'))closeIncMenu();},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeIncMenu();});
+// v95: DearDoc nav item is a small dropdown: Ratio (the existing #/deardoc/ratio-tutorial page) + DearDoc Dashboard (external, new tab)
+function closeDDMenu(focus){const m=document.getElementById('dd-menu'),b=document.getElementById('dd-dd');if(!m||!m.classList.contains('open'))return;m.classList.remove('open');if(b){b.setAttribute('aria-expanded','false');if(focus)b.focus();}}
+function toggleDDMenu(){const m=document.getElementById('dd-menu'),b=document.getElementById('dd-dd');if(!m||!b)return;const open=!m.classList.contains('open');
+  if(open){closeIncMenu();const r=b.getBoundingClientRect(),n=document.getElementById('nav').getBoundingClientRect();if(innerWidth>760){const w=300;m.style.left=Math.max(10,Math.min(r.left-n.left,innerWidth-w-10))+'px';m.style.top=(r.bottom-n.top+6)+'px';}else{m.style.left='';m.style.top=(n.height)+'px';}}
+  m.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));if(open){const f=m.querySelector('a');if(f&&e_kb)f.focus();}}
+let e_kb=false;
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('#dd-dd')){e.preventDefault();e_kb=e.detail===0;toggleDDMenu();return;}
+  if(t.closest('#dd-menu [data-dd-item]')){setTimeout(()=>closeDDMenu(),0);return;}if(!t.closest('#dd-menu'))closeDDMenu();},true);
+document.addEventListener('keydown',e=>{const m=document.getElementById('dd-menu');if(!m||!m.classList.contains('open'))return;
+  if(e.key==='Escape'){closeDDMenu(true);return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const it=[...m.querySelectorAll('a')],i=it.indexOf(document.activeElement);e.preventDefault();(it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length]||it[0]).focus();}});
+addEventListener('resize',()=>closeDDMenu());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wsc-toggle]');if(!b)return;const d=b.closest('.demo.launch');const c=d.querySelector('[data-chat]');if(d.classList.contains('open'))closeChat(c);else openWebChat();});
 function applyTheme(){const v=C.v,r=document.documentElement.style;r.setProperty('--accent',v.accent);r.setProperty('--accent2',v.accent2);r.setProperty('--accentSoft',`color-mix(in srgb, ${v.accent} 10%, transparent)`);document.title=`DearDoc × ${P.practice} — built for ${v.label}`;}
 let io;function observe(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
