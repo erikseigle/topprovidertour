@@ -2207,6 +2207,80 @@ section#tour.sec{padding-top:40px}
 .wsc-p .wsc-chat.wsc-sheet[data-wsm-chat]{max-height:74%}
 </style></head>
 <body>
+<!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
+<div id="dd-gate" role="dialog" aria-modal="true" aria-labelledby="dd-gate-h" style="display:none">
+<style>
+html.dd-gate-on,html.dd-gate-on body{overflow:hidden!important}
+html.dd-gate-on body>*:not(#dd-gate){visibility:hidden!important}
+#dd-gate{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0B1020;
+ background:radial-gradient(45% 55% at 12% 18%,rgba(79,70,229,.22),transparent 70%),radial-gradient(40% 50% at 88% 22%,rgba(6,182,212,.20),transparent 70%),radial-gradient(50% 55% at 60% 100%,rgba(79,70,229,.14),transparent 70%),#F7F8FB;overflow:auto}
+html.dd-gate-on #dd-gate{display:flex!important}
+#dd-gate .ddg-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:34px 30px 26px;box-shadow:0 30px 70px -30px rgba(16,24,40,.35),0 0 0 1px rgba(15,23,42,.06);box-sizing:border-box}
+#dd-gate .ddg-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+#dd-gate .ddg-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4F46E5,#06B6D4);display:grid;place-items:center;box-shadow:0 4px 14px rgba(79,70,229,.35)}
+#dd-gate h1{font-size:26px;line-height:1.2;margin:26px 0 8px;font-weight:800;letter-spacing:-.02em}
+#dd-gate p{margin:0 0 22px;color:#3B4256;font-size:15px;line-height:1.5}
+#dd-gate label{display:block;font-size:13px;font-weight:600;color:#3B4256;margin-bottom:6px}
+#dd-gate input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #D5D9E3;border-radius:12px;outline:0;background:#fff;color:#0B1020;transition:border-color .15s,box-shadow .15s}
+#dd-gate input:focus{border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+#dd-gate input[aria-invalid=true]{border-color:#DC2626}
+#dd-gate .ddg-err{min-height:20px;margin:6px 0 4px;font-size:13px;color:#DC2626}
+#dd-gate button{width:100%;font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;background:linear-gradient(135deg,#4F46E5,#06B6D4);box-shadow:0 10px 24px -10px rgba(79,70,229,.6);transition:filter .15s,transform .05s}
+#dd-gate button:hover{filter:brightness(1.05)}#dd-gate button:active{transform:translateY(1px)}
+#dd-gate button:focus-visible{outline:3px solid #0B1020;outline-offset:3px}
+#dd-gate .ddg-note{margin:16px 0 0;font-size:12px;color:#6B7280;text-align:center}
+@media (max-width:480px){#dd-gate{padding:16px;align-items:flex-start;padding-top:12vh}#dd-gate .ddg-card{padding:28px 22px 22px}#dd-gate h1{font-size:23px}}
+@media (prefers-reduced-motion:reduce){#dd-gate *{transition:none!important}}
+</style>
+<form class="ddg-card" id="dd-gate-f" novalidate>
+ <div class="ddg-brand"><span class="ddg-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>DearDoc</div>
+ <h1 id="dd-gate-h">Enter your email to continue</h1>
+ <p>Your personalized DearDoc presentation is ready.</p>
+ <label for="dd-gate-e">Work email</label>
+ <input id="dd-gate-e" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@getdeardoc.com" aria-describedby="dd-gate-err" required>
+ <div class="ddg-err" id="dd-gate-err" role="alert" aria-live="polite"></div>
+ <button type="submit">Continue</button>
+ <div class="ddg-note">DearDoc uses your email to know who viewed this page.</div>
+</form>
+</div>
+<script>
+(function(){
+ var KEY='dd_gate_email',URL_='https://script.google.com/macros/s/AKfycbyUKrkApJ2wupiZjTw4ovF2vP_DIyHJKN734KGTjOdYe7d6lz30JzUm2_53Wlz2ecBrAQ/exec',g=document.getElementById('dd-gate'),H=document.documentElement;
+ function get(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+ function put(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+ var RE=/^[^\s@<>()",;:]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}[A-Za-z0-9])?)*\.[A-Za-z]{2,24}$/;
+ var OK=function(v){v=String(v||'').trim();return v.length<=254&&RE.test(v)&&/^[^@]+@getdeardoc\.com$/i.test(v);};   // DearDoc team only: exact domain, no subdomains or lookalikes
+ function ua(){var u=navigator.userAgent||'';return u.slice(0,300);}
+ function practice(){try{if(typeof P!=='undefined'&&P&&P.practice&&!(typeof DEFAULTS!=='undefined'&&P.practice===DEFAULTS.practice&&!new URLSearchParams(location.search).get('practice')))return String(P.practice);}catch(e){}
+  try{return new URLSearchParams(location.search).get('practice')||'';}catch(e){return '';}}
+ // fire-and-forget: sendBeacon (POST, form-encoded), else a no-cors GET with a 4 s timeout. Errors are swallowed; nothing waits on it.
+ function log(ev,em){try{if(!URL_||URL_.indexOf('http')!==0)return;var q=new URLSearchParams(location.search),d=new URLSearchParams();
+   d.set('log','1');d.set('event',ev);d.set('email',String(em||'').slice(0,254));d.set('opp',(q.get('opp')||'').slice(0,18));d.set('practice',practice().slice(0,120));d.set('page',location.href.slice(0,300));d.set('ua',ua());
+   var ok=false;try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(URL_,d));}catch(e){}
+   if(!ok&&window.fetch){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){try{c&&c.abort();}catch(e){}},4000);
+     fetch(URL_+(URL_.indexOf('?')<0?'?':'&')+d.toString(),{mode:'no-cors',keepalive:true,credentials:'omit',cache:'no-store',signal:c?c.signal:undefined}).catch(function(){}).then(function(){clearTimeout(t);});}
+ }catch(e){}}
+ window.ddGateLog=log;
+ var em=get();if(em&&!OK(em)){em='';try{localStorage.removeItem(KEY);}catch(e){}}
+ if(em){ // remembered device: one light "return visit" log per browser session, after the page (and any ?opp= lookup) has had a moment to load
+  var once=function(){try{if(sessionStorage.getItem('dd_gate_ret'))return;sessionStorage.setItem('dd_gate_ret','1');}catch(e){}log('return',em);};
+  var later=function(){setTimeout(once,3000);};if(document.readyState==='complete')later();else window.addEventListener('load',later);
+  g.parentNode.removeChild(g);return;}
+ H.classList.add('dd-gate-on');
+ var f=document.getElementById('dd-gate-f'),inp=document.getElementById('dd-gate-e'),err=document.getElementById('dd-gate-err');
+ // typing in the gate never reaches the deck's keyboard shortcuts
+ g.addEventListener('keydown',function(e){e.stopPropagation();},true);
+ try{if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)setTimeout(function(){inp.focus({preventScroll:true});},30);}catch(e){}
+ inp.addEventListener('input',function(){if(err.textContent){err.textContent='';inp.removeAttribute('aria-invalid');}});
+ f.addEventListener('submit',function(e){e.preventDefault();var v=String(inp.value||'').trim();
+  if(v.length>254||!RE.test(v)){err.textContent='Please enter a valid email address.';inp.setAttribute('aria-invalid','true');inp.focus();return;}
+  if(!OK(v)){err.textContent='Please use your @getdeardoc.com email.';inp.setAttribute('aria-invalid','true');inp.focus();return;}
+  v=v.toLowerCase();put(v);try{sessionStorage.setItem('dd_gate_ret','1');}catch(e){}
+  H.classList.remove('dd-gate-on');g.parentNode.removeChild(g);try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  setTimeout(function(){log('first',v);},0);});
+})();
+</script>
+
 <div id="app"></div>
 <aside id="settings"></aside><div id="toast"></div>
 <script>// ===== DearDoc personalized deck =====
