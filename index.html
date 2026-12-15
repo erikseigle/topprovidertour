@@ -4251,15 +4251,20 @@ document.addEventListener('click',e=>{if(e.target.id!=='phf-reset')return;const 
 let SF_ITEMS=[],SF_PRICING=null;
 const tlNum=v=>(typeof v==='number'&&isFinite(v))?v:null;
 function tlSetItems(d){SF_ITEMS=[];SF_PRICING=null;
- if(d&&Array.isArray(d.lineItems))SF_ITEMS=d.lineItems.slice(0,60).map(x=>x&&typeof x==='object'?{name:String(x.name||x.lineName||'').slice(0,120),qty:tlNum(x.qty),unit:tlNum(x.unitPrice),list:tlNum(x.listPrice),pb:tlNum(x.pbPrice),total:tlNum(x.totalPrice),disc:tlNum(x.discount),months:tlNum(x.months)}:null).filter(x=>x&&x.name&&x.unit!=null);
+ if(d&&Array.isArray(d.lineItems))SF_ITEMS=d.lineItems.slice(0,60).map(x=>x&&typeof x==='object'?{name:String(x.name||x.lineName||'').slice(0,120),qty:tlNum(x.qty),unit:tlNum(x.unitPrice),list:tlNum(x.listPrice),pb:tlNum(x.pbPrice),total:tlNum(x.totalPrice),disc:tlNum(x.discount),months:tlNum(x.months),dd:tlNum(x.ddListPrice)}:null).filter(x=>x&&x.name&&x.unit!=null);
  if(d&&d.pricing&&typeof d.pricing==='object')SF_PRICING={amount:tlNum(d.pricing.oppAmount),duration:String(d.pricing.contractDuration||'').slice(0,40)};}
 // Salesforce product name -> deck product key (first match wins). 'uai' = Universal AI (the main product).
-const TL_MAP=[[/universal ai|^ai chat$|advanced ai chat|video ai chat|^voice ai$/i,'uai'],[/platinum reputation|review generator|review reply|testimonial displayer/i,'rep'],[/daily blog|enhanced daily blogs|\bblogs?\b/i,'blog'],
- [/google post/i,'gp'],[/premium seo|listing management|voice search/i,'seo'],[/website design|^website\b/i,'web'],[/social media|social ai|facebook ai|instagram ai/i,'esm'],[/missed call/i,'mca'],
- [/emr/i,'emr'],[/review removal/i,'rr'],[/accessibility|\bada\b/i,'ada'],[/auto.?dialer/i,'ad'],[/youtube/i,'yt'],[/care ?credit/i,'cc'],[/healthgrades|webmd/i,'hgn']];
+const TL_MAP=[[/universal ai|^ai chat$|advanced ai chat|video ai chat|^voice ai$/i,'uai'],[/platinum reputation|reputation management|review generator|review reply|testimonial displayer/i,'rep'],[/seo enhanced daily blogs|daily blog|\bblogs?\b/i,'blog'],
+ [/google post/i,'gp'],[/premium seo|seo package|listings? management|voice search|ai optimi[sz]ations?/i,'seo'],[/website design|^website\b/i,'web'],[/elite social|social media|social ai|facebook ai|instagram ai/i,'esm'],[/missed call/i,'mca'],
+ [/emr/i,'emr'],[/review removal/i,'rr'],[/accessibility|\bada\b/i,'ada'],[/auto.?dialer/i,'ad'],[/youtube|daily seo youtube/i,'yt'],[/care ?credit/i,'cc'],[/healthgrades|webmd/i,'hgn'],[/auto ?dial/i,'ad']];
 const tlKeyOf=n=>{for(const [re,k] of TL_MAP)if(re.test(n))return k;return '';};
-// retail per unit: Salesforce's list price on the line (else the standard pricebook price); only counts as retail when it is above the sales price
-const tlRetail=x=>{const r=x.list>0?x.list:(x.pb>0?x.pb:null);return r!=null&&r>x.unit?r:null;};
+// v101: retail per unit = DearDoc List Price (Monthly) (OpportunityLineItem.DearDoc_List_Price__c, Apps Script v13 'ddListPrice').
+// Only when that is missing (v12 response, or the field is empty) fall back to Salesforce's standard list price. Returns the raw retail (may be 0 or null).
+const tlRetailRaw=x=>x.dd!=null?x.dd:(x.list>0?x.list:(x.pb>0?x.pb:null));
+const tlFallback=x=>x.dd==null;
+// counts as a discount only when retail is above the price entered
+const tlRetail=x=>{const r=tlRetailRaw(x);return r!=null&&r>x.unit?r:null;};
+const TL_SRC=()=>SF_ITEMS.some(tlFallback)?(SF_ITEMS.every(tlFallback)?'list':'mixed'):'dd';
 const tlMoney=n=>{const v=Math.round(n*100)/100;return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});};
 // group the opp's lines by deck product; unmapped lines stay separate
 function tlGroups(){const g={},other=[];
@@ -4269,15 +4274,15 @@ function tlGroups(){const g={},other=[];
 const tlPriceOn=()=>SF_ITEMS.length>0;
 const tlUnitLbl=q=>q>1?'/mo':'';
 // the price block under a product's description
-function tlPriceHTML(o){if(!o)return '';const free=o.sale===0,off=o.hasRet&&o.retail>o.sale,save=o.retail-o.sale,pct=off?Math.round(save/o.retail*100):0,u=tlUnitLbl(o.q);
- return `<div class="tl-pr${free?' free':''}"><span class="tl-now">${free?'Free':tlMoney(o.unit)+`<small>${u}</small>`}</span>${off?`<s class="tl-was">${tlMoney(o.ret)}${u}</s><span class="tl-off">${pct}% off${free?'':' retail'}</span>`:''}${off&&o.q>1?`<span class="tl-sv">Save ${tlMoney(save/o.q)}${u}</span>`:''}</div>`;}
+function tlPriceHTML(o){if(!o)return '';const off=o.hasRet&&o.retail>o.sale,free=o.sale===0&&off,inc=o.sale===0&&!off,save=o.retail-o.sale,pct=off?Math.round(save/o.retail*100):0,u=tlUnitLbl(o.q);
+ return `<div class="tl-pr${free||inc?' free':''}"><span class="tl-now">${free?'Free':inc?'Included':tlMoney(o.unit)+`<small>${u}</small>`}</span>${off?`<s class="tl-was">${tlMoney(o.ret)}${u}</s><span class="tl-off">${pct}% off${free?'':' retail'}</span>`:''}${off&&o.q>1?`<span class="tl-sv">Save ${tlMoney(save/o.q)}${u}</span>`:''}</div>`;}
 function tlTotalsHTML(sel){const {g,other}=tlGroups();const rows=[];sel.forEach(k=>{if(g[k])rows.push(g[k]);});other.forEach(o=>rows.push(o));if(!rows.length)return '';
  const q=rows[0].q,mo=q>1&&rows.every(r=>r.q===q);   // every line is a monthly line with the same term -> totals per month, plus the term total
  const sale=rows.reduce((a,r)=>a+r.sale,0),retail=rows.reduce((a,r)=>a+r.retail,0),d=mo?q:1,u=mo?'/mo':'';
  const save=retail-sale,pct=retail>0&&save>0?Math.round(save/retail*100):0;
- return `<div class="tl-tot" aria-label="Proposal totals"><div class="tl-th">Totals${mo?' per month':''}</div><div class="tl-tr"><span>Retail total</span><b>${tlMoney(retail/d)}${u}</b></div><div class="tl-tr"><span>Their price</span><b>${tlMoney(sale/d)}${u}</b></div>${save>0?`<div class="tl-tr sv"><span>Total savings</span><b>${tlMoney(save/d)}${u} <em>${pct}% off</em></b></div>`:''}${mo?`<div class="tl-tr tl-term"><span>Over ${q} months</span><b>${tlMoney(sale)}${save>0?` <s>${tlMoney(retail)}</s>`:''}</b></div>`:''}<p class="tl-fn">Prices are from the opportunity in Salesforce${SF_PRICING&&SF_PRICING.duration?` (${esc(SF_PRICING.duration.toLowerCase())} term)`:''}. Retail is Salesforce’s list price; a discount only shows when the list price is above the price entered.</p></div>`;}
+ return `<div class="tl-tot" aria-label="Proposal totals"><div class="tl-th">Totals${mo?' per month':''}</div><div class="tl-tr"><span>Retail total</span><b>${tlMoney(retail/d)}${u}</b></div><div class="tl-tr"><span>Their price</span><b>${tlMoney(sale/d)}${u}</b></div>${save>0?`<div class="tl-tr sv"><span>Total savings</span><b>${tlMoney(save/d)}${u} <em>${pct}% off</em></b></div>`:''}${mo?`<div class="tl-tr tl-term"><span>Over ${q} months</span><b>${tlMoney(sale)}${save>0?` <s>${tlMoney(retail)}</s>`:''}</b></div>`:''}<p class="tl-fn">Prices are from the opportunity in Salesforce${SF_PRICING&&SF_PRICING.duration?` (${esc(SF_PRICING.duration.toLowerCase())} term)`:''}. ${TL_SRC()==='dd'?'Retail is DearDoc’s list price (monthly)':TL_SRC()==='mixed'?'Retail is DearDoc’s list price (monthly); lines without one use Salesforce’s standard list price':'Retail is Salesforce’s standard list price (no DearDoc list price was sent)'}. A discount only shows when retail is above the price entered.</p></div>`;}
 function tlOtherHTML(){const {other}=tlGroups();if(!other.length)return '';
- return `<div class="tl-oth"><div class="tl-th">Also on the opportunity</div>${other.map(o=>`<div class="tl-or"><span>${esc(o.name)}</span><span class="tl-orp">${o.sale===0?'Free':tlMoney(o.unit)+tlUnitLbl(o.q)}${o.hasRet&&o.sale<o.retail?` <s>${tlMoney(o.ret)}${tlUnitLbl(o.q)}</s>`:''}</span></div>`).join('')}</div>`;}
+ return `<div class="tl-oth"><div class="tl-th">Also on the opportunity</div>${other.map(o=>`<div class="tl-or"><span>${esc(o.name)}</span><span class="tl-orp">${o.sale===0?(o.hasRet?'Free':'Included'):tlMoney(o.unit)+tlUnitLbl(o.q)}${o.hasRet&&o.sale<o.retail?` <s>${tlMoney(o.ret)}${tlUnitLbl(o.q)}</s>`:''}</span></div>`).join('')}</div>`;}
 // seed the proposal from the opp's own products, once per distinct set of products (rep edits after that stay)
 function tlSyncOpp(){if(!tlPriceOn()||!P.opp)return false;const keys=[...new Set(SF_ITEMS.map(x=>tlKeyOf(x.name)).filter(k=>k&&k!=='uai'))].sort(),sig=keys.join(','),mk='dd-tally-sig:'+P.opp;
  let prev=null;try{prev=localStorage.getItem(mk);}catch(e){}if(prev===sig)return false;
