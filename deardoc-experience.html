@@ -2656,6 +2656,7 @@ function readParams(){
   const q=new URLSearchParams(location.search);P={};
   for(const k of Object.keys(DEFAULTS)){const val=q.get(k);P[k]=(val!==null&&val.trim()!=='')?val.trim():DEFAULTS[k];}
   if(!q.get('practice')&&!q.get('vertical')&&!q.get('specialty'))P.vertical='dental';
+  P.dr=(q.get('dr')||'').trim().toLowerCase();P.dra=(q.get('dra')||'').trim();   // v105: &dr=0|1 manual "is a doctor" override; &dra=0|1 = the value Salesforce / the practice website gave (saved with the link)
   {const o=(q.get('opp')||'').trim();P.opp=/^006[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/.test(o)?o:'';}
   // the rep's own specialty for this opp (saved in this browser) wins over the link / Salesforce value
   {const sv=P.opp?vcGet(P.opp):'';if(sv){const h=Object.keys(V).find(k=>V[k].label.toLowerCase()===sv.toLowerCase());if(h){P.vertical=h;P.vcustom='';}else P.vcustom=sv;}}
@@ -2668,6 +2669,34 @@ function readParams(){
   P.addonSet=new Set(P.addons==='none'?[]:P.addons.split(',').map(s=>s.trim()).map(s=>s==='social'?'esm':s)); // old 'social' add-on -> Elite Social Media
 }
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== v105: provider naming. ONE place decides "Dr. Smith" (a doctor) vs "Jane Smith" (not a doctor); every example in the deck goes through providerName() =====
+// Order: (1) &dr=0|1 in the link (the AE forces it); (2) credentials / "Dr." the AE typed in the doctor field ("Jane Smith, NP");
+//        (3) &dra=0|1 = the lookup service's answer from Salesforce + the practice website (Apps Script v14, data.provider.isDoctor);
+//        (4) practice-type default (med spa / aesthetics / wellness / salon / massage / weight loss / counseling / therapist -> not a doctor);
+//        (5) otherwise a doctor (keeps "Dr." exactly as before).
+const DR_DOC=new Set(['MD','DO','DDS','DMD','DC','DPM','OD','PHD','PSYD','DVM','ND','NMD','AUD','DPT','PHARMD','DACM','DAOM','DMSC','DSC','EDD','DRPH']);
+const DR_NON=new Set(['NP','FNP','ANP','AGNP','WHNP','PMHNP','APRN','PA','PAC','RN','BSN','MSN','LPN','CRNA','CNM','LE','LME','LMT','LAC','CMT','LCSW','LCPC','LPC','LMFT','LMHC','MSW','MA','MS','MBA','RD','RDN','CNS','CMA','DNP']); // DNP (nursing doctorate) reads as a plain name unless "Dr." is typed
+const DR_NONDOC_CAT=/med(?:ical)?[\s-]*spa|medi[\s-]*spa|\bspa\b|aesthetic|esthetic|salon|beauty|laser hair|hair removal|skin ?care|massage|wellness|weight[\s-]*loss|nutrition|\biv\b[\s-]*(?:therapy|hydration|lounge)|hormone|acupunct|alternative therapy|counsel|therapist/i;
+const drToks=n=>{n=String(n||'');const i=n.indexOf(',');return i<0?[]:n.slice(i+1).split(/[\s,;/&()]+/).map(t=>t.replace(/\./g,'').split('-')[0].toUpperCase()).filter(t=>/^[A-Z]{2,6}$/.test(t));};
+function drDetect(){
+  const o=P.dr;if(o==='1'||o==='true'||o==='yes')return {doc:true,why:'override'};if(o==='0'||o==='false'||o==='no')return {doc:false,why:'override'};
+  const nm=String(P.doctor||'').trim(),t=drToks(nm),pre=/^(?:dr|doctor)\.?\s/i.test(nm);
+  if(t.some(x=>DR_DOC.has(x)))return {doc:true,why:'name-credential'};
+  if(pre)return {doc:true,why:'name-prefix'};
+  if(t.some(x=>DR_NON.has(x)))return {doc:false,why:'name-credential'};
+  if(P.dra==='1')return {doc:true,why:'salesforce-website'};if(P.dra==='0')return {doc:false,why:'salesforce-website'};
+  const cat=String(P.specialty||P.vcustom||'');   // the raw Salesforce category / typed specialty; with none, a Med Spa or Mental Health vertical counts
+  if(cat?DR_NONDOC_CAT.test(cat):(P.vkey==='medspa'||P.vkey==='mental'))return {doc:false,why:'category'};
+  return {doc:true,why:'default'};}
+const drIsDoc=()=>drDetect().doc;
+// style: 'full' -> "Dr. Jane Smith" | "Jane Smith"; 'first' (conversational) -> "Dr. Smith" | "Jane"; 'raw' -> the name as entered, minus "Dr." / credentials when not a doctor
+function providerName(style){
+  const raw=String(P.doctor||'').trim();if(!raw)return '';
+  const doc=drIsDoc(),bare=raw.replace(/^(?:dr|doctor)\.?\s+/i,'').trim(),plain=bare.split(',')[0].replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim()||bare;
+  const w=plain.split(' '),last=w.length>1?w[w.length-1]:plain;
+  if(style==='raw')return doc?raw:plain;
+  if(style==='first')return doc?'Dr. '+last:w[0];
+  return doc?'Dr. '+bare:plain;}
 const initials=s=>String(s).replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'DD';
 // ===== helpers =====
 let C={};
@@ -2694,7 +2723,7 @@ function ctx(){
   const b=P.vkey==='generic'?genericFor(P.vcustom||P.specialty):V[P.vkey];
   const v=P.vcustom&&P.vkey!=='generic'?Object.assign({},b,{label:P.vcustom}):b;
   const st=P.state||'',stw=String(st).replace(/[^A-Za-z ]/g,''),city=String(P.city||'your city').replace(stw?new RegExp(',\\s*'+stw+'$','i'):/$^/,'')||'your city';   // v93: a city that already ends in its state ("San Francisco, CA") isn't shown as "San Francisco, CA, CA"
-  C={v,pr:esc(P.practice),city:esc(city),st:esc(st),loc:esc(st?`${city}, ${st}`:city),doc:esc(P.doctor),rep:esc(P.rep),site:esc(P.website),
+  C={v,pr:esc(P.practice),city:esc(city),st:esc(st),loc:esc(st?`${city}, ${st}`:city),doc:esc(providerName('raw')),rep:esc(P.rep),site:esc(P.website),
      search:esc(`${v.search} in ${city}`),hero:esc(v.hero.replace('{city}',city)),heroSub:esc(v.heroSub.replace('{city}',city)),ini:initials(P.practice)};
   if(typeof specApply==='function')specApply();
 }
@@ -3017,7 +3046,7 @@ const HG_PEOPLE=[
  {n:'Jill Denson',cred:'DDS',sp:'Dentistry',ph:'denson',r:'5.0',cnt:20,mi:'0.7',g:[['Appt. wasn’t rushed',16],['Listened/answered questions',16]]}];
 const HG_CK=`<svg class="hg-ck" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const hgStars=n=>`<span class="hg-stars">${'★'.repeat(5)}</span>`;
-const docName=()=>{const d=(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');return d?`Dr. ${esc(d)}${C.v.cred?', '+esc(C.v.cred):''}`:C.pr;};
+const docName=()=>{const n=providerName('full');return n?`${esc(n)}${drIsDoc()&&C.v.cred?', '+esc(C.v.cred):''}`:C.pr;};   // v105: plain name (no "Dr.", no vertical credential) when the provider is not a doctor
 const HG_SIL=`<svg class="hg-sil" viewBox="0 0 58 66" aria-hidden="true"><rect width="58" height="66" fill="#E5E7EB"/><circle cx="29" cy="25" r="11" fill="#9CA3AF"/><path d="M7 66c1.5-14 10.5-22 22-22s20.5 8 22 22z" fill="#9CA3AF"/></svg>`;
 const safePhoto=u=>{u=(u||'').trim();if(/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<90000)return u;return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';};
 // v86: the prospect's own avatar never uses a stock or other person's face. Layers (top wins, a failed image removes itself):
@@ -4189,6 +4218,7 @@ function applySettings(){
    else if(el.querySelector('#f-vkey').dataset.sfempty)q.set('vertical','generic');  // opp has no specialty and the rep hasn't typed one
    else{q.set('vertical',P.vkey);if(P.vcustom)q.set('vcustom',P.vcustom);}}        // left empty while typing: keep the current one
   if(P.specialty)q.set('specialty',P.specialty);if(P.mode==='tp')q.set('mode','tp');
+  if(P.dr)q.set('dr',P.dr);if(P.dra)q.set('dra',P.dra);   // v105: keep the manual Dr. override and the detected value
   {const ov=(el.querySelector('#f-opp')||{}).value;const r=ov!=null?oppParse(String(ov).trim()):(P.opp?{id:P.opp}:null);if(r)q.set('opp',r.id);}
   const ad=[...el.querySelectorAll('[data-addon]')].filter(c=>c.checked).map(c=>c.dataset.addon);q.set('addons',ad.length?ad.join(','):'none');
   history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);readParams();render(true);vcHint();
@@ -4566,7 +4596,8 @@ function sfMap(d){const g=k=>d[k]==null?'':String(d[k]).trim();
   const au=d.audit&&typeof d.audit==='object'?d.audit:{};   // v4 lookup only; v3 responses have no audit
   const rt=parseFloat(g('rating')),rc=parseFloat(g('reviews'));
   const lp=(g('logo').match(/^https:\/\/[^\s"'<>]+$/)||[''])[0];
-  return {practice:g('practice'),doctor:g('doctor'),photo,logo:lp,
+  const pv=d.provider&&typeof d.provider==='object'?d.provider:null;   // v14 lookup only: { isDoctor, basis }; v13 and older responses have no provider
+  return {practice:g('practice'),doctor:g('doctor'),photo,logo:lp,isDoc:pv&&typeof pv.isDoctor==='boolean'?pv.isDoctor:null,
     specialty:spec,vertical:spec?(SF_MAP[spec]||'generic'):'',
     city:g('city'),state:st,
     website:g('website').replace(/^https?:\/\//i,'').replace(/\/+$/,''),
@@ -4586,7 +4617,9 @@ function sfApply(m,keep,blanks){const el=document.getElementById('settings');if(
     else if(m.specialty){s.value=m.vertical!=='generic'&&V[m.vertical]?V[m.vertical].label:m.specialty;s.classList.add('sf-filled');} // list match, else the raw SF value
     else{s.value='';s.dataset.sfempty='1';s.classList.remove('sf-filled');}}                 // no specialty on the opp: empty, ready to type
   if(!blanks||(m.audit&&el.querySelector('#f-audit').value.trim()===m.audit))SFAUD={url:m.audit||'',grid:m.auditGrid||'',data:m.auditData||null};
-  if(!blanks&&(m.specialty||!keep))P.specialty=m.specialty||'';applySettings();
+  if(!blanks&&(m.specialty||!keep))P.specialty=m.specialty||'';
+  if(!blanks)P.dra=m.isDoc===true?'1':m.isDoc===false?'0':'';   // v105: Dr. vs plain name; saved in the link as dra, a manual &dr= still wins
+  applySettings();
   const sp=[...el.querySelectorAll('.sub b')].pop();if(sp)sp.textContent=P.specialty||'\u2014';return n;}
 async function sfFill(id){if(!id)return;const my=++SF.seq;SF.oppId=id;
   if(!sfReady())return sfSet('err','The Salesforce lookup is not switched on yet. Fill the fields manually for now.');
@@ -4710,7 +4743,7 @@ function chatPractice(){if(_chC&&_chC.dataset&&_chC.dataset.pr)return _chC.datas
   const p=String(P.practice||'').trim(),d=String(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');
   const nz=x=>x.toLowerCase().replace(/^dr\.?\s+/,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
   if(p&&d&&nz(p)===nz(d))return p+"'s office";return p||'our practice';}
-const chDoc=()=>{const d=String(P.doctor||'').trim().replace(/^dr\.?\s+/i,'');return d?'Dr. '+d:'';};
+const chDoc=()=>providerName('full');   // v105
 const chLoc=()=>{const c=String(P.city||'').trim(),s=String(P.state||'').trim().replace(/[^A-Za-z ]/g,'');return c&&s&&new RegExp(',\\s*'+s+'$','i').test(c)?c:[c,s].filter(Boolean).join(', ');};   // v93: no "San Francisco, CA, CA"
 const chList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'');
 function chSvc(){try{return (typeof webServices==='function'?webServices():C.v.services.slice(0,5)).filter(Boolean);}catch(e){return [];}}
