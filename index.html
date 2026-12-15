@@ -2369,6 +2369,26 @@ section#tour.sec{padding-top:40px}
 @media (max-width:640px){.tally-p.tl-priced{width:auto}.tally-p .tl-now{font-size:16px}}
 .tally-p .tl-tr.tl-term{font-size:12.5px;color:var(--muted)}.tally-p .tl-tr.tl-term b{font-weight:600}.tally-p .tl-tr s{color:#8A94A6;font-weight:400}
 .tally-p.tl-priced{max-height:min(82vh,760px)}
+
+/* ===== v100: nav never overlaps (levels set by navfit.js) ===== */
+#nav .lg{min-width:0;overflow:hidden}
+#nav .lg>svg,#nav .lg>img,#nav .lg>.mk{flex:none}
+#nav .lg .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nav .nf-s{display:none}
+@media (min-width:981px){
+ #nav.nf-on .lg{flex:0 1 auto}
+ #nav.nf-on:not(.nf-pn) .lg .x,#nav.nf-on:not(.nf-pn) .lg .pn{display:inline}   /* show the practice name whenever it fits */
+ #nav.nf-on:not(.nf-pn) .lg .pn{display:block;max-width:300px}
+ #nav.nf-on:not(.nf-tight) .links a,#nav.nf-on:not(.nf-tight) .inc-dd{padding:8px 10px;font-size:14px}
+ #nav.nf-pn .lg .x,#nav.nf-pn .lg .pn{display:none}#nav.nf-pn .lg{flex:none}
+ #nav.nf-tight .wrap{gap:10px}#nav.nf-tight .links{gap:0}#nav.nf-tight .links a,#nav.nf-tight .inc-dd{padding:8px 7px;font-size:13px}
+ #nav.nf-tl #tally-b .tl-w{display:none}
+ #nav.nf-calc .links .nf-calc-l{display:none}
+ #nav.nf-kol .nf-l{display:none}#nav.nf-kol .nf-s{display:inline}
+ #nav.nf-why .links .nf-why-l{display:none}
+}
+#nav.nf-measure,#nav.nf-measure *{transition:none!important;animation:none!important}
+@media (max-width:600px){body.tl-on #nav .lg{font-size:0;gap:0;width:auto;overflow:visible}body.tl-on #nav .lg .x,body.tl-on #nav .lg .pn{display:none}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -3110,7 +3130,7 @@ const routeCalc=()=>/^#\/calculator\b/.test(location.hash);
 const INC_OLD={'social':'elite-social-media','social-media':'elite-social-media'};
 const routeMod=()=>{const m=location.hash.match(/^#\/included\/([\w-]+)/);if(!m)return null;let sl=m[1];if(INC_OLD[sl]){sl=INC_OLD[sl];history.replaceState(null,'',location.pathname+location.search+'#/included/'+sl);}const k=Object.keys(INC_SLUG).find(k=>INC_SLUG[k]===sl);return k&&incMods().find(x=>x.key===k)?k:null;};
 function navHTML(){return `<div class="wrap"><a href="#hero" class="lg" style="color:inherit;text-decoration:none">${LOGO}DearDoc<span class="x">×</span><span class="pn">${C.pr}</span></a>
- <nav class="links"><a href="#why">Why</a><a href="#tour">Program tour</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="${window._route==='calc'?'cur':''}">Calculator</a><button type="button" class="inc-dd dd-dd ${window._route==='dd'?'cur':''}" id="dd-dd" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">DearDoc <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}">Key Opinion Leaders</a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
+ <nav class="links"><a href="#why" class="nf-why-l">Why</a><a href="#tour">Program tour</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="nf-calc-l ${window._route==='calc'?'cur':''}">Calculator</a><button type="button" class="inc-dd dd-dd ${window._route==='dd'?'cur':''}" id="dd-dd" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">DearDoc <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}" aria-label="Key Opinion Leaders"><span class="nf-l">Key Opinion Leaders</span><span class="nf-s" aria-hidden="true">KOLs</span></a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
  <div class="inc-menu dd-menu" id="dd-menu" role="menu" aria-label="DearDoc"><a href="#/deardoc/ratio-tutorial" role="menuitem" data-dd-item><span class="mi">${ic('pulse',16)}</span><span><b>Ratio</b><small>How clients see their Ratio breakdown</small></span></a><a href="https://my.getdeardoc.com/M4NgVpGmJjEKTfsxJfSc/q2Xkrkg9F0fM2QNyJyun/opportunities" target="_blank" rel="noopener noreferrer" role="menuitem" data-dd-item><span class="mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>DearDoc Dashboard</b><small>Opens in a new tab</small></span></a></div>
  <div class="inc-menu" id="inc-menu" role="menu"><a href="#included" role="menuitem" class="inc-ov"><b>First Call Appreciation</b><small>Everything included · core program overview</small></a><div class="inc-list">${incMods().sort((a,b)=>(b.key==='cc')-(a.key==='cc')).map(m=>`<div class="inc-it"><a href="#/included/${INC_SLUG[m.key]}" role="menuitem"><span class="mi">${ic(m.icon,16)}</span><span><b>${INC_NAME[m.key]}</b><small>${m.short}</small></span></a>${tlBox(m.key,INC_NAME[m.key])}</div>`).join('')}</div></div>
  <button class="gear" id="b-set" title="Personalize (S)">${ic('pen',17)}</button>${dtpHTML()}<a href="#/calculator" class="btn">See your numbers</a></div>`;}
@@ -4316,6 +4336,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')tlOpen(false);});
 addEventListener('resize',tlPos);addEventListener('scroll',tlPos,{passive:true});
 {const _render=render;render=function(){const r=_render.apply(this,arguments);tlPaint();return r;};}
 addEventListener('DOMContentLoaded',()=>setTimeout(tlPaint,0));
+// ===== v100: nav fit. On desktop widths the nav measures itself and steps down until nothing overlaps:
+// 1 hide the practice name, 2 tighten link spacing, 3 "N products" -> "N", 4 hide the Calculator link (the "See your numbers" button opens the same page),
+// 5 "Key Opinion Leaders" -> "KOLs", 6 hide "Why". Below 981px the existing mobile layout (scrolling link row) is used.
+const NF_LV=['nf-pn','nf-tight','nf-tl','nf-calc','nf-kol','nf-why'];
+function nfFits(nav){const wrap=nav.querySelector('.wrap');if(!wrap)return true;const lg=wrap.querySelector('.lg'),links=wrap.querySelector('.links');
+ if(wrap.scrollWidth>wrap.clientWidth+1)return false;const wr=wrap.getBoundingClientRect();
+ for(const c of wrap.children){if(c.hidden||getComputedStyle(c).display==='none'||getComputedStyle(c).position==='absolute'||getComputedStyle(c).position==='fixed')continue;const b=c.getBoundingClientRect();if(b.width&&(b.right>wr.right+1||b.left<wr.left-1))return false;}
+ if(lg&&links){const rg=document.createRange();rg.selectNodeContents(lg);const t=rg.getBoundingClientRect(),lb=lg.getBoundingClientRect(),l=links.getBoundingClientRect();
+  if(Math.min(t.right,lb.right)>l.left-6)return false;
+  const pn=lg.querySelector('.pn'),pv=pn&&getComputedStyle(pn).display!=='none';
+  if(!pv&&lg.scrollWidth>lg.clientWidth+1)return false;   // brand itself clipped
+  if(pv&&pn.scrollWidth>pn.clientWidth+1&&pn.clientWidth<110)return false;}   // a name cut to a stub is worse than none
+ return true;}
+let _nfBusy=false;
+function navFit(){const nav=document.getElementById('nav');if(!nav||_nfBusy)return;_nfBusy=true;
+ try{nav.classList.add('nf-measure');nav.classList.remove(...NF_LV);nav.classList.toggle('nf-on',innerWidth>980);
+  if(innerWidth>980){for(let i=0;i<NF_LV.length&&!nfFits(nav);i++)nav.classList.add(NF_LV[i]);}}
+ finally{void nav.offsetWidth;nav.classList.remove('nf-measure');_nfBusy=false;}}
+let _nfRaf=0;const navFitSoon=()=>{cancelAnimationFrame(_nfRaf);_nfRaf=requestAnimationFrame(navFit);};
+addEventListener('resize',navFitSoon);
+addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('nav');if(!nav)return;
+ new MutationObserver(navFitSoon).observe(nav,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(navFitSoon).observe(document.body,{attributes:true,attributeFilter:['class']});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navFitSoon);navFitSoon();setTimeout(navFitSoon,600);});
 // ===== Top Providers mode (toggle: DearDoc × WebMD  <->  DearDoc Top Providers) =====
 // Source: "NEW - V5 - Top Providers 2.0 - DearDoc Main Presentation Deck" (Google Slides), slides 1-4 are new; the deck drops the
 // "Top of WebMD" slide; everything after is the same as the WebMD deck. Mode is per browser (localStorage) and rides in the link as ?mode=tp.
