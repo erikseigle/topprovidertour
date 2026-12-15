@@ -2250,6 +2250,106 @@ section#tour.sec{padding-top:40px}
  .pie-core{width:66cqw;gap:3cqw;padding:5cqw}.pie-mark{width:12cqw}.pie-core h2{font-size:5.3cqw}.pie-ring{inset:-2cqw}
  @keyframes pieDrift{from{translate:0 0}to{translate:0 -1cqw}}}
 @media (prefers-reduced-motion:reduce){.pie-node,.pie.in .pie-node,.pie-ring,.pie.in .pie-links line{animation:none!important;transition:none!important}.pie-node{opacity:1;transform:translate(-50%,-50%)}}
+
+/* ===== v97: AI Review Removal tab inside Platinum Reputation ===== */
+.rrt{min-width:0}
+.rrt-top{display:flex;justify-content:flex-end;margin:-4px 0 18px}
+.rrt-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#EEF0F5;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.rrt-seg::-webkit-scrollbar{display:none}
+.rrt-seg button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:650;color:#4B5563;transition:.15s}
+.rrt-seg button.on{background:var(--accent);color:#fff;box-shadow:0 6px 16px -8px var(--accent)}
+.rrt-seg button:hover:not(.on){color:var(--ink)}.rrt-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rrt-split{align-items:start}
+.rrt-steps li:not(.on){background:#F6F7FA}
+.rrt-steps li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rrt-nav .btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.rrt-nav .btn{display:inline-flex;align-items:center;gap:6px}
+.rrt-out{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);padding:9px 14px;border-radius:10px;background:#fff;transition:.15s}
+.rrt-out:hover{border-color:var(--accent);color:var(--accent)}
+/* phone art */
+.rrt-art{position:relative;border-radius:22px;overflow:hidden;min-height:470px;display:flex;justify-content:center;align-items:center;padding:26px 0 0;background:radial-gradient(120% 90% at 50% 0%,#EAF2FF,#DCE7FB 55%,#CBD9F4);border:1px solid var(--line)}
+.rrt-phone{width:232px;height:460px;position:relative;z-index:1;margin-bottom:-40px;box-shadow:0 30px 60px -25px rgba(16,24,40,.55)}
+.rrt-phone .scr{display:flex;flex-direction:column;background:#fff}
+.rrt-hold{position:relative;width:232px;margin-bottom:-40px}
+.rrt-hold .rrt-phone{margin-bottom:0}
+.rrt-hold>i{position:absolute;display:block;pointer-events:none}
+.rrt-palm,.rrt-fg,.rrt-thumb{background:linear-gradient(135deg,#F0C6A4,#DDA982)}
+.rrt-palm.l{left:-70px;bottom:-30px;width:130px;height:200px;border-radius:70px 50px 40px 60px;transform:rotate(16deg);z-index:0}
+.rrt-palm.r{right:-70px;bottom:-40px;width:130px;height:190px;border-radius:50px 70px 60px 40px;transform:rotate(-16deg);z-index:0}
+.rrt-slv{width:150px;height:120px;background:linear-gradient(135deg,#2B3445,#1B2230);z-index:0;border-radius:18px}
+.rrt-slv.l{left:-130px;bottom:-110px;transform:rotate(34deg)}.rrt-slv.r{right:-130px;bottom:-115px;transform:rotate(-34deg)}
+.rrt-fg{right:-24px;top:var(--t);width:46px;height:30px;border-radius:15px;z-index:0;box-shadow:inset -3px -2px 0 rgba(0,0,0,.06)}
+.rrt-thumb{left:-24px;top:60%;width:36px;height:84px;border-radius:20px;transform:rotate(-14deg);z-index:2;box-shadow:inset 3px -3px 0 rgba(0,0,0,.06),0 6px 12px -6px rgba(0,0,0,.3)}
+.rrt-illus{top:12px;left:12px;right:auto}
+.rrt-sb{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:11px;color:var(--ink)}
+.rrt-sb span{letter-spacing:-1px;font-size:9px}
+.rrt-scr{flex:1;min-height:0;overflow:hidden}
+.rrt-scr.sw>*{animation:rrtIn .35s ease both}
+@keyframes rrtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rrt-mbar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12.5px;border-bottom:1px solid #EEF0F5}
+.rrt-mbar span{display:grid;color:var(--muted)}.rrt-mbar b{flex:1}.rrt-dots{font-size:10px;letter-spacing:1px}
+.rrt-msubj{font-size:14px;font-weight:700;line-height:1.3;padding:10px 12px 6px;letter-spacing:-.01em}
+.rrt-mfrom{display:flex;gap:8px;align-items:center;padding:4px 12px 8px}
+.rrt-mfrom b{display:block;font-size:11.5px}.rrt-mfrom small{display:block;font-size:10px;color:var(--muted)}
+.rrt-gav{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #E5E7EB;display:grid;place-items:center;flex:none}
+.rrt-mbody{margin:0 10px;border:1px solid #EEF0F5;border-radius:12px;padding:12px;text-align:center;background:#FBFCFE}
+.rrt-mlogo{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;color:#5F6368;font-weight:600}
+.rrt-mh{font-size:13px;font-weight:700;line-height:1.3;margin-top:10px;color:#202124}
+.rrt-mbiz{display:flex;gap:8px;align-items:center;text-align:left;margin-top:10px;padding:8px;border-radius:10px;background:#fff;border:1px solid #EEF0F5}
+.rrt-mbiz b{display:block;font-size:11.5px;line-height:1.2}.rrt-mbiz small{font-size:10px;color:var(--muted)}
+.rrt-bav{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.rrt-bav.g{background:#9AA0A6}
+.rrt-mrev{margin-top:8px;font-size:10.5px;color:#5F6368;line-height:1.35}.rrt-mrev p{margin:3px 0 0}
+.rrt-mbtn{margin:10px auto 0;display:inline-block;background:#1A73E8;color:#fff;font-size:11px;font-weight:700;padding:7px 14px;border-radius:999px}
+.rrt-stars{color:#FBBC04;font-size:11px;letter-spacing:1px}.rrt-stars i{font-style:normal;color:#DADCE0}
+.rrt-scr2{display:flex;flex-direction:column;height:100%}
+.rrt-rv{margin:10px;padding:10px;border:1px solid #EEF0F5;border-radius:12px}
+.rrt-rvh{display:flex;gap:8px;align-items:center}.rrt-rvh b{display:block;font-size:12px}.rrt-rvh small{display:block;font-size:10.5px;color:var(--muted)}
+.rrt-rv p{font-size:11.5px;color:var(--ink2);margin:6px 0 0;line-height:1.4}.rrt-rv p.dim{opacity:.5;text-decoration:line-through}
+.rrt-stat{margin:4px 10px;padding:14px 12px;border-radius:14px;background:#F6F8FC;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rrt-si{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+.rrt-stat b{font-size:14px}.rrt-stat small{font-size:11px;color:var(--muted);line-height:1.35}
+.rrt-prog{width:100%;height:6px;border-radius:9px;background:#E3E8F2;margin-top:10px;overflow:hidden}.rrt-prog i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .4s}
+.rrt-pl{margin-top:2px;font-size:10px!important}
+/* guidelines */
+.rrt-glh{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.rrt-glh>div{max-width:640px}.rrt-glh .rrt-out,.rrt-glh .rrt-replay{margin-top:0;flex:none}
+.rrt-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:18px}
+.rrt-cat{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;animation:rrtIn .4s calc(var(--i)*35ms) both;transition:.15s}
+.rrt-cat:hover{border-color:var(--accent);background:var(--accentSoft)}
+.rrt-cat b{display:block;font-size:14px;letter-spacing:-.01em}.rrt-cat span:not(.rrt-ck){display:block;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
+.rrt-ck{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accentSoft);color:var(--accent);flex:none}
+/* results */
+.rrt-tl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0;position:relative}
+.rrt-tl li{display:flex;gap:12px;align-items:flex-start;padding:0 0 16px;position:relative;animation:rrtIn .45s calc(var(--i)*450ms + 150ms) both}
+.rrt-tl li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:2px;width:2px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 30%,#fff))}
+.rrt-tn{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.rrt-tl li:last-child .rrt-tn{background:#16A34A}
+.rrt-tl b{display:block;font-size:15px}.rrt-tl small{display:block;font-size:13px;color:var(--ink2);line-height:1.4;margin-top:1px}
+.rrt-span{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.rrt-span i{flex:1;height:6px;border-radius:9px;background:#E3E8F2;position:relative;overflow:hidden}
+.rrt-span i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),#16A34A);transform-origin:left;animation:rrtBar 2s .2s ease-out both}
+@keyframes rrtBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rrt-replay{margin-top:14px}
+.rrt-res{position:relative;min-width:0}
+.rrt-notif{position:absolute;z-index:3;left:50%;top:44px;transform:translateX(-50%);width:min(300px,88%);display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 18px 40px -18px rgba(16,24,40,.5);animation:rrtDrop .6s 2s cubic-bezier(.2,.8,.2,1.2) both}
+.rrt-notif b{display:flex;justify-content:space-between;font-size:12px}.rrt-notif b small{font-weight:500;color:var(--muted)}.rrt-notif span:not(.rrt-gav){display:block;font-size:12px;color:var(--ink2);line-height:1.35;margin-top:1px}
+@keyframes rrtDrop{from{opacity:0;transform:translate(-50%,-24px)}to{opacity:1;transform:translate(-50%,0)}}
+/* removed reviews */
+.rrt-exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.rrt-ex{position:relative;padding:16px;overflow:hidden;animation:rrtIn .4s calc(var(--i)*120ms) both}
+.rrt-ex .tag-illus{top:10px;right:10px}
+.rrt-txt{font-size:14px;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+.rrt-txt s{text-decoration:none;background:linear-gradient(#DC2626,#DC2626) no-repeat 0 55%/0 2px;transition:background-size .6s;animation:rrtStrike .7s calc(var(--i)*600ms + 500ms) ease-in forwards}
+@keyframes rrtStrike{to{background-size:100% 2px;color:#9CA3AF}}
+.rrt-why{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.rrt-tag{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:12px;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:4px 9px;border-radius:999px}
+.rrt-why small{font-size:12px;color:var(--muted)}
+.rrt-stamp{position:absolute;right:14px;top:58px;transform:rotate(-12deg) scale(1.6);opacity:0;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#16A34A;border:2.5px solid #16A34A;border-radius:8px;padding:3px 9px;background:rgba(255,255,255,.85);animation:rrtStamp .35s calc(var(--i)*600ms + 1.2s) cubic-bezier(.2,.8,.3,1.3) forwards}
+@keyframes rrtStamp{to{opacity:1;transform:rotate(-12deg) scale(1)}}
+@media (max-width:860px){.rrt-exs{grid-template-columns:minmax(0,1fr)}.rrt-res{margin-top:6px}}
+@media (max-width:700px){.rrt-top{justify-content:flex-start;margin:0 0 14px}.rrt-art{min-height:430px}.rrt-phone{width:212px;height:420px}.rrt-hold{width:212px}.rrt-cats{grid-template-columns:minmax(0,1fr)}.rrt-glh .rrt-out{margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.rrt *{animation:none!important}.rrt-txt s{background-size:100% 2px;color:#9CA3AF}.rrt-stamp{opacity:1;transform:rotate(-12deg)}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -2957,8 +3057,8 @@ const MODULES=[
  head:()=>({t:'And on your own website, too.',s:`The same DearDoc chat goes live on ${C.pr}’s website, so every visitor can get answers and request an appointment, any time of day.`}),
  body:()=>webChatMock(),
  mount:(el)=>{const c=el.querySelector('[data-chat]');if(c)resetChat(c,true);}},
-{key:'rep',addon:'rep',name:'Reputation',short:'Reviews on autopilot',icon:'star',tabs:()=>['Review Generator','Testimonials','Responses','Policy Checker'],
- head:()=>({t:'Platinum Reputation Management',s:`88% of ${esc(C.v.pt)} trust online reviews as much as a personal recommendation from friends or family members.`}),
+{key:'rep',addon:'rep',name:'Reputation',short:'Reviews on autopilot',icon:'star',tabs:()=>['Review Generator','Testimonials','Responses','Policy Checker','AI Review Removal'],
+ head:()=>(TAB.rep===4&&typeof RRT_INTRO!=='undefined')?{e:'AI Review Removal',t:'AI Review Removal',s:RRT_INTRO}:({t:'Platinum Reputation Management',s:`88% of ${esc(C.v.pt)} trust online reviews as much as a personal recommendation from friends or family members.`}),
  body:(t)=>[
   ()=>`<div class="demo" style="align-items:center"><div style="flex:1"><h4 style="font-size:22px;letter-spacing:-.02em">Automate your review requests!</h4><div class="bul">${chk('Minimize effort')}${chk('Maximize reviews')}${chk('Pair DearDoc with your EHR to generate hundreds of reviews without lifting a finger')}</div><div class="bul">${chk('Create more trust')}${chk('Get more influence in your local area')}${chk('Increase conversion rates')}</div></div>
    ${reviewFunnel()}</div>${bowersoxBA()}`,
@@ -2968,6 +3068,7 @@ const MODULES=[
   ()=>`<div class="card" style="padding:20px;max-width:720px"><div style="display:flex;gap:10px;align-items:center;font-weight:700"><span style="width:32px;height:32px;border-radius:50%;background:#F472B6;color:#fff;display:grid;place-items:center;font-size:12px">M</span>Mandie <span style="color:#F59E0B;font-size:13px">★★★★★</span><span class="note" style="margin-left:auto">10 months ago</span></div>
    <div style="margin-top:12px;padding:16px;border-radius:12px;background:#F6F7FA;border-left:3px solid var(--accent)"><div style="font-size:12px;font-weight:700">Response from the owner</div><p style="font-size:14.5px;line-height:1.6;color:var(--ink2);margin-top:6px">Thank you so much for your kind words, Mandie! We are so glad you enjoyed your experience with our office. ${C.pr} loves servicing the ${C.city} area, and strives to provide excellent ${esc(one())} care, and we are delighted that you experienced that. We hope to see you again soon!</p></div></div><p class="note" style="margin-top:10px">Example response written in the practice’s voice. Unlimited Review Responses are included.</p>`,
   ()=>policyChecker(),
+  ()=>rrtTab(),
  ][t]()+pricebar('',['Unlimited 5-star reviews','Full Reputation Management','Unlimited Review Responses','Unlimited Negative Reviews Removed'])},
 {key:'web',addon:'web',def:()=>webAud()?1:0,name:'Website',short:'Built to book appointments',icon:'globe',tabs:()=>(webAud()?['Website Analysis']:[]).concat(['Desktop','Tablet','Phone']),
  head:()=>({t:'Fully Responsive Websites from DearDoc',s:'Create lasting first impressions. Engineered to book appointments. Original, engaging content that adds to your credibility.'}),
@@ -3016,7 +3117,7 @@ function tourHTML(){const mods=visMods();return `<div class="wrap">
 function renderPanel(key){
   if(!key){visMods().forEach(m=>renderPanel(m.key));return;}
   const m=MODULES.find(x=>x.key===key);const el=document.getElementById('mod-'+key);if(!m||!el)return;if(m.def&&TAB[m.key]==null)TAB[m.key]=m.def();let t=TAB[m.key]||0;if(m.tabs&&t>=m.tabs().length)t=TAB[m.key]=0;const h=m.head();
-  el.innerHTML=`<div class="panel-body"><div class="ph-head"><div><div class="eyebrow"><span class="dot"></span>${m.name}</div><h3 style="margin-top:8px">${h.t}</h3><p class="sub">${h.s}</p></div>${m.tabs&&!m.segIn?seg(m.key,m.tabs()):m.extra?m.extra():''}</div>${m.segIn?m.body(t,`<div class="seg-above">${seg(m.key,m.tabs())}</div>`):m.body(t)}</div>`;
+  el.innerHTML=`<div class="panel-body"><div class="ph-head"><div><div class="eyebrow"><span class="dot"></span>${h.e||m.name}</div><h3 style="margin-top:8px">${h.t}</h3><p class="sub">${h.s}</p></div>${m.tabs&&!m.segIn?seg(m.key,m.tabs()):m.extra?m.extra():''}</div>${m.segIn?m.body(t,`<div class="seg-above">${seg(m.key,m.tabs())}</div>`):m.body(t)}</div>`;
   if(m.mount)m.mount(el);
 }
 const modOf=el=>{const p=el&&el.closest('[data-modpanel]');return p?p.dataset.modpanel:null;};
@@ -3979,7 +4080,7 @@ function initCalc(s){const $=id=>s.querySelector('#'+id);if(!$('c-req'))return;c
 document.addEventListener('click',e=>{
   const t=e.target;
   const qb=t.closest('.qr button');if(qb){runChat(qb.closest('[data-chat]'),qb.dataset.q);return;}
-  const sg=t.closest('[data-seg] button');if(sg){TAB[sg.parentNode.dataset.seg]=+sg.dataset.tab;renderPanel(modOf(sg));return;}
+  const sg=t.closest('[data-seg] button');if(sg){TAB[sg.parentNode.dataset.seg]=+sg.dataset.tab;renderPanel(modOf(sg));if(typeof segReveal==='function')segReveal();return;}
   const fl=t.closest('[data-flip] button');if(fl){TAB[fl.parentNode.dataset.flip]=+fl.dataset.v;renderPanel(modOf(fl));return;}
   const tt=t.closest('[data-tabto]');if(tt){const [k,i]=tt.dataset.tabto.split(':');openMod(k,+i);const el=document.getElementById('mod-'+k);if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'});return;}
   const gt=t.closest('[data-goto]');if(gt){e.stopPropagation();openMod(gt.dataset.goto,gt.dataset.goto==='yt'?0:null,true);return;}
@@ -5004,6 +5105,94 @@ function pieMount(){const p=document.getElementById('patient-interest');if(!p)re
  if(_pieIO)_pieIO.disconnect();if('IntersectionObserver' in window){_pieIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){p.classList.add('in');setTimeout(pieLayout,50);_pieIO.disconnect();}}),{threshold:.2});_pieIO.observe(p);}else p.classList.add('in');
  const hi=(i,on)=>{const l=s.querySelector(`line[data-i="${i}"]`);if(l)l.classList.toggle('on',on);};
  s.querySelectorAll('.pie-node').forEach(n=>{['mouseenter','focus'].forEach(ev=>n.addEventListener(ev,()=>hi(n.dataset.i,true)));['mouseleave','blur'].forEach(ev=>n.addEventListener(ev,()=>hi(n.dataset.i,false)));});}
+// ===== v97: "AI Review Removal" tab inside Platinum Reputation (tab 4, right of Policy Checker) =====
+// Self-contained (prefix rrt-) so the separate AI Review Removal add-on page (services.js, key 'rr') is untouched.
+const RRT={sub:1,step:0};
+const RRT_SUBS=['Content Guidelines','Our Process','Results','Removed Reviews'];
+const RRT_INTRO='Most 1-star reviews are <b>not</b> written with the desire to give feedback, they’re written with malicious intent, and can cost a business very real money. You don’t have to pay the price for someone else’s bad day!';
+const RRT_STEPS=['We start by flagging the review and report it for violating content guidelines.','If Google does not remove the review, we use AI to write an appeal to the review. This is the most likely outcome. Google typically refuses the 1st outreach.','On 3rd attempt, Google offers a phone number. Most people will never go through those steps (we won\'t give up after 1 attempt like 99% of small businesses, we will call on your behalf)','Two-three week process'];
+const RRT_URL='https://support.google.com/contributionpolicy/answer/7400114';
+// Categories from Google's "Prohibited & restricted content" Maps user-generated-content policy (fetched Dec 15, 2026). Plain-language one-liners.
+const RRT_CATS=[
+ ['Fake engagement','Reviews not based on a real experience, paid for, or posted from multiple accounts by one person.','spam'],
+ ['Rating manipulation & conflict of interest','Incentivized reviews, or reviews by competitors, current or former employees, or others with a conflict of interest.','coi'],
+ ['Impersonation','Content pretending to be another person, group, organization, or an authoritative source.','imp'],
+ ['Misinformation','Harmful, deceptive or misleading health or medical claims.','mis'],
+ ['Misrepresentation','False or misleading accounts of a good or service, or facts distorted to deceive.','mis'],
+ ['Harassment','Threats, doxxing, or content meant to harass people or businesses.','off'],
+ ['Hate speech','Content that dehumanizes or vilifies people based on a protected characteristic.','off'],
+ ['Offensive content','Attacks on people or groups, deliberately provocative content, or unsubstantiated allegations of wrongdoing.','off'],
+ ['Personal information','Posting someone’s personal or medical information without consent.','pii'],
+ ['Obscenity & profanity','Profanity or obscenity used to offend or to emphasize criticism.','off'],
+ ['Sexually explicit & adult-themed content','Sexually explicit or sexually suggestive content.','sx'],
+ ['Violence & gore','Violent or gory content meant to shock.','dg'],
+ ['Restricted content','Offers, links or contact details for selling regulated goods and services.','res'],
+ ['Dangerous content','Content that encourages or facilitates serious physical harm.','dg'],
+ ['Off-topic','Content not about an experience at the place: general, political or social commentary, or personal rants.','ot'],
+ ['Advertising & solicitation','Promotional content, or phone numbers, emails and links to other sites placed in a review.','ad'],
+ ['Unclear & repetitive content','Random characters, or the same content posted again and again.','ot']];
+const RRT_EX=[
+ {who:'Example reviewer A',meta:'1 review',txt:'Never actually been here but my neighbor said it’s awful. Avoid!!!',tag:'Fake engagement',why:'Not based on a real experience'},
+ {who:'Example reviewer B',meta:'3 reviews',txt:'Terrible. Go to the office across town instead, call them at (555) 010-0199 and mention this review for a discount.',tag:'Advertising & solicitation',why:'Phone number and promotion in a review'},
+ {who:'Example reviewer C',meta:'Local Guide',txt:'Total scammers and criminals. Everyone who works there should be in jail.',tag:'Offensive content',why:'Unsubstantiated allegations of criminal wrongdoing'}];
+const rrtExt=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
+const rrtArr=d=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d?'M9 18l6-6-6-6':'M15 18l-6-6 6-6'}"/></svg>`;
+const RRT_G=`<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
+const rrtPr=()=>(typeof C!=='undefined'&&C.pr)?C.pr:'Your practice';
+function rrtStars(n){return `<span class="rrt-stars" aria-label="${n} star">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;}
+// phone screen per step
+function rrtScreen(s){const pr=esc(rrtPr());
+ if(s===3)return `<div class="rrt-mail"><div class="rrt-mbar"><span>${rrtArr(0)}</span><b>Inbox</b><span class="rrt-dots">•••</span></div>
+  <div class="rrt-msubj">A review has been removed from your Business Profile</div>
+  <div class="rrt-mfrom"><span class="rrt-gav">${RRT_G}</span><div><b>Google Business Profile</b><small>to me · just now</small></div></div>
+  <div class="rrt-mbody"><div class="rrt-mlogo">${RRT_G}<span>Google Business Profile</span></div>
+  <div class="rrt-mh">A review has been removed from your Business Profile</div>
+  <div class="rrt-mbiz"><span class="rrt-bav">${pr.charAt(0)}</span><div><b>${pr}</b><small>Business Profile</small></div></div>
+  <div class="rrt-mrev"><div>${rrtStars(1)}</div><p>Review removed for violating Google’s content policy</p></div>
+  <div class="rrt-mbtn">View your reviews</div></div></div>`;
+ const S=[['Report review','flag','Review flagged','Reported for violating Google’s content policy','#EA4335'],
+  ['AI appeal','doc','Appeal submitted','An AI-written appeal is sent after the first decision','#4285F4'],
+  ['Calling Google','phone','Calling on your behalf','We take the phone option most businesses never use','#34A853']][s];
+ const icn={flag:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg>`,doc:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>`,phone:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>`}[S[1]];
+ return `<div class="rrt-scr2"><div class="rrt-mbar"><span>${rrtArr(0)}</span><b>${S[0]}</b><span class="rrt-dots">•••</span></div>
+  <div class="rrt-rv"><div class="rrt-rvh"><span class="rrt-bav g">?</span><div><b>Google user</b><small>${rrtStars(1)}</small></div></div><p class="${s?'dim':''}">“Never been here, but I heard it’s terrible…”</p></div>
+  <div class="rrt-stat"><span class="rrt-si" style="background:${S[4]}">${icn}</span><b>${S[2]}</b><small>${S[3]}</small><div class="rrt-prog"><i style="width:${(s+1)*25}%"></i></div><small class="rrt-pl">Step ${s+1} of 4 · ${pr}</small></div></div>`;}
+function rrtPhone(s){return `<div class="rrt-art card" aria-label="Illustration: hands holding a phone showing a Google Business Profile email">
+ <div class="rrt-hold"><i class="rrt-slv l"></i><i class="rrt-palm l"></i><i class="rrt-slv r"></i><i class="rrt-palm r"></i><i class="rrt-fg" style="--t:44%"></i><i class="rrt-fg" style="--t:53%"></i><i class="rrt-fg" style="--t:62%"></i><i class="rrt-fg" style="--t:71%"></i>
+ <div class="phone rrt-phone"><div class="scr"><div class="rrt-sb"><b>9:41</b><span>●●● ▮</span></div><div class="rrt-scr" data-rrt-scr>${rrtScreen(s)}</div></div></div><i class="rrt-thumb"></i></div>
+ <span class="tag-illus rrt-illus">Illustration</span></div>`;}
+function rrtProcess(){const s=RRT.step;return `<div class="svc-split rrt-split"><div>
+ <div class="svc-kick">Our Process:</div><div class="svc-h">AI Review Removal</div>
+ <ol class="rr-steps rrt-steps">${RRT_STEPS.map((x,i)=>`<li class="${i===s?'on':''}" data-rrt-step="${i}" tabindex="0" role="button" aria-current="${i===s?'step':'false'}"><span class="n">${i+1}</span><span>${esc(x)}</span></li>`).join('')}</ol>
+ <div class="rr-nav rrt-nav"><button class="btn ghost" data-rrt-act="prev" ${s?'':'disabled'}>${rrtArr(0)} Back</button><button class="btn" data-rrt-act="next" ${s<3?'':'disabled'}>Next step ${rrtArr(1)}</button></div>
+ <a class="rrt-out" href="${RRT_URL}" target="_blank" rel="noopener noreferrer">Google’s Content Guidelines ${rrtExt}</a></div>
+ <div>${rrtPhone(s)}</div></div>`;}
+function rrtGuides(){return `<div class="rrt-gl"><div class="rrt-glh"><div><div class="svc-kick">Content Guidelines:</div><div class="svc-h">What Google doesn’t allow in reviews</div><p class="svc-p">Reviews that break any of these rules can be reported for removal. Categories from Google’s Maps user-generated content policy.</p></div><a class="rrt-out" href="${RRT_URL}" target="_blank" rel="noopener noreferrer">Read Google’s full policy ${rrtExt}</a></div>
+ <div class="rrt-cats">${RRT_CATS.map((c,i)=>`<div class="rrt-cat" style="--i:${i}"><span class="rrt-ck">${ic('shield',15)}</span><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></div>`).join('')}</div></div>`;}
+function rrtResults(){const T=[['Flag','Review reported for a guideline violation','flag'],['Appeal','AI-written appeal if the first report is refused','doc'],['Call','We call Google on your behalf','phone'],['Removed','“A review has been removed” notice','check']];
+ return `<div class="svc-split rrt-split"><div><div class="svc-kick">Results:</div><div class="svc-h">From flagged to removed</div><p class="svc-p">The outcome you’re working toward: an email from Google confirming the review is gone. The full process takes two to three weeks.</p>
+ <ol class="rrt-tl" data-rrt-tl>${T.map((x,i)=>`<li style="--i:${i}"><span class="rrt-tn">${i===3?ic('check',14,3):i+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('')}</ol>
+ <div class="rrt-span"><span>Start</span><i></i><span>Two to three weeks</span></div><button class="btn ghost rrt-replay" data-rrt-act="replay">↻ Replay</button></div>
+ <div class="rrt-res"><div class="rrt-notif"><span class="rrt-gav">${RRT_G}</span><div><b>Google Business Profile <small>now</small></b><span>A review has been removed from your Business Profile</span></div></div>${rrtPhone(3)}</div></div>`;}
+function rrtRemoved(){return `<div class="rrt-rm"><div class="rrt-glh"><div><div class="svc-kick">Removed Reviews:</div><div class="svc-h">Examples of reviews that break the rules</div><p class="svc-p">Each one breaks a specific Google guideline, so it can be reported and removed.</p></div><button class="btn ghost rrt-replay" data-rrt-act="replay">↻ Replay</button></div>
+ <div class="rrt-exs">${RRT_EX.map((r,i)=>`<div class="rrt-ex card" style="--i:${i}"><span class="tag-illus">Example</span><div class="rrt-rvh"><span class="rrt-bav g">${'ABC'[i]}</span><div><b>${r.who}</b><small>${r.meta} · ${rrtStars(1)}</small></div></div><p class="rrt-txt"><s>${esc(r.txt)}</s></p>
+  <div class="rrt-why"><span class="rrt-tag">${ic('shield',13)} ${esc(r.tag)}</span><small>${esc(r.why)}</small></div><span class="rrt-stamp">Removed</span></div>`).join('')}</div>
+ <p class="note" style="margin-top:12px">Example reviews written for this demo. Not real reviews or reviewers.</p></div>`;}
+function rrtInner(){return [rrtGuides,rrtProcess,rrtResults,rrtRemoved][RRT.sub]();}
+function rrtTab(){return `<div class="rrt" data-rrt><div class="rrt-top"><div class="rrt-seg" role="tablist" aria-label="AI Review Removal">${RRT_SUBS.map((x,i)=>`<button role="tab" aria-selected="${i===RRT.sub}" class="${i===RRT.sub?'on':''}" data-rrt-sub="${i}">${x}</button>`).join('')}</div></div><div class="rrt-body" data-rrt-body>${rrtInner()}</div></div>`;}
+function rrtRefresh(){const b=document.querySelector('[data-rrt-body]');if(!b)return;b.innerHTML=rrtInner();
+ document.querySelectorAll('[data-rrt-sub]').forEach(x=>{const on=+x.dataset.rrtSub===RRT.sub;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);});}
+function rrtSetStep(n){RRT.step=Math.max(0,Math.min(3,n));const b=document.querySelector('[data-rrt-body]');if(!b)return;
+ b.querySelectorAll('[data-rrt-step]').forEach(li=>{const on=+li.dataset.rrtStep===RRT.step;li.classList.toggle('on',on);li.setAttribute('aria-current',on?'step':'false');});
+ const p=b.querySelector('[data-rrt-act="prev"]'),nx=b.querySelector('[data-rrt-act="next"]');if(p)p.disabled=!RRT.step;if(nx)nx.disabled=RRT.step>=3;
+ const sc=b.querySelector('[data-rrt-scr]');if(sc){sc.innerHTML=rrtScreen(RRT.step);sc.classList.remove('sw');void sc.offsetWidth;sc.classList.add('sw');}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('[data-rrt]'))return;
+ const sb=t.closest('[data-rrt-sub]');if(sb){RRT.sub=+sb.dataset.rrtSub;rrtRefresh();return;}
+ const st=t.closest('[data-rrt-step]');if(st){rrtSetStep(+st.dataset.rrtStep);return;}
+ const a=t.closest('[data-rrt-act]');if(a){const k=a.dataset.rrtAct;if(k==='next')rrtSetStep(RRT.step+1);else if(k==='prev')rrtSetStep(RRT.step-1);else if(k==='replay')rrtRefresh();}});
+document.addEventListener('keydown',e=>{const st=e.target.closest&&e.target.closest('[data-rrt-step]');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rrtSetStep(+st.dataset.rrtStep);}});
+// keep the selected tab visible when a tab bar scrolls sideways on phones
+function segReveal(){document.querySelectorAll('.seg').forEach(s=>{if(s.scrollWidth<=s.clientWidth+1)return;const b=s.querySelector('button.on');if(!b)return;s.scrollLeft=Math.max(0,b.offsetLeft-(s.clientWidth-b.offsetWidth)/2);});}
 // ===== v86: Auto-Dialer Results: crisp HTML rebuild of DearDoc's example practice site (Bella Dermatology) inside an iMac frame,
 // with an interactive DearDoc chat (name -> phone -> confirmation -> dialer cue). Bubbles/typing use the shared addMsg/typing helpers.
 // Hero photo: Pexels photo 6543619 by Polina (pexels.com) (Pexels License, free to use), cropped. Phone numbers are placeholders.
