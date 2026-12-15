@@ -2389,6 +2389,19 @@ section#tour.sec{padding-top:40px}
 }
 #nav.nf-measure,#nav.nf-measure *{transition:none!important;animation:none!important}
 @media (max-width:600px){body.tl-on #nav .lg{font-size:0;gap:0;width:auto;overflow:visible}body.tl-on #nav .lg .x,body.tl-on #nav .lg .pn{display:none}}
+
+/* KOL zoom (Erik, Dec 15 2026): bigger previews, tighter page */
+.kol .kol-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:20px}
+.kol .kol-seo{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px;padding:24px 26px}
+.kol .kol-sec{margin-top:24px}
+.kol .kol-q{padding:24px 26px}
+.kol .kol-q blockquote{font-size:16.5px}
+.kol .kol-seo h3,.kol .kol-dash .kol-dh{font-size:26px}
+.kol .kol-dd{margin-bottom:18px}
+.kol-img.kol-crop{position:relative;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.08),0 10px 28px -14px rgba(15,23,42,.35)}
+.kol-img.kol-crop img{position:absolute;max-width:none;height:auto}
+@media(max-width:980px){.kol .kol-top,.kol .kol-seo{grid-template-columns:1fr}}
+@media(max-width:640px){.kol .kol-q,.kol .kol-seo{padding:18px 16px}.kol .kol-seo h3{font-size:22px}.kol .kol-sec{margin-top:20px}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -3982,6 +3995,13 @@ const KOLS=[{
   {eyebrow:'Google',head:'Google: “med spa Westfield MA”',quote:null,note:'Bella MedSpa is the top result on Google, with its business profile shown first.',
    link:'https://www.google.com/search?q=med+spa+Westfield+MA',linkLabel:'Check it Out',img:'kol:bella-google',alt:'Google results for “med spa Westfield MA” with Bella MedSpa listed'}]
 }];
+// Zoom (Erik, Dec 15 2026): crop the flat screenshots to the part that matters so they render bigger. [x, y, w, h] as fractions of the image.
+const KOL_CROP={'kol:mokan-google':[0,.44,.62,.55],'kol:ardolf-google':[0,.442,.62,.54],'kol:bella-google':[0,.02,.72,.42],'kol:bigcreek-google':[0,.09,.68,.85],'kol:smiles-google':[0,.12,.7,.73],'kol:washchiro-google':[0,.1,.68,.86],
+ 'kol:mokan-site':[.3,.04,.7,.88],'kol:bella-site':[.25,0,.75,.9],'kol:bigcreek-site':[0,0,.75,.9],'kol:smiles-site':[.25,.03,.75,.9],'kol:washchiro-site':[.25,.04,.75,.9],'kol:ardolf-site':[0,.02,.75,.9]};
+function kolImg(key,alt){const c=KOL_CROP[key],v=HDI[key];
+ if(!c||!v)return `<div class="kol-img"><img ${hdSet(key,'assets/kol/','(max-width:980px) 92vw, 640px')} alt="${esc(alt)}" loading="lazy" decoding="async"></div>`;
+ const[x,y,w,h]=c,[W,H]=v[v.length-1],pc=n=>(n*100).toFixed(3)+'%';
+ return `<div class="kol-img kol-crop" style="aspect-ratio:${(w*W).toFixed(1)}/${(h*H).toFixed(1)}"><img ${hdSet(key,'assets/kol/',`(max-width:980px) ${Math.round(92/w)}vw, ${Math.round(640/w)}px`)} alt="${esc(alt)}" loading="lazy" decoding="async" style="width:${pc(1/w)};left:${pc(-x/w)};top:${pc(-y/h)}"></div>`;}
 let KOL_I=0,_kolV=null;
 // the KOL shown first follows the pitched vertical (a rep's tab click sticks until the vertical changes)
 // Always opens on Simply Psychology (Erik's call); reps pick other stories from the dropdown. A pick sticks until the pitched specialty changes.
@@ -3998,15 +4018,15 @@ function kolEntryHTML(k){return `
  <article class="kol-story"><div class="kol-top"><div class="kol-q card${k.quote?'':' kol-noq'}">${k.quote?`<div class="kol-mark" aria-hidden="true">“</div><blockquote>${esc(k.quote)}</blockquote>`:''}
    <div class="kol-by">${k.photo?`<span class="kol-av ph"><img src="${esc(k.photo)}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>`:`<span class="kol-av">${esc(k.who.replace(/^(Doctor|Dr\.?) /,'').split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`}<div><b>${esc(k.who)}</b><small>${esc(k.role)}, ${esc(k.name)}</small></div></div>${k.quote?'':`<p class="kol-noq-t">${esc(k.spec)} · ${esc(k.loc)}</p>`}
    <a class="btn kol-live" href="${esc(k.live)}" target="_blank" rel="noopener noreferrer">See it Live <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
-  <div class="kol-img"><img ${hdSet(k.liveImg,'assets/kol/','(max-width:980px) 92vw, 540px')} alt="${esc(k.liveAlt||k.name+' website with the DearDoc AI chat open')}" loading="lazy" decoding="async"></div></div>
+  ${kolImg(k.liveImg,k.liveAlt||k.name+' website with the DearDoc AI chat open')}</div>
  ${k.stats&&!(k.blocks||[]).some(b=>b.dash)?`<div class="kol-sec"><div class="eyebrow"><span class="dot"></span>${esc(k.statsEyebrow||'AI Chat Analytics Dashboard')}</div><div class="kol-stats${k.chart?'':' kol-stats-n'}">${k.stats.map(s=>`<div class="card kol-st"><b>${esc(s[1])}</b><span>${esc(s[0])}</span></div>`).join('')}</div>
   ${k.chart?`<div class="card kol-chcard"><div class="kol-leg"><span><i style="background:#8CC8F5"></i>Chats</span><span><i style="background:#7ED6A0"></i>Referrals</span><small>${esc(k.chart[0][0])} – ${esc(k.chart[k.chart.length-1][0])} · tap a bar for the month</small></div>${kolChartHTML(k.chart)}</div>`:''}</div>`:''}
  ${k.seo?`<div class="kol-sec kol-seo card"><div class="kol-seo-t"><div class="eyebrow"><span class="dot"></span>SEO</div><h3>${esc(k.seo.head)}</h3>
    <div class="kol-rank"><b>#${k.seo.from}</b><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h28M23 2l8 7-8 7"/></svg><b class="to">#${k.seo.to}</b></div>
    <p>${esc(k.seo.note)}</p><a class="btn ghost" href="${esc(k.seo.link)}" target="_blank" rel="noopener noreferrer">${esc(k.seo.linkLabel)}</a></div>
-  <div class="kol-img"><img ${hdSet(k.seo.img,'assets/kol/','(max-width:980px) 92vw, 540px')} alt="Google results for “child psychologist phoenix” with ${esc(k.name)} highlighted" loading="lazy" decoding="async"></div></div>`:''}
+  ${kolImg(k.seo.img,'Google results for “child psychologist phoenix” with '+k.name+' highlighted')}</div>`:''}
  ${(k.blocks||[]).map(b=>b.dash?kolDashHTML(k,b):`<div class="kol-sec kol-seo kol-blk card"><div class="kol-seo-t"><div class="eyebrow"><span class="dot"></span>${esc(b.eyebrow)}</div><h3>${esc(b.head)}</h3>${b.quote?`<blockquote class="kol-bq">“${esc(b.quote)}”</blockquote>`:''}${b.note?`<p class="kol-bnote">${esc(b.note)}</p>`:''}${b.by?`<p class="kol-bby">${esc(b.by)}</p>`:''}${b.link?`<a class="btn ghost" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">${esc(b.linkLabel)}</a>`:''}</div>
-  <div class="kol-img"><img ${hdSet(b.img,'assets/kol/','(max-width:980px) 92vw, 540px')} alt="${esc(b.alt)}" loading="lazy" decoding="async"></div></div>`).join('')}</article>`;}
+  ${kolImg(b.img,b.alt)}</div>`).join('')}</article>`;}
 const kolOptTxt=k=>`<b>${esc(k.name)}</b><small>${esc(k.spec)} · ${esc(k.loc)}</small>`;
 function kolDDHTML(){const k=KOLS[KOL_I];return `<div class="kol-dd" id="kol-dd"><span class="kol-dd-l">Customer story</span><button type="button" class="kol-dd-b" data-kol-dd aria-haspopup="listbox" aria-expanded="false"><span class="kol-dd-v">${kolOptTxt(k)}</span><svg class="kol-dd-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
  <ul class="kol-dd-m" role="listbox" aria-label="Choose a customer story" hidden>${KOLS.map((x,i)=>`<li role="option" aria-selected="${i===KOL_I}" data-kol="${i}" class="${i===KOL_I?'on':''}" tabindex="0"><span>${kolOptTxt(x)}</span><svg class="kol-dd-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>`).join('')}</ul></div>`;}
