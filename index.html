@@ -2350,6 +2350,25 @@ section#tour.sec{padding-top:40px}
 @media (max-width:860px){.rrt-exs{grid-template-columns:minmax(0,1fr)}.rrt-res{margin-top:6px}}
 @media (max-width:700px){.rrt-top{justify-content:flex-start;margin:0 0 14px}.rrt-art{min-height:430px}.rrt-phone{width:212px;height:420px}.rrt-hold{width:212px}.rrt-cats{grid-template-columns:minmax(0,1fr)}.rrt-glh .rrt-out{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.rrt *{animation:none!important}.rrt-txt s{background-size:100% 2px;color:#9CA3AF}.rrt-stamp{opacity:1;transform:rotate(-12deg)}}
+
+/* ===== v98: product pop-up prices (from the Salesforce opportunity) ===== */
+.tally-p.tl-priced{width:430px}
+.tally-p .tl-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;padding-top:8px;border-top:1px dashed #E3E8EF}
+.tally-p .tl-now{font-size:17px;font-weight:800;letter-spacing:-.02em;color:#0B1220}.tally-p .tl-now small{font-size:12px;font-weight:600;color:var(--muted);margin-left:1px}
+.tally-p .tl-pr.free .tl-now{color:#047857}
+.tally-p .tl-was{font-size:13px;color:#8A94A6}
+.tally-p .tl-off{font-size:11.5px;font-weight:800;color:#047857;background:#D1FAE5;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tally-p .tl-sv{font-size:12px;font-weight:600;color:var(--ink2)}
+.tally-p .tl-tot{margin:8px 4px 4px;padding:12px;border-radius:12px;background:#F6F8FB;border:1px solid #E5E9F0}
+.tally-p .tl-th{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tally-p .tl-tr{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0;color:var(--ink2)}.tally-p .tl-tr b{color:#0B1220;font-variant-numeric:tabular-nums}
+.tally-p .tl-tr.sv{margin-top:4px;padding-top:8px;border-top:1px solid #DDE3EA;color:#047857;font-weight:700}.tally-p .tl-tr.sv b{color:#047857}.tally-p .tl-tr em{font-style:normal;font-size:11.5px;background:#D1FAE5;border-radius:999px;padding:2px 8px;margin-left:4px}
+.tally-p .tl-fn{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.tally-p .tl-oth{margin:6px 4px 4px;padding:10px 12px 4px}
+.tally-p .tl-or{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid #EEF1F5;color:var(--ink2)}.tally-p .tl-orp{font-weight:700;color:#0B1220;white-space:nowrap}.tally-p .tl-orp s{font-weight:400;color:#8A94A6;margin-left:4px}
+@media (max-width:640px){.tally-p.tl-priced{width:auto}.tally-p .tl-now{font-size:16px}}
+.tally-p .tl-tr.tl-term{font-size:12.5px;color:var(--muted)}.tally-p .tl-tr.tl-term b{font-weight:600}.tally-p .tl-tr s{color:#8A94A6;font-weight:400}
+.tally-p.tl-priced{max-height:min(82vh,760px)}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -4206,6 +4225,43 @@ document.addEventListener('change',async e=>{if(e.target.id!=='f-photo-file')ret
   try{const d=await phShrink(f);const i=document.getElementById('f-photo');i.value=d;i.classList.remove('sf-filled');applySettings();phPaint();}catch(err){const n=document.getElementById('phf-note');if(n)n.textContent='Couldn’t read that image. Try a JPG or PNG.';}e.target.value='';});
 document.addEventListener('click',e=>{if(e.target.id!=='phf-reset')return;const i=document.getElementById('f-photo');if(!i)return;i.value=SF_PHOTO||'';i.classList.toggle('sf-filled',!!SF_PHOTO);applySettings();phPaint();});
 {const _aS=applySettings;applySettings=function(){_aS();try{phPaint();}catch(e){}};}
+// ===== v98: product pop-up pricing from the Salesforce opportunity's line items =====
+// Needs Apps Script v12 (data.lineItems). With a v11 response, or an opp with no products, the pop-up stays as before (no prices).
+// Prices come ONLY from the opp (sales price) and Salesforce's own list price on the line; nothing is invented.
+let SF_ITEMS=[],SF_PRICING=null;
+const tlNum=v=>(typeof v==='number'&&isFinite(v))?v:null;
+function tlSetItems(d){SF_ITEMS=[];SF_PRICING=null;
+ if(d&&Array.isArray(d.lineItems))SF_ITEMS=d.lineItems.slice(0,60).map(x=>x&&typeof x==='object'?{name:String(x.name||x.lineName||'').slice(0,120),qty:tlNum(x.qty),unit:tlNum(x.unitPrice),list:tlNum(x.listPrice),pb:tlNum(x.pbPrice),total:tlNum(x.totalPrice),disc:tlNum(x.discount),months:tlNum(x.months)}:null).filter(x=>x&&x.name&&x.unit!=null);
+ if(d&&d.pricing&&typeof d.pricing==='object')SF_PRICING={amount:tlNum(d.pricing.oppAmount),duration:String(d.pricing.contractDuration||'').slice(0,40)};}
+// Salesforce product name -> deck product key (first match wins). 'uai' = Universal AI (the main product).
+const TL_MAP=[[/universal ai|^ai chat$|advanced ai chat|video ai chat|^voice ai$/i,'uai'],[/platinum reputation|review generator|review reply|testimonial displayer/i,'rep'],[/daily blog|enhanced daily blogs|\bblogs?\b/i,'blog'],
+ [/google post/i,'gp'],[/premium seo|listing management|voice search/i,'seo'],[/website design|^website\b/i,'web'],[/social media|social ai|facebook ai|instagram ai/i,'esm'],[/missed call/i,'mca'],
+ [/emr/i,'emr'],[/review removal/i,'rr'],[/accessibility|\bada\b/i,'ada'],[/auto.?dialer/i,'ad'],[/youtube/i,'yt'],[/care ?credit/i,'cc'],[/healthgrades|webmd/i,'hgn']];
+const tlKeyOf=n=>{for(const [re,k] of TL_MAP)if(re.test(n))return k;return '';};
+// retail per unit: Salesforce's list price on the line (else the standard pricebook price); only counts as retail when it is above the sales price
+const tlRetail=x=>{const r=x.list>0?x.list:(x.pb>0?x.pb:null);return r!=null&&r>x.unit?r:null;};
+const tlMoney=n=>{const v=Math.round(n*100)/100;return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});};
+// group the opp's lines by deck product; unmapped lines stay separate
+function tlGroups(){const g={},other=[];
+ SF_ITEMS.forEach(x=>{const k=tlKeyOf(x.name);const q=x.qty>0?x.qty:1;const r=tlRetail(x);const row={name:x.name,q,unit:x.unit,ret:r,sale:x.unit*q,retail:(r!=null?r:x.unit)*q,hasRet:r!=null};
+  if(!k){other.push(row);return;}const o=g[k]||(g[k]={rows:[],sale:0,retail:0,q,unit:0,ret:0,hasRet:false});o.rows.push(row);o.sale+=row.sale;o.retail+=row.retail;o.unit+=x.unit;o.ret+=(r!=null?r:x.unit);o.hasRet=o.hasRet||row.hasRet;o.q=Math.max(o.q,q);});
+ return {g,other};}
+const tlPriceOn=()=>SF_ITEMS.length>0;
+const tlUnitLbl=q=>q>1?'/mo':'';
+// the price block under a product's description
+function tlPriceHTML(o){if(!o)return '';const free=o.sale===0,off=o.hasRet&&o.retail>o.sale,save=o.retail-o.sale,pct=off?Math.round(save/o.retail*100):0,u=tlUnitLbl(o.q);
+ return `<div class="tl-pr${free?' free':''}"><span class="tl-now">${free?'Free':tlMoney(o.unit)+`<small>${u}</small>`}</span>${off?`<s class="tl-was">${tlMoney(o.ret)}${u}</s><span class="tl-off">${pct}% off${free?'':' retail'}</span>`:''}${off&&o.q>1?`<span class="tl-sv">Save ${tlMoney(save/o.q)}${u}</span>`:''}</div>`;}
+function tlTotalsHTML(sel){const {g,other}=tlGroups();const rows=[];sel.forEach(k=>{if(g[k])rows.push(g[k]);});other.forEach(o=>rows.push(o));if(!rows.length)return '';
+ const q=rows[0].q,mo=q>1&&rows.every(r=>r.q===q);   // every line is a monthly line with the same term -> totals per month, plus the term total
+ const sale=rows.reduce((a,r)=>a+r.sale,0),retail=rows.reduce((a,r)=>a+r.retail,0),d=mo?q:1,u=mo?'/mo':'';
+ const save=retail-sale,pct=retail>0&&save>0?Math.round(save/retail*100):0;
+ return `<div class="tl-tot" aria-label="Proposal totals"><div class="tl-th">Totals${mo?' per month':''}</div><div class="tl-tr"><span>Retail total</span><b>${tlMoney(retail/d)}${u}</b></div><div class="tl-tr"><span>Their price</span><b>${tlMoney(sale/d)}${u}</b></div>${save>0?`<div class="tl-tr sv"><span>Total savings</span><b>${tlMoney(save/d)}${u} <em>${pct}% off</em></b></div>`:''}${mo?`<div class="tl-tr tl-term"><span>Over ${q} months</span><b>${tlMoney(sale)}${save>0?` <s>${tlMoney(retail)}</s>`:''}</b></div>`:''}<p class="tl-fn">Prices are from the opportunity in Salesforce${SF_PRICING&&SF_PRICING.duration?` (${esc(SF_PRICING.duration.toLowerCase())} term)`:''}. Retail is Salesforce’s list price; a discount only shows when the list price is above the price entered.</p></div>`;}
+function tlOtherHTML(){const {other}=tlGroups();if(!other.length)return '';
+ return `<div class="tl-oth"><div class="tl-th">Also on the opportunity</div>${other.map(o=>`<div class="tl-or"><span>${esc(o.name)}</span><span class="tl-orp">${o.sale===0?'Free':tlMoney(o.unit)+tlUnitLbl(o.q)}${o.hasRet&&o.sale<o.retail?` <s>${tlMoney(o.ret)}${tlUnitLbl(o.q)}</s>`:''}</span></div>`).join('')}</div>`;}
+// seed the proposal from the opp's own products, once per distinct set of products (rep edits after that stay)
+function tlSyncOpp(){if(!tlPriceOn()||!P.opp)return false;const keys=[...new Set(SF_ITEMS.map(x=>tlKeyOf(x.name)).filter(k=>k&&k!=='uai'))].sort(),sig=keys.join(','),mk='dd-tally-sig:'+P.opp;
+ let prev=null;try{prev=localStorage.getItem(mk);}catch(e){}if(prev===sig)return false;
+ const known=new Set(incMods().map(m=>m.key)),s=tlGet();keys.forEach(k=>{if(known.has(k))s.add(k);});tlSave(s);try{localStorage.setItem(mk,sig);}catch(e){}return true;}
 // ===== Product tally: reps tick the FCA products they're proposing; a badge counts them =====
 // State lives only in this browser (localStorage), keyed by the opportunity Id (or the practice when no opp is loaded),
 // so a refresh keeps it and reps never share it. No server state.
@@ -4242,11 +4298,13 @@ function tlEnsure(){let el=document.getElementById('tally');
  if(cta){if(el.nextElementSibling!==cta)cta.parentNode.insertBefore(el,cta);}else if(!el.isConnected)document.body.appendChild(el);
  return el;}
 function tlPos(){const p=document.getElementById('tally-p'),b=document.getElementById('tally-b');if(!p||!b)return;p.style.top=innerWidth<=640?Math.round(b.getBoundingClientRect().bottom+8)+'px':'';}
-function tlPaint(){const el=tlEnsure(),s=tlGet(),mods=tlMods(),n=mods.length+1;
+function tlPaint(){if(typeof tlSyncOpp==='function')tlSyncOpp();const el=tlEnsure(),s=tlGet(),mods=tlMods(),n=mods.length+1;
  document.querySelectorAll('[data-tally]').forEach(b=>{const on=s.has(b.dataset.tally);b.classList.toggle('on',on);b.setAttribute('aria-checked',on);const i=b.querySelector('.tl-ck');if(i)i.classList.toggle('on',on);});
  el.hidden=!mods.length;document.body.classList.toggle('tl-on',!!mods.length);/* only once a rep checks a product; Universal AI then rides along pinned first */document.getElementById('tally-b').innerHTML=`<svg class="tl-bi" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl-t"><b>${n}</b><span class="tl-w"> product${n===1?'':'s'}</span></span>`;document.getElementById('tally-b').setAttribute('aria-label',`${n} products in the proposal for ${C.pr}`);
  const p=document.getElementById('tally-p');
- p.innerHTML=`<div class="tl-h"><b>Proposal for ${C.pr}</b><span>${n} product${n===1?'':'s'} selected</span></div><ul><li class="tl-main"><span class="tl-ic">${ic(TL_MAIN.icon,18)}</span><div><a href="${TL_MAIN.href}" class="tl-n">${TL_MAIN.name}</a><span class="tl-tag">Main product</span><p>${TL_MAIN.sum}</p></div><span class="tl-lock" title="Always included" aria-label="Always included">${TL_CK}</span></li>${mods.map(m=>`<li><span class="tl-ic">${ic(m.icon,18)}</span><div><a href="#/included/${INC_SLUG[m.key]}" class="tl-n">${esc(INC_NAME[m.key]||m.name)}</a><p>${TALLY_SUM[m.key]||esc(m.short||'')}</p></div><button type="button" class="tl-x" data-tally="${m.key}" aria-label="Remove ${esc(INC_NAME[m.key]||m.name)}">✕</button></li>`).join('')}</ul>`;
+ const PR=typeof tlPriceOn==='function'&&tlPriceOn(),PG=PR?tlGroups().g:{},pr=k=>PR?tlPriceHTML(PG[k]):'';
+ p.classList.toggle('tl-priced',PR);
+ p.innerHTML=`<div class="tl-h"><b>Proposal for ${C.pr}</b><span>${n} product${n===1?'':'s'} selected</span></div><ul><li class="tl-main"><span class="tl-ic">${ic(TL_MAIN.icon,18)}</span><div><a href="${TL_MAIN.href}" class="tl-n">${TL_MAIN.name}</a><span class="tl-tag">Main product</span><p>${TL_MAIN.sum}</p>${pr('uai')}</div><span class="tl-lock" title="Always included" aria-label="Always included">${TL_CK}</span></li>${mods.map(m=>`<li><span class="tl-ic">${ic(m.icon,18)}</span><div><a href="#/included/${INC_SLUG[m.key]}" class="tl-n">${esc(INC_NAME[m.key]||m.name)}</a><p>${TALLY_SUM[m.key]||esc(m.short||'')}</p>${pr(m.key)}</div><button type="button" class="tl-x" data-tally="${m.key}" aria-label="Remove ${esc(INC_NAME[m.key]||m.name)}">✕</button></li>`).join('')}</ul>${PR?tlTotalsHTML(['uai'].concat(mods.map(m=>m.key)))+tlOtherHTML():''}`;
  if(!mods.length)tlOpen(false);tlPos();}
 function tlOpen(v){const p=document.getElementById('tally-p'),b=document.getElementById('tally-b');if(!p)return;p.hidden=!v;b.setAttribute('aria-expanded',!!v);document.getElementById('tally').classList.toggle('open',!!v);}
 document.addEventListener('click',e=>{const t=e.target.closest?e.target:null;if(!t)return;
@@ -4463,15 +4521,15 @@ async function sfFill(id){if(!id)return;const my=++SF.seq;SF.oppId=id;
   if(SF.ctl)try{SF.ctl.abort()}catch(e){}
   sfSet('busy','Pulling from Salesforce\u2026');
   try{const d=await sfLookup(id);if(my!==SF.seq)return;
-    const m=sfMap(d);SF_PHOTO=m.photo||'';sfApply(m,id===SF_LOAD_OPP);SF.oppName=d.oppName||'';
+    const m=sfMap(d);SF_PHOTO=m.photo||'';sfApply(m,id===SF_LOAD_OPP);SF.oppName=d.oppName||'';if(typeof tlSetItems==='function'){tlSetItems(d);if(typeof tlPaint==='function')tlPaint();}
     sfSet('ok','Filled from Salesforce \u2713'+(d.photoSource==='website'&&m.photo?' \u00b7 photo from the practice website':''));}
-  catch(e){if(my===SF.seq)sfErr(e);}}
+  catch(e){if(my===SF.seq){if(typeof tlSetItems==='function'){tlSetItems(null);if(typeof tlPaint==='function')tlPaint();}sfErr(e);}}}
 // Customized link saved before the audit link existed: quietly fill only what is still empty (mainly the audit link).
 async function sfFillBlanks(id){if(!id||!sfReady())return;const my=++SF.seq;
   try{const d=await sfLookup(id);if(my!==SF.seq)return;const m=sfMap(d);if(!m.audit)return;
     if(sfApply(m,true,true))sfSet('ok','Website audit link added from Salesforce \u2713');}
   catch(e){}}
-function sfOnOpp(id){clearTimeout(SF.timer);if(!id){SF.seq++;if(SF.ctl)try{SF.ctl.abort()}catch(e){}SF.oppId='';SF.st='idle';SF.msg='';return sfPaint();}
+function sfOnOpp(id){clearTimeout(SF.timer);if(!id){SF.seq++;if(SF.ctl)try{SF.ctl.abort()}catch(e){}SF.oppId='';SF.st='idle';SF.msg='';if(typeof tlSetItems==='function'){tlSetItems(null);if(typeof tlPaint==='function')tlPaint();}return sfPaint();}
   if(id===SF.oppId&&SF.st==='busy')return;   // re-pasting the same opp re-pulls (e.g. after the lookup gained the audit link)
   SF.timer=setTimeout(()=>sfFill(id),350);}
 function sfSet(st,msg){SF.st=st;SF.msg=msg;sfPaint();}
