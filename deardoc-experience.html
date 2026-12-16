@@ -2423,6 +2423,10 @@ section#tour.sec{padding-top:40px}
 .wsc.themed .wsc-in:focus-within{border-color:var(--wtd);box-shadow:0 0 0 3px var(--wtg)}
 .wsc.themed .wsc-launch .x{color:#fff}
 .wsc.themed .wsc-av{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--dd-ring)}
+/* v112: smaller launcher while the chat is open (the X button); closed avatar launcher unchanged */
+.wsc.launch.open:not(.wsc-static) .wsc-launch{width:48px!important;height:48px!important;right:18px}
+.wsc.launch.open:not(.wsc-static) .wsc-launch .x{font-size:21px}
+@media (max-width:760px){.wsc.launch.open:not(.wsc-static) .wsc-launch{width:44px!important;height:44px!important;right:10px}.wsc.launch.open:not(.wsc-static) .wsc-launch .x{font-size:19px}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
