@@ -2402,6 +2402,18 @@ section#tour.sec{padding-top:40px}
 .kol-img.kol-crop img{position:absolute;max-width:none;height:auto}
 @media(max-width:980px){.kol .kol-top,.kol .kol-seo{grid-template-columns:1fr}}
 @media(max-width:640px){.kol .kol-q,.kol .kol-seo{padding:18px 16px}.kol .kol-seo h3{font-size:22px}.kol .kol-sec{margin-top:20px}}
+
+/* v109: real website behind the tour-step chat */
+.wsc-site{isolation:isolate}
+.wsc-shot{position:absolute;inset:0;z-index:2;background:#fff;overflow:hidden}
+.wsc-shot .wsc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .5s}
+.wsc-shot.ok .wsc-img{opacity:1}
+.wsc-shot .wsc-probe{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.wsc-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#64748B;font-size:13.5px;background:linear-gradient(100deg,#F4F6FA 30%,#EAEEF5 50%,#F4F6FA 70%);background-size:200% 100%;animation:wscsh 1.4s linear infinite}
+.wsc-load i{width:26px;height:26px;border-radius:50%;border:3px solid #CBD5E1;border-top-color:#5BBFB0;animation:wscsp .8s linear infinite}
+.wsc-shot.ok .wsc-load{display:none}
+@keyframes wscsh{to{background-position:-200% 0}}@keyframes wscsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wsc-load,.wsc-load i{animation:none}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -2963,15 +2975,41 @@ const newPt=()=>P.vkey==='vet'||isBH()?'New Client':'New Patient';
 const webServices=()=>{const s=C.s;if(s&&s.how==='typed'&&s.svc&&s.svc.length){const o=s.svc.slice(0,3);['Consultations','Follow-up care'].forEach(x=>{if(o.length<5)o.push(x);});return o;}
   return isDental()?['General Dentistry','Teeth Whitening','Crowns','Preventive Care','Implants']:C.v.services.slice(0,5);};
 const webGreet=()=>{const sv=webServices();return `Hi! 👋\nMy name is Emily and I’m your assistant here at ${chatPractice()}. We offer ${sv.slice(0,-1).join(', ')} and ${sv[sv.length-1]}.`;};
-function webChatMock(){const capw=w=>w.replace(/\b\w/g,m=>m.toUpperCase());
+// v109: the "chat on your website" tour step shows the loaded practice's REAL homepage (a screenshot) behind the chat widget; falls back to the example site
+// 1) probe the domain (a dead / mistyped domain -> fall back at once)  2) thum.io screenshot as a plain <img>  3) on error, microlink.io (JSON, then the image)  4) any failure -> the mock stays. No keys, nothing stored.
+const WSC={};
+function wscRealHost(){if(typeof P==='undefined'||!P.siteGiven)return '';const h=String(P.website||'').split(/[\/?#]/)[0].toLowerCase();
+  return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h)&&!/(^|\.)(facebook|instagram|yelp|google|linkedin|twitter|x|youtube|tiktok|healthgrades|zocdoc|webmd)\.com$/.test(h)&&h!=='example.com'?h:'';}
+function wscTag(box,t){const g=box&&box.closest('.wsc-win'),el=g&&g.querySelector('[data-wsc-tag]');if(!el)return;if(t==null)el.style.display='none';else{el.style.display='';el.textContent=t;}}
+function wscFail(box){if(!box||!box.isConnected)return;clearTimeout(box._t);wscTag(box,'Example website');box.remove();}
+// v109: a phone-width frame gets a phone-width capture of the site (their mobile layout), a wider frame gets the desktop homepage
+function wscMob(box){return Math.min(box.clientWidth||innerWidth,innerWidth)<600;}
+function wscKey(box){return box.dataset.host+(box._m?'|m':'|d');}
+function wscBoot(pr){const box=pr.closest('.wsc-shot');if(!box||box._b)return;box._b=1;box._m=wscMob(box);const h=box.dataset.host,img=box.querySelector('.wsc-img'),k=wscKey(box);
+  if(box._m)box.classList.add('mob');
+  if(WSC[h]==='fail'||WSC[k]==='fail')return wscFail(box);
+  const start=()=>{if(!box.isConnected)return;img.src=WSC[k]||(box._m?'https://image.thum.io/get/width/780/viewportWidth/390/noanimate/https://'+h+'/':'https://image.thum.io/get/width/1280/crop/800/noanimate/https://'+h+'/');box._t=setTimeout(()=>wscShotErr(img),28000);};
+  if(WSC[k])return start();
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  fetch('https://'+h+'/',{mode:'no-cors',signal:ac.signal}).then(()=>{clearTimeout(to);start();},e=>{clearTimeout(to);if(e&&e.name==='AbortError')start();else{WSC[h]='fail';wscFail(box);}});}
+function wscShotOk(img){const box=img.closest('.wsc-shot');if(!box||!img.src||img.naturalWidth<50)return;clearTimeout(box._t);WSC[wscKey(box)]=img.src;box.classList.add('ok');wscTag(box,null);}
+async function wscShotErr(img){const box=img.closest('.wsc-shot');if(!box||!box.isConnected)return;clearTimeout(box._t);const h=box.dataset.host;
+  const k=wscKey(box);if(box._ml){WSC[k]='fail';return wscFail(box);}box._ml=1;delete WSC[k];
+  try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
+    const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent('https://'+h+'/')+'&screenshot=true&meta=false&'+(box._m?'viewport.width=390&viewport.height=844&viewport.isMobile=true&viewport.deviceScaleFactor=2':'viewport.width=1280&viewport.height=800')+'&timeout=20000',{signal:ac.signal});clearTimeout(to);
+    const j=await r.json();const u=j&&j.status==='success'&&j.data&&j.data.screenshot&&j.data.screenshot.url;
+    if(u&&/^https:\/\//.test(u)&&box.isConnected){box._t=setTimeout(()=>{WSC[k]='fail';wscFail(box);},20000);img.src=u;return;}}catch(e){}
+  WSC[k]='fail';wscFail(box);}
+function webChatMock(){const capw=w=>w.replace(/\b\w/g,m=>m.toUpperCase());const rh=wscRealHost();
  const q=[['I’d like to schedule an appointment','Schedule Appointment','pri'],['What services do you offer?','Our services',''],['What insurances do you accept?','Insurance questions','']];
  return `<div class="wsc demo launch" data-wsc>
-  <div class="wsc-win"><div class="wsc-bar"><span class="wsc-dots"><i></i><i></i><i></i></span><span class="wsc-url">🔒 ${C.site}</span><span class="tag-illus wsc-tag">Example website</span></div>
+  <div class="wsc-win"><div class="wsc-bar"><span class="wsc-dots"><i></i><i></i><i></i></span><span class="wsc-url">🔒 ${C.site}</span><span class="tag-illus wsc-tag" data-wsc-tag>${rh?'Loading your website…':'Example website'}</span></div>
    <div class="wsc-site">
     <header class="wsc-nav"><div class="wsc-logo"><b>${C.pr}</b><small>${esc(C.v.adj)} · ${C.loc}</small></div>
      <nav><span>Services ▾</span><span>About ▾</span><span>${P.vkey==='vet'?'Pet Insurance':'Insurance'}</span><span>${newPt()} Forms</span></nav><span class="wsc-callbtn">${ic('phone',13,2.4)} Call Us Today</span></header>
     <div class="wsc-hero" style="background-image:linear-gradient(90deg,rgba(10,20,35,.62),rgba(10,20,35,.15) 60%,rgba(10,20,35,0)),url(${webHero()})">
      <div class="wsc-copy"><div class="wsc-kick">Your Trusted ${C.city} ${esc(capw(C.v.noun))}</div><div class="wsc-h">${webH()}</div><i class="wsc-rule"></i><span class="wsc-cta">${ic('phone',14,2.4)} Call Us Today</span></div></div>
+    ${rh?`<div class="wsc-shot" data-host="${esc(rh)}"><div class="wsc-load"><i></i><span>Loading ${esc(rh)}…</span></div><img class="wsc-img" alt="Homepage of ${esc(rh)}" decoding="async" referrerpolicy="no-referrer" onload="wscShotOk(this)" onerror="wscShotErr(this)"><img class="wsc-probe" alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="wscBoot(this)"></div>`:''}
    </div>
    <div class="wsc-chat" id="chat-w" data-chat role="dialog" aria-label="DearDoc chat on the practice website">
     <div class="wsc-h1"><span class="wsc-av"><img class="em-ph" src="assets/emily/emily-avatar.png" width="160" height="160" alt="Emily" decoding="async"></span><span class="wsc-who"><small>CHAT WITH</small>Emily</span><button class="wsc-x" data-close aria-label="Minimize chat">×</button></div>
