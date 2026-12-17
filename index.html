@@ -2534,6 +2534,49 @@ section#tour.sec{padding-top:40px}
  .nn-am-c::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:-4px auto 10px}
  .nn-am-zoom{bottom:30px}.nn-am-att{bottom:28px}
  .nn-am-sel .nn-am-lbl{max-width:128px;font-size:11.5px}}
+
+/* v117: Google Map Pack mock */
+.gp .gp-head{display:flex;align-items:center;gap:22px;padding:14px 18px 6px;background:#fff}
+.gp-logo{font-size:30px;line-height:1;flex:none;display:flex}.gp-logo .wm{font-size:inherit}
+.gp .gp-search{flex:1;min-width:0;padding:0 14px;height:44px;border:1px solid #DFE1E5;border-radius:24px;box-shadow:0 1px 6px rgba(32,33,36,.2);gap:12px;font-size:15px;color:#202124;font-family:Arial,Roboto,sans-serif}
+.gp-si,.gp-xi,.gp-ci{display:grid;flex:none}.gp-q{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-div{width:1px;height:24px;background:#DFE1E5;flex:none}
+.gp-tabs{display:flex;gap:4px;padding:0 18px 0 120px;background:#fff;border-bottom:1px solid #DADCE0;font-family:Arial,Roboto,sans-serif;font-size:13px;color:#5F6368;overflow:hidden}
+.gp-tabs span{display:flex;align-items:center;gap:2px;padding:10px 12px 9px;border-bottom:3px solid transparent;white-space:nowrap}.gp-tabs span.on{color:#1A73E8;border-bottom-color:#1A73E8;font-weight:500}
+.gp-grid{font-family:Arial,Roboto,sans-serif;background:#fff;align-items:stretch}
+.gp-list{min-width:0;border-right:1px solid #DADCE0}
+.gp-ph{display:flex;align-items:center;gap:8px;padding:12px 16px 10px;border-bottom:1px solid #DADCE0}.gp-ph b{font-size:18px;font-weight:400;color:#202124;margin-right:auto}
+.gp-pill{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:#3C4043;border:1px solid #DADCE0;border-radius:8px;padding:4px 6px 4px 10px;background:#fff}
+.gp-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid #DADCE0;background:#fff}
+.gp-main{min-width:0;flex:1}
+.gp-nm{font-size:16px;font-weight:700;color:#202124;line-height:1.25}
+.gp-rt{font-size:13px;color:#70757A;margin-top:3px}.gp-rt b{color:#202124;font-weight:400}.gp-st{color:#FBBC04;letter-spacing:1px;font-size:12.5px}.gp-st span{color:#DADCE0!important}
+.gp-meta{font-size:13px;color:#4D5156;margin-top:2px;line-height:1.35}
+.gp-live{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#188038;margin-top:3px}.gp-live i{width:8px;height:8px;border-radius:50%;background:#34A853;box-shadow:0 0 0 3px rgba(52,168,83,.2);display:block;flex:none}
+.gp-me{background:linear-gradient(90deg,rgba(52,168,83,.09),#fff 60%);box-shadow:inset 4px 0 0 #34A853;padding-top:15px;padding-bottom:15px}
+.gp-acts{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}.gp-icr{display:flex;gap:14px}
+.gp-comp .gp-acts{flex-direction:row;gap:14px}
+.gp-ic{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#1A73E8;font-weight:500;min-width:54px}
+.gp-ic i{width:36px;height:36px;border-radius:50%;background:#E8F0FE;display:grid;place-items:center;font-style:normal}
+.gp-chat.g-btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:9px 18px;border-radius:20px;font-family:inherit}
+.gp-map{position:relative;min-height:340px;overflow:hidden;background:#F2EFE9}.gp-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gp-pin{position:absolute;transform:translate(-50%,-100%);line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}.gp-pin em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.gp-pin.me{z-index:2;animation:bob 2.4s ease-in-out infinite}
+.gp-pin.me em{bottom:calc(100% + 3px);font-style:normal;font-size:12.5px;font-weight:700;line-height:1.2;color:#202124;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 4px #fff;filter:none}
+.gp-zoom{position:absolute;right:10px;bottom:34px;background:#fff;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.3);width:36px;color:#666;z-index:2}.gp-zoom span{display:grid;place-items:center;height:36px;font-size:22px}.gp-zoom span+span{border-top:1px solid #E6E6E6}
+.gp-wm{position:absolute;left:10px;bottom:8px;font-size:15px;opacity:.75;text-shadow:0 0 3px #fff;z-index:2}.gp-wm .wm{font-size:inherit}
+.demo.launch.open .gp-ic,.demo.launch.open .gp-comp .gp-acts .gp-ic:nth-child(n+3){min-width:46px}
+@media (max-width:900px){.gp .gp-head{gap:12px;padding:12px 12px 6px}.gp-logo{font-size:24px}.gp-tabs{padding-left:12px}}
+@media (max-width:600px){.gp-grid,.demo.launch.open .gp-grid{display:flex;flex-direction:column}.g-grid.gp-grid .gp-map{display:block;order:-1;min-height:0;height:170px}
+ .gp-list{border-right:0}.gp .gp-search{height:38px;font-size:14px}.gp .gp-ci{display:none}.gp-div{display:none}.gp-logo{font-size:20px}.gp-tabs{font-size:12px}.gp-tabs span{padding:9px 8px 8px}
+ .gp-row{flex-wrap:wrap;padding:12px}.gp-acts,.gp-comp .gp-acts{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.gp-icr{gap:8px}.gp-comp .gp-acts{justify-content:flex-start}
+ .gp-ic{flex-direction:row;gap:6px;min-width:0;font-size:12px}.gp-ic i{width:30px;height:30px}.gp-nm{font-size:15px}.gp-zoom{display:none}.gp-pin.me em{font-size:11px}}
+
+@keyframes gpBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 5px))}}
+.gp-pin.me{animation:gpBob 2.4s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.gp-pin.me{animation:none!important}}
+@media (max-width:600px){.gp-me .gp-acts{flex-wrap:wrap}.gp-me .gp-chat.g-btn{flex:1 0 100%;justify-content:center}.gp-me .gp-icr{width:100%;justify-content:flex-start;gap:14px}}
+@media (max-width:600px){.gp-pin.me{top:52%!important}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -3033,15 +3076,37 @@ function dirMock(platform,featured,openId){
    ${featured?me+other()+other()+other():other()+other()+me+other()}</div>`;
 }
 function googleMock(after){
-  let ci=0;const comp=()=>{const d=compP(ci++);return `<div class="g-res g-comp"><div style="display:flex;gap:10px;min-width:0">${compAv(d,40)}<div style="min-width:0"><div class="nm">${esc(d.biz)}</div><div class="rt"><b style="color:#202124">${d.r}</b> <span style="color:#F59E0B">${stars(5)}</span> <span>(${d.cnt})</span></div><div class="rt">${esc(d.sp)} · ${d.mi} mi · ${C.loc}</div></div></div><div class="acts"><button class="g-btn" data-vp>Website</button></div></div>`;};
-  const me=after?`<div class="g-res g-me"><div class="g-me-main">${docThumb('doc-th-g')}<div style="min-width:0"><span class="g-top">${ic('search',11,2.6)} Top result</span><div class="nm">${C.pr}</div><div class="rt"><b style="color:#202124">${esc(myRating().rt)}</b> <span style="color:#F59E0B">${stars(Math.round(+myRating().rt)||5)}</span> <span>(${esc(myRating().rvTxt)})</span></div><div class="rt">${esc(C.s.label)} · ${C.loc}</div><div class="rt g-live"><i></i>Online chat · replies instantly</div></div></div><div class="acts"><button class="g-btn hot g-chat" data-open="chat-g">Chat now</button><span class="g-btn">Website</span></div></div>`
-    :`<div class="g-res"><div class="g-me-main">${docThumb('doc-th-g doc-th-sm')}<div><div class="nm">${C.pr}</div><div class="rt">${esc(C.s.label)} · ${C.loc}</div><div class="rt">No online chat</div></div></div><div class="acts"><span class="g-btn">Website</span></div></div>`;
+  const G={
+   glass:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9AA0A6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>',
+   x:'<svg viewBox="0 0 24 24" width="20" height="20" fill="#70757A"><path d="M19 6.400L17.600 5 12 10.600 6.400 5 5 6.400l5.600 5.600L5 17.600 6.400 19l5.600-5.600 5.600 5.600 1.400-1.400-5.600-5.600z"/></svg>',
+   mic:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path fill="#34A853" d="M17.300 11c0 3-2.540 5.100-5.300 5.100S6.700 14 6.700 11H5c0 3.410 2.720 6.230 6 6.720V21h2v-3.280c3.280-.49 6-3.310 6-6.720h-1.700z"/><path fill="#FBBC04" d="M9 11V5a3 3 0 0 1 3-3v12a3 3 0 0 1-3-3z" opacity=".0"/><path fill="#EA4335" d="M12 2a3 3 0 0 1 3 3v1h-6V5a3 3 0 0 1 3-3z"/></svg>',
+   cam:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M3 8V5.500A2.500 2.500 0 0 1 5.500 3H8v2H5.500a.5.5 0 0 0-.5.5V8z"/><path fill="#EA4335" d="M16 3h2.500A2.500 2.500 0 0 1 21 5.500V8h-2V5.500a.5.5 0 0 0-.5-.5H16z"/><path fill="#34A853" d="M21 16v2.500a2.500 2.500 0 0 1-2.500 2.500H16v-2h2.500a.5.5 0 0 0 .5-.5V16z"/><path fill="#FBBC04" d="M8 21H5.500A2.500 2.500 0 0 1 3 18.500V16h2v2.500a.5.5 0 0 0 .5.5H8z"/><circle cx="12" cy="12" r="3.500" fill="#4285F4"/></svg>',
+   web:'<svg viewBox="0 0 24 24" width="18" height="18" fill="#1A73E8"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.900 6h-2.950a15.700 15.700 0 0 0-1.380-3.560A8.030 8.030 0 0 1 18.900 8zM12 4.040c.83 1.200 1.480 2.530 1.910 3.960h-3.820c.43-1.430 1.080-2.760 1.910-3.960zM4.260 14a8.200 8.200 0 0 1 0-4h3.380a16.500 16.500 0 0 0 0 4zm.84 2h2.950c.32 1.250.78 2.450 1.380 3.560A7.990 7.990 0 0 1 5.100 16zm2.950-8H5.100a7.990 7.990 0 0 1 4.330-3.560A15.700 15.700 0 0 0 8.050 8zM12 19.960A14.100 14.100 0 0 1 10.090 16h3.820A14.100 14.100 0 0 1 12 19.960zM14.340 14H9.660a14.700 14.700 0 0 1 0-4h4.680a14.700 14.700 0 0 1 0 4zm.25 5.560c.6-1.110 1.060-2.310 1.380-3.560h2.950a8.030 8.030 0 0 1-4.330 3.560zM16.360 14a16.500 16.500 0 0 0 0-4h3.380a8.200 8.200 0 0 1 0 4z"/></svg>',
+   dir:'<svg viewBox="0 0 24 24" width="18" height="18" fill="#1A73E8"><path d="M21.710 11.290l-9-9a1 1 0 0 0-1.420 0l-9 9a1 1 0 0 0 0 1.420l9 9a1 1 0 0 0 1.420 0l9-9a1 1 0 0 0 0-1.420zM14 14.500V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.500l3.500 3.500-3.500 3.500z"/></svg>',
+   chat:'<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>',
+   chev:'<svg viewBox="0 0 24 24" width="16" height="16" fill="#5F6368"><path d="M7 10l5 5 5-5z"/></svg>'};
+  const acts=()=>`<span class="gp-ic"><i>${G.web}</i>Website</span><span class="gp-ic"><i>${G.dir}</i>Directions</span>`;
+  let ci=0;const comp=()=>{const d=compP(ci++);return `<div class="gp-row gp-comp"><div class="gp-main"><div class="gp-nm">${esc(d.biz)}</div><div class="gp-rt"><b>${d.r}</b> <span class="gp-st">${stars(Math.round(+d.r)||5)}</span> <span>(${d.cnt})</span></div><div class="gp-meta">${esc(d.sp)} · ${d.mi} mi · ${C.loc}</div><div class="gp-meta">Open · Closes 5 PM</div></div><div class="gp-acts">${acts()}</div></div>`;};
+  const rt=myRating();
+  const me=after?`<div class="gp-row gp-me"><div class="gp-main"><div class="gp-nm">${C.pr}</div><div class="gp-rt"><b>${esc(rt.rt)}</b> <span class="gp-st">${stars(Math.round(+rt.rt)||5)}</span> <span>(${esc(rt.rvTxt)})</span></div><div class="gp-meta">${esc(C.s.label)} · ${C.loc}</div><div class="gp-meta">Open · Online appointments</div><div class="gp-live"><i></i>Online chat · replies instantly</div></div><div class="gp-acts"><button type="button" class="g-btn hot g-chat gp-chat" data-open="chat-g">${G.chat} Chat now</button><div class="gp-icr">${acts()}</div></div></div>`
+   :`<div class="gp-row gp-comp gp-today"><div class="gp-main"><div class="gp-nm">${C.pr}</div><div class="gp-rt"><b>${esc(rt.rt)}</b> <span class="gp-st">${stars(Math.round(+rt.rt)||5)}</span> <span>(${esc(rt.rvTxt)})</span></div><div class="gp-meta">${esc(C.s.label)} · ${C.loc}</div><div class="gp-meta">Open · Closes 5 PM</div></div><div class="gp-acts">${acts()}</div></div>`;
   const list=after?me+comp()+comp()+comp():comp()+comp()+me+comp();
-  const pins=after?`<div class="pin grey" style="left:22%;top:30%"></div><div class="pin grey" style="left:70%;top:62%"></div><div class="pin grey" style="left:40%;top:75%"></div><div class="pin me" style="left:52%;top:36%"></div><div class="card" style="position:absolute;left:30%;top:14%;padding:5px 9px;font-size:11px;font-weight:700;border-radius:8px">${C.pr}</div>`
-    :`<div class="pin" style="left:22%;top:30%"></div><div class="pin" style="left:70%;top:62%"></div><div class="pin" style="left:40%;top:75%"></div><div class="pin grey" style="left:52%;top:36%"></div>`;
-  return `<div class="browser"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 google.com/search?q=${esc(encodeURIComponent(C.v.search+' in '+(P.city||'')))}</div></div>
-  <div style="padding:12px 14px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #EEF0F3"><span style="font-size:21px">${WM.google}</span><div class="g-search" style="flex:1"><span style="color:#9AA0A6">${ic('search',16)}</span><span id="gtype"></span><span class="caret"></span></div></div>
-  <div class="g-grid"><div>${list}</div>${map(328,pins)}</div></div>`;
+  const tear=(c,s)=>`<svg viewBox="0 0 28 40" width="${s}" height="${Math.round(s*40/28)}" aria-hidden="true"><path d="M14 1C6.800 1 1 6.700 1 13.800 1 23.500 14 39 14 39s13-15.500 13-25.200C27 6.700 21.200 1 14 1z" fill="${c}" stroke="#B31412" stroke-width="1.200"/><circle cx="14" cy="13.800" r="5" fill="#B31412"/></svg>`;
+  const pn=(l,t,cls,nm,s)=>`<span class="gp-pin ${cls}" style="left:${l}%;top:${t}%">${tear('#EA4335',s)}${nm?`<em>${nm}</em>`:''}</span>`;
+  let st='';for(let i=-3;i<22;i++){const x=i*38;if((i*7)%5!==0)st+=`M${x} -80V560`;}for(let j=-3;j<17;j++){const y=j*34;if((j*5)%4!==1)st+=`M-80 ${y}H520`;}
+  const roads=`<svg class="gp-svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="420" fill="#F2EFE9"/>
+   <g fill="#CEEAD6"><rect x="236" y="30" width="118" height="78" rx="14"/><rect x="26" y="272" width="104" height="82" rx="14"/><rect x="296" y="318" width="84" height="64" rx="12"/></g>
+   <path d="M-20 360C80 330 150 392 240 372S360 330 430 356V430H-20z" fill="#AADAFF"/>
+   <g transform="rotate(-11 200 210)" fill="none" stroke-linecap="round"><path d="${st}" stroke="#DADCE0" stroke-width="5.200"/><path d="${st}" stroke="#fff" stroke-width="3.600"/></g>
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 232C100 200 220 262 430 190" stroke="#F0C75E" stroke-width="13"/><path d="M-20 232C100 200 220 262 430 190" stroke="#FDE293" stroke-width="10"/><path d="M-20 232C100 200 220 262 430 190" stroke="#FEEFC3" stroke-width="1.500" stroke-dasharray="1 7"/>
+    <path d="M150 -20C180 120 120 260 170 440" stroke="#DADCE0" stroke-width="8"/><path d="M150 -20C180 120 120 260 170 440" stroke="#fff" stroke-width="6"/></g>
+   <g font-family="Roboto,Arial,sans-serif" font-size="8.500" font-weight="500" fill="#70757A" text-anchor="middle"><text transform="translate(300 214) rotate(-11)">Main St</text><text transform="translate(162 120) rotate(84)">Park Blvd</text><text transform="translate(78 150) rotate(-11)">Oak Ave</text><text x="295" y="72" fill="#188038" font-size="8">Central Park</text><text x="78" y="316" fill="#188038" font-size="8">Greenway</text></g>
+   <g transform="translate(318 197)"><rect width="24" height="18" rx="5" fill="#fff" stroke="#5F6368" stroke-width="1.400"/><text x="12" y="12.800" font-family="Roboto,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#202124">12</text></g></svg>`;
+  const map=`<div class="gp-map">${roads}${pn(21,31,'grey','',22)}${pn(74,61,'grey','',22)}${pn(37,75,'grey','',22)}${after?pn(54,40,'me',C.pr,34):pn(54,40,'grey','',22)}<div class="gp-zoom"><span>+</span><span>−</span></div><div class="gp-wm">${WM.google}</div></div>`;
+  return `<div class="browser gp"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 google.com/search?q=${esc(encodeURIComponent(C.v.search+' in '+(P.city||'')))}</div></div>
+  <div class="gp-head"><span class="gp-logo">${WM.google}</span><div class="g-search gp-search"><span class="gp-si">${G.glass}</span><span class="gp-q"><span id="gtype"></span><span class="caret"></span></span><span class="gp-xi">${G.x}</span><span class="gp-div"></span><span class="gp-ci">${G.mic}</span><span class="gp-ci">${G.cam}</span></div></div>
+  <div class="gp-tabs" role="tablist"><span class="on">All</span><span>Maps</span><span>Images</span><span>News</span><span>More ${G.chev}</span></div>
+  <div class="g-grid gp-grid"><div class="gp-list"><div class="gp-ph"><b>Places</b><span class="gp-pill">Rating ${G.chev}</span><span class="gp-pill">Hours ${G.chev}</span></div>${list}</div>${map}</div></div>`;
 }
 
 // Reputation → Review Generator: DearDoc's review funnel (recommend? → Google review, or → private feedback)
@@ -3310,7 +3375,7 @@ const WEB_EX=[['Apex Dentistry','apexdentistryva.com','https://apexdentistryva.c
 const exBox=(list,icon,sub)=>`<div class="web-ex interactive"><div class="web-ex-h">${ic(icon,16,2.2)}<b>See real examples</b><span>${sub}</span></div><div class="web-ex-g">${list.map(([n,d,u])=>`<a class="web-ex-a" href="${u}" target="_blank" rel="noopener noreferrer"><span class="web-ex-n">${n}</span><span class="web-ex-d">${d} <i aria-hidden="true">↗</i></span></a>`).join('')}</div></div>`;
 const webExamples=()=>exBox(WEB_EX,'globe','Live websites built by DearDoc');
 // Daily Google Posts live examples (Google search for each practice; opens its Google Business Profile with recent posts)
-const GP_EX=[['Artesia Plastic Surgery','Williamsville, NY','https://www.google.com/search?q=Artesia+Plastic+Surgery+Williamsville+NY'],['Village Optical','New Hyde Park, NY','https://www.google.com/search?q=Village+Optical+New+Hyde+Park+NY'],['Juke Chiropractic &amp; Sports Rehab','Boise, ID','https://www.google.com/search?q=Juke+Chiropractic+%26+Sports+Rehab+Boise+ID'],['Beverly Hills Dental Arts','Google profile','https://www.google.com/search?q=Beverly+Hills+Dental+Arts']];
+const GP_EX=[['Artesia Plastic Surgery','Williamsville, NY','https://www.google.com/search?q=Artesia+Plastic+Surgery+Williamsville+NY'],['Village Optical','New Hyde Park, NY','https://www.google.com/search?q=Village+Optical+New+Hyde+Park+NY'],['Juke Chiropractic &amp; Sports Rehab','Boise, ID','https://www.google.com/search?q=Juke+Chiropractic+%26+Sports+Rehab+Boise+ID'],['Beverly Hills Dental Arts','Google profile','https://www.google.com/search?q=Beverly+Hills+Dental+Arts'],['Rise Psychiatric Services','Bloomfield Hills, MI','https://www.google.com/search?q=(248)+850-1000']];
 const gpExamples=()=>exBox(GP_EX,'search','Live Google profiles');
 // ===== product modules =====
 const TAB={};
@@ -3328,10 +3393,12 @@ const MODULES=[
 {key:'chosen',name:'Get Chosen',short:'Stand out on directories',icon:'shield',
  head:()=>({t:'<span class="gc-t1">First Step:</span> <span class="gc-t2">Get Chosen. Stand Out.</span>',s:`On the directories where ${esc(C.v.pt)} compare practices, ${C.pr} is the listing that stands out from the list.`}),
  body:()=>getChosen()},
-{key:'google',name:'Google Visibility',short:'First-page local placement',icon:'search',
+{key:'google',name:'Google Visibility',short:'First-page local placement',icon:'search',tabs:()=>['Today','With DearDoc'],segIn:true,
  head:()=>({t:`Found first on Google in ${C.city}.`,s:`When someone searches “${C.search}”, ${C.pr} shows up with online chat ready — First Page placement in your local area.`}),
- body:(t)=>`${launchDemo(googleMock(true),'chat-g',{sub:'Emily · on Google'})}
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap">${illus('Illustration of search results')}<span class="click-hint"><i></i>Live demo — click “Chat now” on the listing</span></div>`,
+ body:(t,sg='')=>`${sg}${launchDemo(googleMock(t===1),'chat-g',{sub:'Emily · on Google'})}
+  <div class="hg-under">${t===0?`<div class="hg-note"><b>Local listings look alike.</b> ${C.pr} blends in with the rest — same stars, same Website and Directions buttons, nothing that lets a ${esc(one())} ask a question right now.</div><button class="btn" data-tabto="google:1">See it with DearDoc →</button>`
+   :`<div class="click-hint"><i></i>Live demo — click “Chat now” on ${C.pr}’s listing</div>`}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap">${illus('Illustration of search results')}<span></span></div>`,
  mount:(el)=>{typeInto('gtype',`${C.v.search} in ${P.city||''}`);const c=el.querySelector('[data-chat]');if(c){resetChat(c,true);}}},
 {key:'dir',name:'Directory Listings',get short(){return isTP()?'Recommended everywhere':'Top of WebMD & more'},icon:'shield',tabs:()=>['WebMD','Healthgrades','Medical News Today'],segIn:true,
  head:()=>({t:'You become the first choice.',s:`${isTP()?'Featured on Top Providers. Recommended everywhere. Verified. Ready to Book.':'Top of WebMD. Verified. Ready to Book.'} ${C.pr} shows up as the Recommended ${esc(cap(C.v.noun))} where ${esc(C.v.pt)} search.`}),
@@ -5818,8 +5885,8 @@ function nnSiteHTML(){const w=NNW.web==null?(nnSite()?0:1):NNW.web;
 const nnSite=()=>(typeof P!=='undefined'&&P.siteGiven);
 function nnTourHTML(){return `<div class="wrap"><div class="sec-head rv nn-tour-h"><div class="eyebrow"><span class="dot"></span>Program tour · Canada / Non-NPI</div><h2 style="margin-top:12px">Be the practice that <span class="grad">answers first</span>, everywhere.</h2><p class="lead">Google, Apple Maps, Facebook, Instagram and your website, with AI-powered chat on every one.</p></div>
  <div class="tour-stack">
- ${nnPanel('nn-chosen','Get Chosen','First Step: Get Chosen. Stand Out.',`When ${esc(C.v.pt)} find ${C.pr}, they can ask a question or request an appointment right away, on Apple, Google, Facebook and Instagram.`,nnChosenBody())}
  <div class="panel" id="mod-google" data-modpanel="google"></div>
+ ${nnPanel('nn-chosen','Get Chosen','First Step: Get Chosen. Stand Out.',`When ${esc(C.v.pt)} find ${C.pr}, they can ask a question or request an appointment right away, on Apple, Google, Facebook and Instagram.`,nnChosenBody())}
  <div class="panel" id="mod-site" data-modpanel="site">${nnSiteHTML()}</div>
  ${nnPanel('nn-apple','Apple Maps',`Found on Apple Maps in ${C.city}.`,`${C.pr} shows up with “Chat Now · 24/7” right on the Apple Maps card, so ${esc(C.v.pt)} can reach you instantly.`,launchDemo(nnAppleMock(),'chat-a',{sub:'Emily · on Apple Maps'})+nnHint('Live demo: click “Chat now” on the Apple Maps card','Illustration of Apple Maps'))}
  ${nnPanel('nn-every','Everywhere','Turn patient interest into appointments, everywhere.',`Wherever ${esc(C.v.pt)} look, the same chat answers for ${C.pr}.`,nnEveryHTML())}
