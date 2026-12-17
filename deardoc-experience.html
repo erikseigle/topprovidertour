@@ -2427,6 +2427,103 @@ section#tour.sec{padding-top:40px}
 .wsc.launch.open:not(.wsc-static) .wsc-launch{width:48px!important;height:48px!important;right:18px}
 .wsc.launch.open:not(.wsc-static) .wsc-launch .x{font-size:21px}
 @media (max-width:760px){.wsc.launch.open:not(.wsc-static) .wsc-launch{width:44px!important;height:44px!important;right:10px}.wsc.launch.open:not(.wsc-static) .wsc-launch .x{font-size:19px}}
+
+/* v114: Canada / Non-NPI program tour (#/non-npi) */
+.nn-sec{background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px}
+.nn{display:block}.nn .back-tour{display:inline-flex}
+.nn-hd{max-width:820px;margin:18px 0 22px}.nn-hd h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15}.nn-hd .lead{margin-top:10px}
+.nn-rail{list-style:none;margin:0 0 16px;padding:2px 2px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.nn-rail li{flex:none}.nn-rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:#4B5563;white-space:nowrap;transition:.15s}
+.nn-rail button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#EEF0F5;font-size:11.5px;color:#4B5563}
+.nn-rail button:hover{border-color:#C7CBD6;color:var(--ink)}
+.nn-rail button.past b{background:color-mix(in srgb,var(--accent) 16%,#fff);color:var(--accent)}
+.nn-rail button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.nn-rail button.on b{background:#fff;color:var(--ink)}
+.nn-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nn-panel{min-height:520px}
+.nn-vis{display:block}.nn-vis>*+*{margin-top:16px}
+.nn-ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nn-ctl .btn{padding:10px 18px;font-size:14px}.nn-ctl .btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+.nn-sayb kbd{font:600 10.5px/1 inherit;border:1px solid #CBD0DA;border-bottom-width:2px;border-radius:5px;padding:2px 5px;margin-left:4px;color:#6B7280;background:#F7F8FB}
+.nn-sayb.on{background:var(--ink);color:#fff;border-color:var(--ink)}.nn-sayb.on kbd{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.nn-say{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px 20px;box-shadow:0 12px 30px -18px rgba(16,24,40,.25)}
+.nn-say[hidden]{display:none}
+.nn-say-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.nn-say-h small{color:var(--muted);font-size:12px}
+.nn-say-b p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#1F2937}.nn-say-b p:last-child{margin-bottom:0}
+.nn-say-b .nn-cue{font-style:italic;color:#92400E;background:#FEF3C7;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.nn-ph{background:#FEF3C7;color:#92400E;border-radius:4px;padding:0 3px;font-weight:600}
+.nn-vars{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.nn-vars .seg{margin-bottom:10px}
+.nn-seg{display:flex;justify-content:center}
+.nn-note{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.nn-cover{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:34px;padding:34px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.nn-cv-l{display:flex;justify-content:flex-end}.nn-cv-mark{display:flex;align-items:center;gap:12px;font-size:44px;font-weight:800;letter-spacing:-.02em;color:#0B1020}.nn-cv-mark .logo-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center}.nn-cv-mark .logo-mark svg{width:24px;height:24px}
+.nn-cv-mark.sm{font-size:26px;margin-bottom:14px}.nn-cv-mark.sm .logo-mark{width:30px;height:30px;border-radius:9px}
+.nn-cv-rule{display:block;width:2px;align-self:stretch;min-height:200px;background:#F4A58A;border-radius:2px}
+.nn-cv-r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}.nn-cv-lg{font-size:30px;line-height:1}.nn-cv-lg .wm{font-size:inherit}
+.nn-prep{margin:12px 0 0;text-align:center;color:var(--muted);font-size:13.5px}
+.nn-survey{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 20px}.nn-sv-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.nn-sv-h small{color:var(--muted);font-size:12.5px}
+.nn-survey ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.nn-q{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.45;color:#1F2937;background:#FAFBFD;transition:.15s}
+.nn-q i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #C7CBD6;background:#fff;display:grid;place-items:center;color:transparent;margin-top:1px}
+.nn-q:hover{border-color:#B7BDCB}.nn-q.on{background:color-mix(in srgb,var(--accent) 7%,#fff);border-color:color-mix(in srgb,var(--accent) 40%,#fff);color:#6B7280}.nn-q.on i{background:var(--accent);border-color:var(--accent);color:#fff}
+.nn-q:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nn-81{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;justify-content:center;padding:28px 20px;max-width:880px;margin:0 auto}
+.nn-ring{margin:0;position:relative;width:230px;height:230px}.nn-ring svg{width:100%;height:100%}.nn-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:800;letter-spacing:-.03em}
+.nn-81-g{font-size:36px;margin-bottom:8px}.nn-81-t p{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:600;color:#1F2937}.nn-81-t small{display:block;margin-top:14px;color:var(--muted);font-size:12.5px}
+.nn-q-wrap{text-align:center}.nn-big{font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin:6px 0 14px;font-weight:800;letter-spacing:-.02em}
+.nn-q-wrap .qcloud{justify-content:center}
+.nn-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:22px auto 0}.nn-stats-r{max-width:none;margin-top:16px}
+.nn-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 8px 20px -14px rgba(16,24,40,.3)}
+.nn-stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nn-stat span{display:block;font-size:14.5px;font-weight:600;color:#1F2937;margin-top:2px}.nn-stat small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.nn-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nn-two-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px}
+.nn-n{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.nn-two-c h4{margin:0 0 4px;font-size:16px}.nn-two-c p{margin:0;font-size:13.5px;color:#4B5563;line-height:1.5}
+.nn-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.nn-chips span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF0F5;color:#374151}
+.nn-chosen .gc{margin:0 auto}
+.nn-newsite{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:18px;align-items:start}
+.nn-am .nn-am-b{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:330px;background:#EDEFF2}
+.nn-am-l{background:#fff;padding:12px;border-right:1px solid #E2E5EA;display:flex;flex-direction:column;gap:10px}
+.nn-am-s{display:flex;align-items:center;gap:8px;background:#EEF0F3;border-radius:10px;padding:8px 10px;font-size:13px}.nn-am-s b{font-weight:700}.nn-am-s span{color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nn-am-r{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid #F0F1F4}.nn-am-r>i{flex:none;width:36px;height:36px;border-radius:8px;background:#E5E7EB;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#6B7280}
+.nn-am-r u{display:block;height:8px;border-radius:4px;background:#E5E7EB;margin:5px 0;text-decoration:none}.nn-am-r>div{flex:1;min-width:0}.nn-am-r b{display:block;font-size:13px}.nn-am-r small{display:block;color:#6B7280;font-size:11.5px}
+.nn-am-r.me{background:#F0F6FF;border-radius:10px;border:1px solid #CFE0FA}.nn-am-r.me>i{background:#2F6BDB;color:#fff}
+.nn-am-c{padding:14px 16px;background:#fff;margin:12px;border-radius:14px;box-shadow:0 10px 26px -14px rgba(16,24,40,.4);align-self:start}
+.nn-am-ph{height:120px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#E5E7EB}.nn-am-ph>*{width:100%;height:100%}
+.nn-am-c h4{margin:0;font-size:16px}.nn-am-c>small{display:block;color:#6B7280;font-size:12.5px;margin-bottom:10px}
+.nn-am-fb{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #E24B4B;border-radius:12px;padding:10px 12px}.nn-am-fb b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#6B7280}.nn-am-fb span{display:block;font-weight:800;font-size:15px}.nn-am-fb small{display:block;color:#6B7280;font-size:11.5px}
+.nn-every{position:relative;min-height:430px;border-radius:18px;background:radial-gradient(circle at 50% 50%,#1b2236,#070A14 70%);overflow:hidden;color:#fff}
+.nn-ev-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250px,60%);aspect-ratio:1;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;text-align:center;padding:26px;z-index:2}
+.nn-ev-c b{font-size:clamp(15px,1.7vw,19px);line-height:1.3}
+.nn-ev-l{position:absolute;z-index:1;font-size:clamp(14px,2vw,26px);color:#fff;filter:grayscale(1) brightness(1.9);opacity:.9}.nn-ev-l .wm{font-size:inherit}
+.nn-ev-0{left:6%;top:10%}.nn-ev-1{left:38%;top:7%}.nn-ev-2{right:7%;top:9%}.nn-ev-3{left:7%;bottom:9%}.nn-ev-4{left:33%;bottom:6%}.nn-ev-5{right:8%;bottom:10%}.nn-ev-6{right:5%;top:42%}.nn-ev-7{left:5%;top:42%}.nn-ev-8{left:24%;top:24%}
+.nn-soc{font-size:inherit;letter-spacing:-.01em;font-weight:800}
+.nn-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.nn-orb{position:relative;min-height:380px}.nn-orb-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(260px,70%);z-index:1}
+.nn-o{position:absolute;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px -8px rgba(16,24,40,.4);white-space:nowrap}
+.nn-o0{left:42%;top:0}.nn-o1{right:6%;top:12%}.nn-o2{right:0;top:44%}.nn-o3{right:8%;bottom:10%}.nn-o4{left:38%;bottom:0}.nn-o5{left:2%;bottom:14%}.nn-o6{left:0;top:42%}
+.nn-mini{background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.45),0 0 0 1px rgba(16,24,40,.06);overflow:hidden}
+.nn-mini-h{display:flex;align-items:center;gap:8px;background:#0B1020;color:#fff;padding:9px 12px;font-size:12px}
+.nn-mini-b{display:flex;flex-direction:column;gap:7px;padding:12px;font-size:11.5px;line-height:1.4}.nn-mini-b span{max-width:86%;padding:7px 10px;border-radius:10px}.nn-mini-b .b{background:#F3F4F6;color:#111827}.nn-mini-b .m{align-self:flex-end;background:#5B4BDB;color:#fff}
+.nn-start-t h3{font-size:clamp(24px,2.8vw,34px);line-height:1.2;margin:0 0 14px}
+.nn-bul{margin:0;padding-left:22px;font-size:clamp(16px,1.8vw,20px);line-height:1.7;color:#1F2937}
+.nn-incl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:center}.nn-incl-l h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 12px}
+.nn-dash{padding:0;overflow:hidden;position:relative}.nn-dash-h{display:flex;gap:10px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.nn-dash-k{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-bottom:1px solid var(--line)}.nn-dash-k .kpi+.kpi{border-left:1px solid var(--line)}
+.nn-dash-b{display:grid;grid-template-columns:.85fr 1.15fr}.nn-dash-b>div{padding:14px 20px;font-size:14px}.nn-dash-b>div:first-child{border-right:1px solid var(--line)}
+.nn-dash-r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F1F2F5}.nn-dash-o{margin-top:12px}.nn-dash-o span{display:block;font-size:12px;color:var(--muted)}.nn-dash-o b{font-size:30px;font-weight:750}
+.nn-dash-t{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.nn-dash-b svg{width:100%;height:150px;margin-top:6px}
+.nn-dash-n{padding:10px 20px;border-top:1px solid var(--line)}
+.nn-close{text-align:center;padding:16px 0 6px}.nn-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.nn-cta .btn{padding:11px 20px;font-size:14.5px}
+.nn-extra{margin-top:34px;text-align:left;max-width:860px;margin-left:auto;margin-right:auto}.nn-xl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.nn-xl a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:.15s}.nn-xl a:hover{border-color:#B7BDCB;transform:translateY(-1px)}
+.nn-xl .mi{width:34px;height:34px;border-radius:10px;background:#EEF0F5;display:grid;place-items:center;flex:none}.nn-xl b{display:block;font-size:14px}.nn-xl small{display:block;color:var(--muted);font-size:12px}
+@media (max-width:900px){.nn-survey ol{grid-template-columns:1fr}.nn-two,.nn-start,.nn-incl,.nn-newsite{grid-template-columns:1fr}.nn-81{grid-template-columns:1fr;gap:20px;text-align:center}.nn-ring{margin:0 auto}.nn-cover{gap:18px;padding:24px 14px}.nn-cv-mark{font-size:30px}.nn-cv-mark .logo-mark{width:32px;height:32px}.nn-cv-lg{font-size:22px}.nn-orb{min-height:360px}}
+@media (max-width:600px){.nn-panel{min-height:0}.nn-stats{grid-template-columns:1fr}.nn-dash-b{grid-template-columns:1fr}.nn-dash-b>div:first-child{border-right:0;border-bottom:1px solid var(--line)}.nn-am .nn-am-b{grid-template-columns:1fr}.nn-am-l{display:none}.nn-cover{grid-template-columns:1fr;justify-items:center}.nn-cv-l{justify-content:center}.nn-cv-rule{width:100%;min-height:0;height:2px;align-self:auto}.nn-cv-r{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}.nn-every{min-height:520px}.nn-ev-c{width:70%}.nn-ev-0{top:4%}.nn-ev-1{left:32%;top:3%}.nn-ev-2{right:4%;top:4%}.nn-ev-8{left:5%;top:18%}.nn-ev-7{left:6%;top:80%}.nn-ev-6{right:5%;top:80%}.nn-ev-3{left:5%;bottom:4%}.nn-ev-4{left:36%;bottom:3%}.nn-ev-5{right:5%;bottom:4%}}
+.nn .nn-big{font-size:clamp(28px,3.6vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.nn-ev-l{filter:grayscale(1) brightness(0) invert(1)!important;opacity:.82!important}
+.nn-ev-l .wm,.nn-ev-l svg{color:#fff}
+@media (max-width:600px){.nn-dash-k .kpi{min-width:0;padding:10px 8px}.nn-dash-k .kpi .l{font-size:10px;line-height:1.25}.nn-dash-k .kpi .v{font-size:22px}.nn-orb{min-height:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.nn-orb-c{position:static;transform:none;width:100%;order:-1;margin-bottom:8px}.nn-o{position:static}}
+@media (max-width:600px){.nn-dash .tag-illus{position:static!important;display:inline-block;margin:10px 14px 0}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -3270,7 +3367,7 @@ const routeCalc=()=>/^#\/calculator\b/.test(location.hash);
 const INC_OLD={'social':'elite-social-media','social-media':'elite-social-media'};
 const routeMod=()=>{const m=location.hash.match(/^#\/included\/([\w-]+)/);if(!m)return null;let sl=m[1];if(INC_OLD[sl]){sl=INC_OLD[sl];history.replaceState(null,'',location.pathname+location.search+'#/included/'+sl);}const k=Object.keys(INC_SLUG).find(k=>INC_SLUG[k]===sl);return k&&incMods().find(x=>x.key===k)?k:null;};
 function navHTML(){return `<div class="wrap"><a href="#hero" class="lg" style="color:inherit;text-decoration:none">${LOGO}DearDoc<span class="x">×</span><span class="pn">${C.pr}</span></a>
- <nav class="links"><a href="#why" class="nf-why-l">Why</a><a href="#tour">Program tour</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="nf-calc-l ${window._route==='calc'?'cur':''}">Calculator</a><button type="button" class="inc-dd dd-dd ${window._route==='dd'?'cur':''}" id="dd-dd" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">DearDoc <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}" aria-label="Key Opinion Leaders"><span class="nf-l">Key Opinion Leaders</span><span class="nf-s" aria-hidden="true">KOLs</span></a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
+ <nav class="links"><a href="#why" class="nf-why-l">Why</a><a href="#tour">Program tour</a><a href="#/non-npi" class="nf-nn ${window._route==='nn'?'cur':''}" title="Canada / Non-NPI program tour">Non-NPI</a><a href="#/website-audit" class="${window._route==='wa'?'cur':''}">Website Audit</a>${SHOW_RESULTS_STRATEGY?`<a href="#/results-strategy" class="${window._route==='rs'?'cur':''}">Results Strategy</a>`:''}<a href="#/calculator" class="nf-calc-l ${window._route==='calc'?'cur':''}">Calculator</a><button type="button" class="inc-dd dd-dd ${window._route==='dd'?'cur':''}" id="dd-dd" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">DearDoc <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#/key-opinion-leaders" class="${window._route==='kol'?'cur':''}" aria-label="Key Opinion Leaders"><span class="nf-l">Key Opinion Leaders</span><span class="nf-s" aria-hidden="true">KOLs</span></a>${incMods().length?`<button class="inc-dd" id="inc-dd" aria-haspopup="true" aria-expanded="false" title="First Call Appreciation">FCA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:'<a href="#included" title="First Call Appreciation">FCA</a>'}</nav>
  <div class="inc-menu dd-menu" id="dd-menu" role="menu" aria-label="DearDoc"><a href="#/deardoc/ratio-tutorial" role="menuitem" data-dd-item><span class="mi">${ic('pulse',16)}</span><span><b>Ratio</b><small>How clients see their Ratio breakdown</small></span></a><a href="https://my.getdeardoc.com/M4NgVpGmJjEKTfsxJfSc/q2Xkrkg9F0fM2QNyJyun/opportunities" target="_blank" rel="noopener noreferrer" role="menuitem" data-dd-item><span class="mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>DearDoc Dashboard</b><small>Opens in a new tab</small></span></a><a href="${crsUrl()}" target="_blank" rel="noopener noreferrer" role="menuitem" data-dd-item data-dd-crs><span class="mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>Customer Results Strategy</b><small>Opens in a new tab</small></span></a><a href="https://webmd.edoctors.com/" target="_blank" rel="noopener noreferrer" role="menuitem" data-dd-item data-dd-webmd><span class="mi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span><b>WebMD Lookup</b><small>WebMD region data lookup · opens in a new tab</small></span></a></div>
  <div class="inc-menu" id="inc-menu" role="menu"><a href="#included" role="menuitem" class="inc-ov"><b>First Call Appreciation</b><small>Everything included · core program overview</small></a><div class="inc-list">${incMods().sort((a,b)=>(b.key==='cc')-(a.key==='cc')).map(m=>`<div class="inc-it"><a href="#/included/${INC_SLUG[m.key]}" role="menuitem"><span class="mi">${ic(m.icon,16)}</span><span><b>${INC_NAME[m.key]}</b><small>${m.short}</small></span></a>${tlBox(m.key,INC_NAME[m.key])}</div>`).join('')}</div></div>
  <button class="gear" id="b-set" title="Personalize (S)">${ic('pen',17)}</button>${dtpHTML()}<a href="#/calculator" class="btn">See your numbers</a></div>`;}
@@ -4171,20 +4268,20 @@ document.addEventListener('keydown',e=>{const dd=document.getElementById('kol-dd
 function render(keep){
   // a different opportunity starts fresh: every Today / With DearDoc toggle (and other tab picks) go back to their defaults
   {const ok=P.opp||'';if(window._renderOpp!==undefined&&window._renderOpp!==ok)Object.keys(TAB).forEach(k=>delete TAB[k]);window._renderOpp=ok;}
-  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc();if(pk==='yt'&&window._route!=='yt')delete TAB.yt;if(pk==='seo'&&window._route!=='seo')delete TAB.seo;if(pk==='gp'&&window._route!=='gp')GPV.open=false; /* v89: Premium SEO always opens on Your Website Audit */ /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':'main');
-  document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pk?
+  const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc(),pn=!pk&&!pd&&!pr&&!pl&&!pw&&!pc&&routeNN();if(pk==='yt'&&window._route!=='yt')delete TAB.yt;if(pk==='seo'&&window._route!=='seo')delete TAB.seo;if(pk==='gp'&&window._route!=='gp')GPV.open=false; /* v89: Premium SEO always opens on Your Website Audit */ /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':pn?'nn':'main');
+  document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pn?`<section class="sec nn-sec" id="non-npi">${nnPageHTML()}</section>${footHTML()}`:pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
   `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}
   <section class="sec" id="why">${whyHTML()}</section>
   <section class="sec" id="tour" style="background:linear-gradient(180deg,var(--bg),#EEF1F7)">${tourHTML()}</section>
   <section class="sec dark" id="included">${includedHTML()}</section>${footHTML()}`);
-  if(isTP())tpMount();if(pr)rsMount();if(pk)renderPanel(pk);else renderPanel();watchMods();initCalc(document);observe();if(typeof pieMount==='function')pieMount();
+  if(isTP())tpMount();if(pr)rsMount();if(pk)renderPanel(pk);else if(pn)nnMount();else renderPanel();watchMods();initCalc(document);observe();if(typeof pieMount==='function')pieMount();
   document.getElementById('b-set').onclick=toggleSettings;
   {const cl=document.querySelector('#nav .links a.cur')||(/^#\/included\//.test(location.hash)&&document.getElementById('inc-dd'))||(window._route==='dd'&&document.getElementById('dd-dd'));if(cl&&innerWidth<=980){const l=cl.parentElement;l.scrollLeft=Math.max(0,cl.offsetLeft-20);}}
   if(keep)scrollTo(0,y);
 }
 // hash routing: #/included/<product> opens that product's page; any other hash is the main page (anchors scroll normally)
-addEventListener('hashchange',()=>{closeIncMenu();if(rsRedirect()){if(window._route!=='main'){render();}scrollTo(0,0);return;}const want=routeMod()||(routeDD()?'dd':routeRS()?'rs':routeKOL()?'kol':routeWA()?'wa':routeCalc()?'calc':'main');if(want!==window._route){render();
+addEventListener('hashchange',()=>{closeIncMenu();if(rsRedirect()){if(window._route!=='main'){render();}scrollTo(0,0);return;}const want=routeMod()||(routeDD()?'dd':routeRS()?'rs':routeKOL()?'kol':routeWA()?'wa':routeCalc()?'calc':routeNN()?'nn':'main');if(want!==window._route){render();
   const h=location.hash.slice(1);const el=want==='main'&&h&&!h.startsWith('/')?document.getElementById(h):null;
   document.documentElement.style.scrollBehavior='auto';if(el)el.scrollIntoView();else scrollTo(0,0);document.documentElement.style.scrollBehavior='';}});
 function closeIncMenu(){const m=document.getElementById('inc-menu'),b=document.getElementById('inc-dd');if(m)m.classList.remove('open');if(b)b.setAttribute('aria-expanded','false');}
@@ -5626,5 +5723,455 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.closest)return;con
   if(f.matches('.wsm-form')){e.preventDefault();if(c.dataset.busy)return;const k=f.dataset.wsmKind,val=n=>{const x=f.querySelector(`[name="${n}"]`);return x?x.value.trim().slice(0,60):'';};
     if(k==='book'){const n=val('name'),ph=val('phone');if(!n){const x=f.querySelector('[name="name"]');x.focus({preventScroll:true});return;}c._wsmName=n;wsmRun(c,n+(wsmMask(ph)?' · '+wsmMask(ph):''),'done:book');}
     else {const pv=val('prov');if(!pv)return;c._wsmProv=pv;wsmRun(c,pv,'done:ins');}}},true);
+// ===== Canada / Non-NPI program tour: script text copied word for word from the Google Doc "DearDoc - Main Presentation - SLR - Remix", tab "Canada / Non-NPI Presentation" (read live Dec 17, 2026) =====
+const NN_SCRIPT={
+"opening": [
+[
+"say",
+"Hey Dr. _______, it's [REP NAME] calling in for our meeting — how's it going?"
+],
+[
+"say",
+"If asked: It's the survey for the recommended doctors on WebMD."
+],
+[
+"say",
+"Are you in front of a computer, or do you need a second to get there? Awesome. I'm going to have you open your browser and go to ZOOM.COM — top right, you'll see \"Join.\" Let me know when you're there and I'll give you the meeting ID: [123-456-678]."
+],
+[
+"say",
+"Cool — and just a heads-up, this call may be recorded for quality and training… and let me know when your screen has loaded."
+],
+[
+"say",
+"Awesome — you should see the [WebMD/Medical News Today], Apple, and Healthgrades logos next to DearDoc. So this is us… and Dr. [NAME], I don't know if you're familiar with DearDoc, but we work with [WebMD/Medical News Today], Google, and Apple to help the best independent [VERTICAL]s in each city connect with patients who need them most."
+],
+[
+"say",
+"Now, before I dive in, let me ask you a couple quick questions to make sure we're not wasting anyone's time here... first off, how long has the practice been in business?"
+]
+],
+"survey": [
+[
+"say",
+"Is this your only location, or do you have others?"
+],
+[
+"say",
+"OK, great — and are you the main provider here, or do you have associates?"
+],
+[
+"say",
+"On average, how many new patients do you see each month?"
+],
+[
+"say",
+"Awesome, and in your own words, what makes you guys unique or stand out amongst your peers?"
+],
+[
+"say",
+"And… word of mouth aside… other than your existing patients who send their friends & family your way… how do new patients usually find [PRACTICE NAME]?"
+],
+[
+"say",
+"Cool… and once someone becomes a patient, how long do they usually stay with you?"
+],
+[
+"say",
+"Got it… and what about referrals… what % of new patients would you say refer a family member or friend to the practice?"
+],
+[
+"say",
+"Do you guys do any marketing? Online or offline?"
+],
+[
+"say",
+"IF NO CURRENT WEBSITE → And I was looking online before our call… do you guys have a website set up for the practice?"
+],
+[
+"say",
+"What services or treatments would you like to see more of in the practice right now?"
+],
+[
+"say",
+"GO TO CHATGPT - and type in: “Average revenue per [service] in private practice” - you will need this later"
+],
+[
+"say",
+"On a scale from 1-10 what would you rate your website?"
+],
+[
+"say",
+"And last question… if we decide to extend an invitation to [PRACTICE NAME], obviously we're going to be sending more patients to the practice… on an average month, how many additional new patients would you say you guys could take? 5-10, 10-20, 20+?"
+]
+],
+"after": [
+[
+"say",
+"Ok… so based on everything you just said to me… I think you could be an OK fit for this. I like the fact that [CONTEXTUAL EXAMPLES]… let me take you through the program, step by step, so you can see how it works…"
+]
+],
+"afterV": [
+{
+"label": "Non-website pitch / no current website",
+"lines": [
+[
+"cue",
+"[SKIP]"
+]
+]
+},
+{
+"label": "Website pitch",
+"lines": [
+[
+"say",
+"But before I do that… there's one thing I wanted to get on your radar real quick. When we started doing some research on your practice ahead of this call, [WebMD / Medical News Today]  actually ran a quick report on your current website. And a couple things came back that I think you'll want to know about — especially since a big part of what we do is send patients over to you guys."
+],
+[
+"cue",
+"[PULL UP ANALYSIS TOOL — share screen]"
+],
+[
+"say",
+"This is your site — [WEBSITE URL], right?"
+],
+[
+"say",
+"So here's what the report flagged…"
+],
+[
+"say",
+"Now, I'm not bringing this up to stress you out — but these are the types of things that [WebMD / Medical News Today] flags when they're evaluating whether to approve a practice as a recommended provider. If patients are getting sent to a site with [ISSUE #1] and [ISSUE #2], that's not the experience they want attached to their name… and honestly, it's probably costing you a few patients as-is."
+],
+[
+"say",
+"The good news is, I have some ideas on how to get this cleaned up — I'll circle back to it in just a minute. I just wanted you to see it now so it's on your radar, because IF we're going to be recommending you and sending all this new traffic your way, we want to make sure the experience matches once patients actually get to your site. Make sense?"
+],
+[
+"say",
+"OK — so with that in mind, let me take you through the actual program and how the whole thing works…"
+]
+]
+}
+],
+"s81": [
+[
+"say",
+"You know, Google did a study that found 81% of patients choose the practice that responds to them first. Not the one with the best reviews or the best credentials — just whoever gets back to them fastest."
+]
+],
+"questions": [
+[
+"say",
+"But here's the problem: when a potential patient finds you on Google, Apple Maps, or Facebook, there's no way to ask a question or get help instantly. They just see your phone number… and if they don't feel like calling, or it's after hours… they move on… does that make sense so far?"
+],
+[
+"say",
+"And here's the kicker — 75% of them never come back. They just disappear."
+],
+[
+"say",
+"Plus, here's something else that's working against you — only 3% of people who find you on Google actually click through to your website. That means 97% of potential patients are making their decision right there on your listing. So if there's no way for them to engage with you at that moment, they're gone forever."
+],
+[
+"say",
+"So think about it — you could be the best [VERTICAL] in [CITY], but if someone can't connect with you instantly when they find you, you're losing patients to whoever can respond faster. And that's costing you real money every single day. Are you following me?"
+]
+],
+"today": [
+[
+"say",
+"Great. In fact, let me show you exactly what this looks like right now in your area…"
+],
+[
+"say",
+"[PULL UP SCREEN SHARE OF GOOGLE SEARCH RESULTS FOR THEIR [VERTICAL] IN THEIR [CITY]]"
+],
+[
+"say",
+"So this is Google — where 93% of your potential patients start their search. In [CITY] alone, there are about 1,000 monthly searches for a [VERTICAL]... which is about 30 potential patients per day."
+],
+[
+"say",
+"And here's what most practices don't realize: 92% of people book with a practice that shows up on this first page. So when those 1,000 people are searching, the question isn't if they'll choose someone — it's who they'll choose… and how fast that practice responds… you know what I mean?"
+],
+[
+"say",
+"Now, as you can see here on the screen… most of these listings look exactly the same. Just the name, address, and phone number. But they're all missing the most important part…"
+]
+],
+"chat": [
+[
+"cue",
+"[HIGHLIGHT OR POINT TO A DEARDOC-ENABLED LISTING WITH THE \"CHAT NOW\" BUTTON]"
+],
+[
+"say",
+"…instant engagement! See, practices with that chat capability get twice as many appointments scheduled. Which makes sense, right? If I'm looking for a [VERTICAL], I'm obviously going to click on the one who can answer me first."
+],
+[
+"say",
+"So, seeing that massive gap right there... that's the problem we had to solve."
+]
+],
+"system": [
+[
+"say",
+"And to combat this, we created what's called the DearDoc Smart Engagement System. It's a very simple, two-part system…"
+],
+[
+"say",
+"First — we supercharge your presence on the platforms where patients are already looking — Google, Apple Maps, Facebook, and Instagram. We make sure when someone finds you, they can instantly connect with your practice through AI-powered chat. This is our responsibility to our partners — to give the top independent [VERTICAL]s in each city a massive competitive advantage. You see what I'm saying here?"
+],
+[
+"say",
+"So when someone searches for a [VERTICAL] in [CITY] on any of these platforms, boom — they can immediately start a conversation with your practice, get answers, and book appointments."
+],
+[
+"say",
+"Think about what that means — no more losing patients because they couldn't reach you. You're accessible 24/7 on the platforms they're already using every day. That alone is going to capture more qualified patients than you've probably seen in months. Make sense?"
+]
+],
+"webV": [
+{
+"label": "They have a current website",
+"lines": [
+[
+"say",
+"Second — this same AI chat system goes directly on your existing website too. So every visitor — whether they found you through Google, social media, or a referral — gets that same instant connection."
+]
+]
+},
+{
+"label": "No current website",
+"lines": [
+[
+"say",
+"Second -  we build you a brand-new website with this same AI system built right in. So every patient who looks you up, whether they found you through Google, a referral, or anywhere else, gets the same instant connection."
+]
+]
+}
+],
+"webV2": [
+{
+"label": "Non-website pitch",
+"lines": [
+[
+"say",
+"No more people browsing your site and leaving without taking action. No more missed opportunities because someone visited after hours."
+],
+[
+"say",
+"We've tested this with over 5,000 practices, and on average, they're seeing 70% more appointment bookings from their website traffic. That's not 70% more visitors — that's 70% more of the people who already found you actually becoming patients… you see what I mean?"
+]
+]
+},
+{
+"label": "Premium SEO",
+"lines": [
+[
+"say",
+"And remember those issues we flagged on your website earlier? As part of getting you set up, we fix all of that."
+],
+[
+"say",
+"The performance, the accessibility, the reviews, the SEO structure — we go through and clean up everything that's holding you back so your website stops being a liability, and finally becomes an asset."
+],
+[
+"say",
+"Now here's where it all comes together. Once you're being recommended on WebMD, Google, and Medical News Today…more qualified patients will start visiting your website. Then, instead of those visitors leaving without taking action, our AI engages them instantly, answers questions, and turns them into booked appointments."
+],
+[
+"say",
+"So you're improving both sides of the equation — you get more of the right people to your website, and you convert more of them into patients. On average, our practices see about 70% more appointments booked through their existing website… you see what I mean?"
+]
+]
+},
+{
+"label": "Website pitch · No current website",
+"lines": [
+[
+"say",
+"And remember those issues we flagged on your website earlier? As part of getting you set up, we also build you a brand-new website."
+],
+[
+"say",
+"Our team handles the layout, the copy, the SEO structure, the mobile optimization—everything—so your website stops being a liability, and finally becomes an asset."
+],
+[
+"say",
+"Now here's where it all comes together.  Once you're being recommended on WebMD, Google, and Medical News Today, more qualified patients will start visiting your website. Then, instead of those visitors leaving without taking action, our AI engages them instantly, answers questions, and turns them into booked appointments."
+],
+[
+"say",
+"So you're improving both sides of the equation—you get more of the right people to your website, and you convert more of them into patients. On average, our practices see about 70% more appointments booked through their website… you see what I mean?"
+],
+[
+"say",
+"So instead of patients finding nothing when they look you up, they land on a site that actually turns them into booked appointments… you see what I mean?"
+]
+]
+}
+],
+"service": [
+[
+"say",
+"Now, you mentioned you wanted to see more [SERVICE] patients, right?"
+],
+[
+"say",
+"This is where our system really shines. When someone searches for [SERVICE] specifically in [CITY] — whether on Google, Facebook, or Apple Maps — your practice shows up with instant chat capability. Not buried somewhere in the results, but right there ready to engage with exactly what they're looking for."
+],
+[
+"say",
+"Imagine what that does for your practice — instead of hoping the right patients find you, you're positioned exactly where people search when they need [SERVICE]. And more importantly, you can capture them immediately while they're most interested in getting help."
+],
+[
+"say",
+"And here's the beautiful part — while you're seeing patients, doing procedures, or even sleeping, this system is working for you. It's like having your best front desk person available 24/7 on every platform where patients look for you, except they never take a break and they never have a bad day. Following me?"
+]
+],
+"everywhere": [
+[
+"say",
+"Now Dr. [NAME], here's something important you should know. Right now, we're only working with 2 [VERTICAL]s in [CITY]. And there's a specific reason for that."
+],
+[
+"say",
+"See, if we recommend everyone  on these platforms, nobody stands out. Our partners at Apple and Google specifically asked us to be selective — they want to feature the top practices, not just anyone who can pay."
+],
+[
+"say",
+"So when we do extend an invitation to a practice, it's because we think they're a cut above the rest. And based on what you've told me about [SPECIFIC QUALIFIER FROM SURVEY], I think you could be one of those practices… sound good?"
+]
+],
+"start": [
+[
+"say",
+"Getting started is really simple, Dr. [NAME]. It's basically just some quick setup information, and then we handle everything else for you. No complicated tech stuff on your end, no training your staff on new systems."
+],
+[
+"say",
+"Within 24 hours, your AI chat is live across Google, Apple, Facebook, Instagram, and your website. Patients can connect with you instantly, and you start seeing results. Most practices book their first new patients through the system within the first week."
+]
+],
+"price": [
+[
+"say",
+"The whole thing is just $997 per month, completely month-to-month, with a one time set up fee of just $99… no long contracts, no hidden costs. That's it."
+],
+[
+"say",
+"Most of our practices are booking 18-21 new patients a month through our platform. And considering you said you could handle [NUMBER] additional patients monthly, if you do even half as well as the rest of the [VERTICAL]s in this program, the only problem you'll have is that I didn't call you six months ago and get you started then. Sound fair enough?"
+]
+],
+"closeV": [
+{
+"label": "Have current website",
+"lines": [
+[
+"say",
+"And remember — you're going to stop losing those patients who find you after hours... you're going to capture more appointments from people already on your social media and website... and you're going to have a massive advantage over every other [VERTICAL] in [CITY] who's still making people wait."
+]
+]
+},
+{
+"label": "No current website",
+"lines": [
+[
+"say",
+"And remember… you're going to stop losing those patients who find you after hours... you're going to capture more appointments from people on your social media and on your brand-new website... and you're going to have a massive advantage over every other [VERTICAL] in [CITY] who's still making people wait."
+]
+]
+}
+]
+};
+
+// ===== Canada / Non-NPI program tour (#/non-npi) =====
+// For doctors / practice owners without an NPI number and/or from Canada. Visuals follow the slides of "NEW - Canada/Vet - DearDoc Main Presentation Deck - SLR Remix"
+// (slides 1-14 + Extra Resources); the rep script (hidden by default, button or T key) is the Doc tab text above, word for word.
+const routeNN=()=>/^#\/non-npi\b/.test(location.hash);
+const NN={i:0,say:false,web:null,sv:0,v:{}};
+const nnStepFromHash=()=>{const m=location.hash.match(/^#\/non-npi\/(\d+)/);return m?Math.max(0,Math.min(NN_STEPS.length-1,+m[1]-1)):0;};
+function nnFill(t){let s=esc(t);const host=(typeof P!=='undefined'&&P.siteGiven)?esc(String(P.website||'').split(/[\/?#]/)[0]):'';
+  const R=(re,v)=>{if(v)s=s.replace(re,v);};
+  R(/Dr\. \[NAME\]/g,C.doc&&/^Dr\./.test(C.doc)?C.doc:C.doc?('Dr. '+C.doc):'');R(/\[PRACTICE NAME\]/g,C.pr);R(/\[CITY\]/g,C.city);R(/\[VERTICAL\]/g,esc(C.v.noun));R(/\[REP NAME\]/g,C.rep);R(/\[WEBSITE URL\]/g,host);
+  return s.replace(/\[([^\]]{1,60})\]/g,'<span class="nn-ph">[$1]</span>');}
+const nnLines=(arr)=>arr.map(([k,t])=>k==='cue'?`<p class="nn-cue">${nnFill(t)}</p>`:`<p>${nnFill(t)}</p>`).join('');
+const nnVar=(vs,key)=>`<div class="nn-vars"><div class="seg" role="tablist">${vs.map((v,i)=>`<button type="button" data-nn-var="${key}:${i}" class="${(NN.v[key]||0)===i?'on':''}">${esc(v.label)}</button>`).join('')}</div>${nnLines(vs[NN.v[key]||0].lines)}</div>`;
+const nnSite=()=>(typeof P!=='undefined'&&P.siteGiven);
+const nnWeb=()=>NN.web==null?(nnSite()?0:1):NN.web;
+const nnStat=(n,t,s)=>`<div class="nn-stat"><b>${n}</b><span>${t}</span>${s?`<small>${s}</small>`:''}</div>`;
+// ---- step visuals ----
+function nnV_open(){return `<div class="nn-cover"><div class="nn-cv-l"><div class="nn-cv-mark">${LOGO}<span>DearDoc</span></div></div><i class="nn-cv-rule" aria-hidden="true"></i><div class="nn-cv-r">${['webmd','apple','mnt','google','hg'].map(k=>`<div class="nn-cv-lg">${WM[k]}</div>`).join('')}</div></div><p class="nn-prep">Prepared for ${C.pr} · ${C.loc}</p>`;}
+function nnV_survey(){return `<div class="nn-survey"><div class="nn-sv-h"><b>Survey</b><small>Tap a question when it has been asked</small></div><ol>${NN_SCRIPT.survey.map(([k,t],i)=>`<li><button type="button" class="nn-q${NN.sv>>i&1?' on':''}" data-nn-q="${i}" aria-pressed="${!!(NN.sv>>i&1)}"><i>${ic('check',13,3)}</i><span>${nnFill(t)}</span></button></li>`).join('')}</ol></div>`;}
+function nnV_81(){const r=46,c=2*Math.PI*r;return `<div class="nn-81"><figure class="nn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E6E8EF" stroke-width="11"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#nng)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(c*.81).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/><defs><linearGradient id="nng" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs></svg><b>81%</b></figure>
+ <div class="nn-81-t"><div class="nn-81-g">${WM.google}</div><p>says <b>81%</b> of patients will choose the practice that responds to them first.</p><small>*Google Analytics Data from over 5,000+ Practice Websites 2024</small></div></div>`;}
+function nnV_q(){return `<div class="nn-q-wrap"><h3 class="nn-big">${esc(cap(C.v.pt))} have questions.<br><span class="grad">But no one’s answering them.</span></h3><div class="qcloud">${C.v.qs.map(q=>`<span class="chip">“${esc(q)}”</span>`).join('')}</div>
+ <div class="nn-stats">${nnStat('75%','of them never come back','They just disappear.')}${nnStat('3%','of people who find you on Google click through to your website','So 97% decide right on your listing.')}</div></div>`;}
+function nnV_today(){return `${googleMock(false)}<div class="nn-stats nn-stats-r">${nnStat('93%','of your potential patients start their search on Google')}${nnStat('92%','of people book with a practice on the first page')}</div><div class="nn-note">${illus('Illustration of a Google search')} <span>Most listings look exactly the same: just a name, an address and a phone number.</span></div>`;}
+function nnV_chat(){return `${launchDemo(googleMock(true),'chat-g',{sub:'Emily · on Google'})}<div class="nn-note"><span class="click-hint"><i></i>Live demo: click “Chat now” on ${C.pr}’s listing</span><span>${illus('Illustration of search results')}</span></div>`;}
+function nnV_system(){return `<div data-modpanel="chosen" class="nn-chosen">${getChosen()}</div><div class="nn-two"><div class="nn-two-c"><span class="nn-n">1</span><h4>Be where patients already look</h4><p>Google, Apple Maps, Facebook and Instagram, with AI-powered chat on every one.</p><div class="nn-chips">${['Google','Apple Maps','Facebook','Instagram'].map(x=>`<span>${x}</span>`).join('')}</div></div><div class="nn-two-c"><span class="nn-n">2</span><h4>The same chat on your website</h4><p>${nnWeb()?'A brand-new website with the same AI system built in.':'The same AI chat goes live on your existing website too.'}</p><div class="nn-chips"><span>${nnWeb()?'New website':'Your website'}</span></div></div></div>`;}
+function nnV_web(){const w=nnWeb();return `<div class="nn-seg"><div class="seg" role="tablist"><button type="button" data-nn-web="0" class="${w?'':'on'}">They have a current website</button><button type="button" data-nn-web="1" class="${w?'on':''}">No current website</button></div></div>${w?`<div class="nn-newsite"><div class="nn-ns-d">${webSiteMock('desktop')}</div><div class="nn-ns-p">${webSiteMock('phone')}</div></div><div class="nn-note"><span>A brand-new website with the same AI system built right in.</span></div>`:`<div data-modpanel="site" id="mod-site">${webChatMock()}</div>`}`;}
+function nnAppleMock(){const nm=C.pr,svc=(C.s&&C.s.how==='typed'&&C.s.svc&&C.s.svc[0])?esc(C.s.svc[0]):esc(C.v.search);
+ return `<div class="browser nn-am"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 maps.apple.com</div></div><div class="nn-am-b"><div class="nn-am-l"><div class="nn-am-s"><b> Maps</b><span>${svc} in ${C.city}</span></div>${[1,2,3].map(i=>`<div class="nn-am-r"><i></i><div><u style="width:${50+i*9}%"></u><u style="width:${70-i*8}%"></u></div></div>`).join('')}<div class="nn-am-r me"><i>${esc(C.ini||'')}</i><div><b>${nm}</b><small>${esc(C.s.label)} · ${C.loc}</small></div></div></div>
+  <div class="nn-am-c"><div class="nn-am-ph">${meLayers(nm.replace(/<[^>]+>/g,''))}</div><h4>${nm}</h4><small>${esc(C.s.label)} · ${C.loc}</small><div class="nn-am-fb"><div><b>From the Business</b><span>Chat Now · 24/7</span><small>Ask a question or request an appointment</small></div><button type="button" class="g-btn hot" data-open="chat-a">Chat now</button></div></div></div></div>`;}
+function nnV_service(){return `${launchDemo(nnAppleMock(),'chat-a',{sub:'Emily · on Apple Maps'})}<div class="nn-note"><span class="click-hint"><i></i>Live demo: click “Chat now” on ${C.pr}’s Apple Maps card</span><span>${illus('Illustration of Apple Maps')}</span></div>`;}
+function nnV_every(){const L=['hg','hl','google','apple','mnt','vitals','gpt'];return `<div class="nn-every"><div class="nn-ev-c"><b>Turn Patient Interest Into Appointments—Everywhere</b></div>${L.map((k,i)=>`<span class="nn-ev-l nn-ev-${i}">${WM[k]}</span>`).join('')}<span class="nn-ev-l nn-ev-7"><b class="nn-soc">Instagram</b></span><span class="nn-ev-l nn-ev-8"><b class="nn-soc fb">facebook</b></span></div>`;}
+function nnMiniChat(){return `<div class="nn-mini"><div class="nn-mini-h">${LOGO}<b>Welcome to our office</b></div><div class="nn-mini-b"><span class="b">I’d be happy to help you with scheduling an appointment. First off, what is your name?</span><span class="m">Colby</span><span class="b">Thank you, Colby. What is the best number to reach you at?</span><span class="m">(555) 555-1234</span></div></div>`;}
+function nnV_start(){return `<div class="nn-start"><div class="nn-orb"><div class="nn-orb-c">${nnMiniChat()}</div>${['Apple','Facebook','Instagram','Google','Healthgrades','MNT','Your website'].map((x,i)=>`<span class="nn-o nn-o${i}">${x}</span>`).join('')}</div>
+ <div class="nn-start-t"><div class="nn-cv-mark sm">${LOGO}<span>DearDoc</span></div><h3>Getting Started is Simple.<br>We Handle the Heavy Lifting</h3><ul class="nn-bul"><li>No complicated tech.</li><li>No training headaches.</li><li>Just results.</li></ul></div></div>`;}
+function nnStatsCard(){return `<div class="card nn-dash"><span class="tag-illus" style="top:14px;right:14px">Example dashboard · sample data</span>
+  <div class="nn-dash-h">${LOGO}<b>Your DearDoc Stats</b></div>
+  <div class="nn-dash-k"><div class="kpi"><div class="l">Appointments sent this month</div><div class="v">32 <span class="up">▲</span></div></div><div class="kpi"><div class="l">Total chats</div><div class="v">119 <span class="up">▲</span></div></div><div class="kpi"><div class="l">Total new ${esc(C.v.pt)}</div><div class="v">77 <span class="up">▲</span></div></div></div>
+  <div class="nn-dash-b"><div>${[['New '+C.v.pt,20],['Existing '+C.v.pt,5],['Non-meaningful chats',7]].map(r=>`<div class="nn-dash-r"><span>${esc(cap(r[0]))}</span><b>${r[1]}</b></div>`).join('')}<div class="nn-dash-o"><span>Overall avg. appointments sent</span><b>27</b></div></div>
+  <div><span class="nn-dash-t">Average appointments sent</span><svg viewBox="0 0 360 150" aria-hidden="true">${(()=>{const d=[19,25,31,30,25,32],m=['Oct','Nov','Dec','Jan','Feb','Mar'];const X=i=>20+i*64,Y=v=>128-(v-14)*5.4;const p=d.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ');return `<path d="${p}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>`+d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#fff" stroke="var(--accent)" stroke-width="2.5"/><text x="${X(i)}" y="${Y(v)-10}" font-size="11" text-anchor="middle" fill="#374151" font-weight="700">${v}</text><text x="${X(i)}" y="146" font-size="10.5" text-anchor="middle" fill="#9CA3AF">${m[i]}</text>`).join('');})()}</svg></div></div>
+  <div class="note nn-dash-n">Example dashboard reproduced from DearDoc’s presentation, not a projection for ${C.pr}.</div></div>`;}
+function nnV_incl(){return `<div class="nn-incl"><div class="nn-incl-l"><h3>Everything Included</h3><ul class="nn-bul">${['Capture every patient lead <i>instantly</i>','Unlimited Chats with patients','Unlimited Appointments Scheduled','<b>Small monthly fee</b>'].map(x=>`<li>${x}</li>`).join('')}</ul></div>${nnStatsCard()}</div>`;}
+function nnV_close(){const L=incMods();return `<div class="nn-close"><h3 class="nn-big">Never lose a patient<br><span class="grad">searching online again</span></h3><div class="nn-cta"><a class="btn" href="#/calculator">See your numbers</a><a class="btn ghost" href="#tour">Standard program tour</a></div>
+ ${L.length?`<div class="nn-extra"><div class="eyebrow"><span class="dot"></span>Extra Resources</div><div class="nn-xl">${L.map(m=>`<a href="#/included/${INC_SLUG[m.key]}"><span class="mi">${ic(m.icon,16)}</span><span><b>${INC_NAME[m.key]}</b><small>${m.short}</small></span></a>`).join('')}</div></div>`:''}</div>`;}
+const NN_STEPS=[
+ {k:'open',t:'Welcome',sub:'DearDoc works with the platforms patients already use.',v:nnV_open,say:()=>nnLines(NN_SCRIPT.opening)},
+ {k:'survey',t:'Survey',sub:'A few quick questions to make sure it is a fit.',v:nnV_survey,say:()=>nnLines(NN_SCRIPT.after)+nnVar(NN_SCRIPT.afterV,'after')},
+ {k:'81',t:'Respond first',sub:'Whoever answers first wins the patient.',v:nnV_81,say:()=>nnLines(NN_SCRIPT.s81)},
+ {k:'q',t:'No one is answering',sub:'Patients have questions on every platform.',v:nnV_q,say:()=>nnLines(NN_SCRIPT.questions)},
+ {k:'today',t:'Google today',sub:'Most listings look exactly the same.',v:nnV_today,say:()=>nnLines(NN_SCRIPT.today),mount:el=>typeInto('gtype',C.v.search+' in '+(P.city||''))},
+ {k:'chat',t:'Instant engagement',sub:'A listing with chat answers first.',v:nnV_chat,say:()=>nnLines(NN_SCRIPT.chat),mount:el=>{typeInto('gtype',C.v.search+' in '+(P.city||''));const c=el.querySelector('[data-chat]');if(c)resetChat(c,true);}},
+ {k:'system',t:'Smart Engagement System',sub:'First step: Get Chosen. Stand Out.',v:nnV_system,say:()=>nnLines(NN_SCRIPT.system)},
+ {k:'web',t:'Your website',sub:'The same instant connection on your own site.',v:nnV_web,say:()=>nnVar(NN_SCRIPT.webV,'web1')+nnVar(NN_SCRIPT.webV2,'web2'),mount:el=>{const c=el.querySelector('[data-chat]');if(c)resetChat(c,true);}},
+ {k:'service',t:'Found for your services',sub:'Show up with instant chat on Apple Maps, too.',v:nnV_service,say:()=>nnLines(NN_SCRIPT.service),mount:el=>{const c=el.querySelector('[data-chat]');if(c)resetChat(c,true);}},
+ {k:'every',t:'Everywhere',sub:'Selective by design.',v:nnV_every,say:()=>nnLines(NN_SCRIPT.everywhere)},
+ {k:'start',t:'Getting started',sub:'We handle the heavy lifting.',v:nnV_start,say:()=>nnLines(NN_SCRIPT.start)},
+ {k:'incl',t:'Everything included',sub:'And the numbers you will see.',v:nnV_incl,say:()=>nnLines(NN_SCRIPT.price)},
+ {k:'close',t:'Never lose a patient',sub:'Ready when you are.',v:nnV_close,say:()=>nnVar(NN_SCRIPT.closeV,'close')}
+];
+function nnStepHTML(){const s=NN_STEPS[NN.i];return `<div class="panel-body nn-step" data-nn-k="${s.k}"><div class="ph-head"><div><div class="eyebrow"><span class="dot"></span>Step ${NN.i+1} of ${NN_STEPS.length}</div><h3 style="margin-top:8px">${s.t}</h3><p class="sub">${s.sub}</p></div></div><div class="nn-vis">${s.v()}</div></div>
+ <div class="nn-say${NN.say?' open':''}" id="nn-say" ${NN.say?'':'hidden'}><div class="nn-say-h"><b>Rep script</b><small>Canada / Non-NPI · SLR Remix · word for word</small></div><div class="nn-say-b">${s.say()}</div></div>`;}
+function nnRailHTML(){return `<ol class="nn-rail" aria-label="Program tour steps">${NN_STEPS.map((s,i)=>`<li><button type="button" data-nn-go="${i}" class="${i===NN.i?'on':''}${i<NN.i?' past':''}" aria-label="Step ${i+1}: ${esc(s.t)}" ${i===NN.i?'aria-current="step"':''}><b>${i+1}</b><span>${esc(s.t)}</span></button></li>`).join('')}</ol>`;}
+function nnPageHTML(){NN.i=nnStepFromHash();return `<div class="wrap nn"><a href="#tour" class="back-tour"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Standard program tour</a>
+ <div class="sec-head nn-hd"><div class="eyebrow"><span class="dot"></span>Canada / Non-NPI · ${C.pr}</div><h2 style="margin-top:12px">Canada / Non-NPI program tour</h2><p class="lead">For doctors and practice owners who do not have an NPI number, and/or are from Canada.</p></div>
+ <div id="nn-rail">${nnRailHTML()}</div><div class="panel nn-panel" id="nn-stage" data-nn-stage>${nnStepHTML()}</div>
+ <div class="nn-ctl"><button type="button" class="btn ghost" data-nn-prev ${NN.i?'':'disabled'}>← Back</button><button type="button" class="btn ghost nn-sayb ${NN.say?'on':''}" data-nn-say aria-pressed="${NN.say}" aria-controls="nn-say">Rep script <kbd>T</kbd></button><button type="button" class="btn" data-nn-next ${NN.i<NN_STEPS.length-1?'':'disabled'}>Next →</button></div></div>`;}
+function nnMount(){const el=document.getElementById('nn-stage');if(!el)return;const s=NN_STEPS[NN.i];if(s.mount)s.mount(el);watchMods();}
+function nnGo(i,focus){i=Math.max(0,Math.min(NN_STEPS.length-1,i));if(i===NN.i&&document.querySelector('.nn-step'))return;
+  document.querySelectorAll('.demo.launch.open [data-chat],[data-hg].open [data-chat]').forEach(c=>{try{closeChat(c)}catch(e){}});
+  NN.i=i;history.replaceState(null,'',location.pathname+location.search+'#/non-npi/'+(i+1));
+  const st=document.getElementById('nn-stage');if(!st)return;st.innerHTML=nnStepHTML();document.getElementById('nn-rail').innerHTML=nnRailHTML();
+  const pv=document.querySelector('[data-nn-prev]'),nx=document.querySelector('[data-nn-next]');if(pv)pv.disabled=!i;if(nx)nx.disabled=i>=NN_STEPS.length-1;
+  nnMount();const r=document.querySelector('.nn-rail .on'),rl=document.querySelector('.nn-rail');if(r&&rl)rl.scrollLeft=Math.max(0,r.offsetLeft-40);
+  if(focus){const hd=document.getElementById('nn-rail');if(hd&&hd.getBoundingClientRect().top<0)hd.scrollIntoView({block:'start'});}}
+function nnRepaint(){const st=document.getElementById('nn-stage');if(!st)return;st.innerHTML=nnStepHTML();nnMount();}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!document.getElementById('nn-stage'))return;
+  let b=t.closest('[data-nn-go]');if(b){nnGo(+b.dataset.nnGo,true);return;}
+  if(t.closest('[data-nn-next]')){nnGo(NN.i+1,true);return;}if(t.closest('[data-nn-prev]')){nnGo(NN.i-1,true);return;}
+  if(t.closest('[data-nn-say]')){nnToggleSay();return;}
+  b=t.closest('[data-nn-q]');if(b){NN.sv^=1<<(+b.dataset.nnQ);b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));return;}
+  b=t.closest('[data-nn-web]');if(b){NN.web=+b.dataset.nnWeb;nnRepaint();return;}
+  b=t.closest('[data-nn-var]');if(b){const [k,i]=b.dataset.nnVar.split(':');NN.v[k]=+i;const sb=document.querySelector('.nn-say-b');if(sb)sb.innerHTML=NN_STEPS[NN.i].say();return;}
+});
+function nnToggleSay(){NN.say=!NN.say;const s=document.getElementById('nn-say'),b=document.querySelector('[data-nn-say]');if(s){s.hidden=!NN.say;s.classList.toggle('open',NN.say);}if(b){b.classList.toggle('on',NN.say);b.setAttribute('aria-pressed',NN.say);}}
+document.addEventListener('keydown',e=>{if(!document.getElementById('nn-stage')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'){nnGo(NN.i+1);}else if(e.key==='ArrowLeft'){nnGo(NN.i-1);}else if(e.key==='t'||e.key==='T'){nnToggleSay();}});
 </script>
 </body></html>
