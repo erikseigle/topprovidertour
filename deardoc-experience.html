@@ -2577,6 +2577,23 @@ section#tour.sec{padding-top:40px}
 @media (prefers-reduced-motion:reduce){.gp-pin.me{animation:none!important}}
 @media (max-width:600px){.gp-me .gp-acts{flex-wrap:wrap}.gp-me .gp-chat.g-btn{flex:1 0 100%;justify-content:center}.gp-me .gp-icr{width:100%;justify-content:flex-start;gap:14px}}
 @media (max-width:600px){.gp-pin.me{top:52%!important}}
+
+
+/* v118: Google Map Pack / Apple Maps / Get Chosen chats use the Healthgrades-style DearDoc chat, overlaid on the mock */
+.demo.launch.dd-launch{position:relative;display:block}
+.demo.launch.dd-launch>.browser{width:100%;max-width:100%}
+.demo.launch.dd-launch>.hg-scrim{position:absolute;inset:0;border-radius:14px;z-index:4}
+.demo.launch.dd-launch.open>.hg-scrim{opacity:1}
+.demo.launch.dd-launch>.dd-chat,.demo.launch.dd-launch>#chat-g{position:absolute;right:18px;top:48px;bottom:auto;width:min(340px,calc(100% - 36px));height:min(540px,calc(100vh - 110px));min-height:420px;z-index:5}
+.demo.launch.dd-launch.open>.dd-chat,.demo.launch.dd-launch.open>#chat-g{opacity:1;transform:none;pointer-events:auto}
+.demo.launch.dd-launch.open .g-grid{grid-template-columns:1fr .9fr}
+.demo.launch.dd-launch.open .gp-grid{grid-template-columns:1fr .9fr}
+@media (max-width:760px){
+ .demo.launch.dd-launch>.hg-scrim{position:fixed;z-index:180;background:rgba(15,23,42,.5);border-radius:0}
+ .demo.launch.dd-launch>.dd-chat,.demo.launch.dd-launch>#chat-g{position:fixed;left:10px;right:10px;top:auto;bottom:10px;width:auto;height:min(78vh,560px);z-index:190;transform-origin:bottom center;transform:translateY(40px)}
+ .demo.launch.dd-launch.open>.dd-chat{transform:none}
+}
+@media (max-width:600px){.demo.launch.dd-launch.open .gp-grid{display:flex;flex-direction:column}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -2921,6 +2938,8 @@ const map=(h,pins)=>`<div class="map" style="height:${h}px"><svg viewBox="0 0 40
 
 // launcher-style demo: mock full width, chat slot hidden until opened
 const launchDemo=(mock,id,opts={})=>`<div class="demo launch" data-launch="${id}">${mock}<div class="chat-slot">${chat(id,{...opts,closable:true})}</div></div>`;
+// v118: launcher demo whose chat is the Healthgrades-style DearDoc chat (hgChat), opened as an overlay on the mock and waiting at the welcome screen + 3 quick replies
+const launchDemoDD=(mock,id)=>`<div class="demo launch dd-launch" data-launch="${id}" data-hg>${mock}<div class="hg-scrim"></div>${hgChat(id)}</div>`;
 // ===== Specialty-accurate search examples =====
 // The search/directory mocks (Healthgrades, WebMD, Medical News Today, Google, Get Chosen, Directory Listings) follow the EXACT
 // specialty (rep-typed value, else the Salesforce/URL value), not just the broad vertical: search term, "Results for", URL slug,
@@ -3088,7 +3107,7 @@ function googleMock(after){
   const acts=()=>`<span class="gp-ic"><i>${G.web}</i>Website</span><span class="gp-ic"><i>${G.dir}</i>Directions</span>`;
   let ci=0;const comp=()=>{const d=compP(ci++);return `<div class="gp-row gp-comp"><div class="gp-main"><div class="gp-nm">${esc(d.biz)}</div><div class="gp-rt"><b>${d.r}</b> <span class="gp-st">${stars(Math.round(+d.r)||5)}</span> <span>(${d.cnt})</span></div><div class="gp-meta">${esc(d.sp)} · ${d.mi} mi · ${C.loc}</div><div class="gp-meta">Open · Closes 5 PM</div></div><div class="gp-acts">${acts()}</div></div>`;};
   const rt=myRating();
-  const me=after?`<div class="gp-row gp-me"><div class="gp-main"><div class="gp-nm">${C.pr}</div><div class="gp-rt"><b>${esc(rt.rt)}</b> <span class="gp-st">${stars(Math.round(+rt.rt)||5)}</span> <span>(${esc(rt.rvTxt)})</span></div><div class="gp-meta">${esc(C.s.label)} · ${C.loc}</div><div class="gp-meta">Open · Online appointments</div><div class="gp-live"><i></i>Online chat · replies instantly</div></div><div class="gp-acts"><button type="button" class="g-btn hot g-chat gp-chat" data-open="chat-g">${G.chat} Chat now</button><div class="gp-icr">${acts()}</div></div></div>`
+  const me=after?`<div class="gp-row gp-me"><div class="gp-main"><div class="gp-nm">${C.pr}</div><div class="gp-rt"><b>${esc(rt.rt)}</b> <span class="gp-st">${stars(Math.round(+rt.rt)||5)}</span> <span>(${esc(rt.rvTxt)})</span></div><div class="gp-meta">${esc(C.s.label)} · ${C.loc}</div><div class="gp-meta">Open · Online appointments</div><div class="gp-live"><i></i>Online chat · replies instantly</div></div><div class="gp-acts"><button type="button" class="g-btn hot g-chat gp-chat" data-open="chat-g" data-mode="bubble">${G.chat} Chat now</button><div class="gp-icr">${acts()}</div></div></div>`
    :`<div class="gp-row gp-comp gp-today"><div class="gp-main"><div class="gp-nm">${C.pr}</div><div class="gp-rt"><b>${esc(rt.rt)}</b> <span class="gp-st">${stars(Math.round(+rt.rt)||5)}</span> <span>(${esc(rt.rvTxt)})</span></div><div class="gp-meta">${esc(C.s.label)} · ${C.loc}</div><div class="gp-meta">Open · Closes 5 PM</div></div><div class="gp-acts">${acts()}</div></div>`;
   const list=after?me+comp()+comp()+comp():comp()+comp()+me+comp();
   const tear=(c,s)=>`<svg viewBox="0 0 28 40" width="${s}" height="${Math.round(s*40/28)}" aria-hidden="true"><path d="M14 1C6.800 1 1 6.700 1 13.800 1 23.500 14 39 14 39s13-15.500 13-25.200C27 6.700 21.200 1 14 1z" fill="${c}" stroke="#B31412" stroke-width="1.200"/><circle cx="14" cy="13.800" r="5" fill="#B31412"/></svg>`;
@@ -3395,7 +3414,7 @@ const MODULES=[
  body:()=>getChosen()},
 {key:'google',name:'Google Visibility',short:'First-page local placement',icon:'search',tabs:()=>['Today','With DearDoc'],segIn:true,
  head:()=>({t:`Found first on Google in ${C.city}.`,s:`When someone searches “${C.search}”, ${C.pr} shows up with online chat ready — First Page placement in your local area.`}),
- body:(t,sg='')=>`${sg}${launchDemo(googleMock(t===1),'chat-g',{sub:'Emily · on Google'})}
+ body:(t,sg='')=>`${sg}${launchDemoDD(googleMock(t===1),'chat-g')}
   <div class="hg-under">${t===0?`<div class="hg-note"><b>Local listings look alike.</b> ${C.pr} blends in with the rest — same stars, same Website and Directions buttons, nothing that lets a ${esc(one())} ask a question right now.</div><button class="btn" data-tabto="google:1">See it with DearDoc →</button>`
    :`<div class="click-hint"><i></i>Live demo — click “Chat now” on ${C.pr}’s listing</div>`}</div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap">${illus('Illustration of search results')}<span></span></div>`,
@@ -4401,6 +4420,7 @@ async function openChat(id,mode,q){const c=document.getElementById(id);if(!c)ret
   resetChat(c,true);const g=c._gen;if(d){d.classList.add('open');const bub=d.querySelector('.chat-bubble');if(bub)bub.classList.add('hide');}
   if(hg&&hg.classList.contains('dir-side')&&matchMedia('(min-width:761px) and (max-width:980px)').matches)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'nearest'}),420);
   if(!hg&&matchMedia('(max-width:980px)').matches)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'nearest'}),420);
+  if(d&&d.classList.contains('dd-launch'))setTimeout(()=>{if(c._gen!==g)return;const r=c.getBoundingClientRect();if(r.bottom>innerHeight-8||r.top<64)c.scrollIntoView({behavior:'smooth',block:r.height>innerHeight-80?'start':'center'});},650); // v118: keep the whole chat (incl. input bar) on screen
   await wait(450);if(c._gen!==g)return;await typing(c,650);if(c._gen!==g)return;addMsg(c,'bot',hg?`Welcome to ${hg.querySelector('.dd-t').textContent}! What can I help you with today?`:greet());if(hg){const m=document.createElement('div');m.className='dd-meta';m.textContent='Emily · a few seconds ago';c.querySelector('.cb').appendChild(m);c.querySelectorAll('.qr button').forEach(b=>b.style.display='');}
   if(mode==='bubble'&&!q){const qr=c.querySelector('.qr');if(qr)qr.style.display='';}
   else{await wait(700);if(c._gen!==g)return;runChat(c,q||"I'd like to request an appointment");}}
@@ -4924,7 +4944,7 @@ addEventListener('DOMContentLoaded',()=>{SF_LOAD_OPP=P.opp||'';
 });
 // ===== Book-an-appointment flow for the website chat (chat-w) and the Google listing chat (chat-g) =====
 // Modeled on the live DearDoc chat + booking widget (protegodental.com, captured Dec 8 2026).
-const BK_CHATS=['chat-w','chat-g'];
+const BK_CHATS=['chat-w']; // v118: Google listing chat (chat-g) now uses the Healthgrades-style chat + replies
 const isBkChat=c=>c&&BK_CHATS.includes(c.id);
 function bkTypes(existing){const sp=(P.specialty+' '+P.vertical+' '+P.vcustom).toLowerCase(),k=P.vkey;
  if(k==='vet'||/veterin|\bvet\b|\banimal|\bpets?\b/.test(sp))return existing?['Wellness Exam','Vaccinations','Dental Cleaning','Sick Visit']:['New Client Wellness Exam','Vaccinations','Sick Visit','Emergency Appointment'];
@@ -5831,8 +5851,8 @@ const nnHint=(t,il)=>`<div style="display:flex;justify-content:space-between;ali
 function nnChosenMock(){const nm=C.pr;return `<div class="browser nn-gc"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 ${esc(String((typeof P!=='undefined'&&P.siteGiven&&P.website)||'yourpractice.com').split(/[\/?#]/)[0])}</div></div>
  <div class="nn-gc-b"><div class="nn-gc-nav"><b>${nm}</b><span>Home</span><span>Services</span><span>About</span><span>Contact</span></div>
  <div class="nn-gc-p"><div class="nn-gc-ph">${meLayers(nm.replace(/<[^>]+>/g,''))}</div><div class="nn-gc-i"><h4>${nm}</h4><div class="nn-gc-st">★★★★★</div><small>${esc(C.s.label)} · ${C.loc}</small><i></i><i style="width:58%"></i>
- <div class="nn-gc-btns"><span class="nn-gc-bk">Book appointment</span><button type="button" class="g-btn hot" data-open="chat-c">${ic('chat',13,2.4)} Chat now</button></div></div></div></div></div>`;}
-function nnChosenBody(){return `<div class="nn-gc-wrap">${launchDemo(nnChosenMock(),'chat-c',{sub:'Emily · on your profile'})}<div class="nn-gc-logos" aria-label="Where patients find you"><img src="${GCLOGOS.apple.src}" alt="Apple"><img src="${GCLOGOS.google.src}" alt="Google"><img src="${nnFB('#1877F2')}" alt="Facebook"><img src="${nnIG('#D62976')}" alt="Instagram"></div></div>${nnHint('Live demo: click “Chat now” on '+C.pr+'’s profile','Illustration of a practice profile')}`;}
+ <div class="nn-gc-btns"><span class="nn-gc-bk">Book appointment</span><button type="button" class="g-btn hot" data-open="chat-c" data-mode="bubble">${ic('chat',13,2.4)} Chat now</button></div></div></div></div></div>`;}
+function nnChosenBody(){return `<div class="nn-gc-wrap">${launchDemoDD(nnChosenMock(),'chat-c')}<div class="nn-gc-logos" aria-label="Where patients find you"><img src="${GCLOGOS.apple.src}" alt="Apple"><img src="${GCLOGOS.google.src}" alt="Google"><img src="${nnFB('#1877F2')}" alt="Facebook"><img src="${nnIG('#D62976')}" alt="Instagram"></div></div>${nnHint('Live demo: click “Chat now” on '+C.pr+'’s profile','Illustration of a practice profile')}`;}
 function nnAppleMock(){
  const nm=C.pr,plain=nm.replace(/<[^>]+>/g,''),svc=esc(C.v.search),hasSite=!!(P.siteGiven&&P.website),host=hasSite?esc(String(P.website).replace(/^https?:\/\//,'').split(/[\/?#]/)[0]):'';
  const rt=String(P.rating||'').trim(),n=parseInt(String(P.reviews||'').replace(/\D/g,''),10)||0;
@@ -5872,7 +5892,7 @@ function nnAppleMock(){
    <div class="nn-am-res"><div class="nn-am-r sel"><span class="nn-am-rb">${tear(17,'sel')}</span><div><b>${nm}</b><small>${esc(C.s.label)} · ${C.loc}</small><em>Open · Chat Now 24/7</em></div></div>${rows}</div></div>
   <div class="nn-am-c"><div class="nn-am-ch"><span class="nn-am-av">${meLayers(plain)}</span><div><h4>${nm}</h4><small>${esc(C.s.label)}</small>${rate}</div><span class="nn-am-cx" aria-hidden="true">${I.x}</span></div>
    <div class="nn-am-act"><span class="nn-am-ab dir"><i>${I.dir}</i>Directions</span><span class="nn-am-ab"><i>${I.call}</i>Call</span><span class="nn-am-ab"><i>${I.web}</i>Website</span></div>
-   <div class="nn-am-fb"><small>From the Business</small><button type="button" class="nn-am-chat" data-open="chat-a"><i>${I.chat}</i><span><b>Chat Now · 24/7</b><em>Ask a question or request an appointment</em></span></button></div>
+   <div class="nn-am-fb"><small>From the Business</small><button type="button" class="nn-am-chat" data-open="chat-a" data-mode="bubble"><i>${I.chat}</i><span><b>Chat Now · 24/7</b><em>Ask a question or request an appointment</em></span></button></div>
    <div class="nn-am-det">${det}</div></div></div></div>`;}
 function nnEveryHTML(){const L=['hl','google','apple','mnt','vitals','gpt'];return `<div class="nn-every rv"><div class="nn-ev-c"><span class="nn-ev-ic">${LOGO}</span><b>Turn Patient Interest Into Appointments—Everywhere</b></div>${L.map((k,i)=>`<span class="nn-ev-l nn-ev-${i}">${WM[k]}</span>`).join('')}<span class="nn-ev-l nn-ev-6"><img src="${nnIG('#ffffff')}" alt="Instagram"></span><span class="nn-ev-l nn-ev-7"><img src="${nnFB('#ffffff')}" alt="Facebook"></span></div>`;}
 function nnMiniChat(){return `<div class="nn-mini"><div class="nn-mini-h">${LOGO}<b>Welcome to our office</b></div><div class="nn-mini-b"><span class="b">I’d be happy to help you with scheduling an appointment. First off, what is your name?</span><span class="m">Colby</span><span class="b">Thank you, Colby. What is the best number to reach you at?</span><span class="m">(555) 555-1234</span></div></div>`;}
@@ -5888,7 +5908,7 @@ function nnTourHTML(){return `<div class="wrap"><div class="sec-head rv nn-tour-
  <div class="panel" id="mod-google" data-modpanel="google"></div>
  ${nnPanel('nn-chosen','Get Chosen','First Step: Get Chosen. Stand Out.',`When ${esc(C.v.pt)} find ${C.pr}, they can ask a question or request an appointment right away, on Apple, Google, Facebook and Instagram.`,nnChosenBody())}
  <div class="panel" id="mod-site" data-modpanel="site">${nnSiteHTML()}</div>
- ${nnPanel('nn-apple','Apple Maps',`Found on Apple Maps in ${C.city}.`,`${C.pr} shows up with “Chat Now · 24/7” right on the Apple Maps card, so ${esc(C.v.pt)} can reach you instantly.`,launchDemo(nnAppleMock(),'chat-a',{sub:'Emily · on Apple Maps'})+nnHint('Live demo: click “Chat now” on the Apple Maps card','Illustration of Apple Maps'))}
+ ${nnPanel('nn-apple','Apple Maps',`Found on Apple Maps in ${C.city}.`,`${C.pr} shows up with “Chat Now · 24/7” right on the Apple Maps card, so ${esc(C.v.pt)} can reach you instantly.`,launchDemoDD(nnAppleMock(),'chat-a')+nnHint('Live demo: click “Chat now” on the Apple Maps card','Illustration of Apple Maps'))}
  ${nnPanel('nn-every','Everywhere','Turn patient interest into appointments, everywhere.',`Wherever ${esc(C.v.pt)} look, the same chat answers for ${C.pr}.`,nnEveryHTML())}
  ${nnPanel('nn-start','Getting started','Getting started is simple. <span class="grad">We handle the heavy lifting.</span>','',nnStartBody())}
  </div></div>`;}
