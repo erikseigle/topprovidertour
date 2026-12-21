@@ -2880,6 +2880,9 @@ function readParams(){
   const q=new URLSearchParams(location.search);P={};
   for(const k of Object.keys(DEFAULTS)){const val=q.get(k);P[k]=(val!==null&&val.trim()!=='')?val.trim():DEFAULTS[k];}
   if(!q.get('practice')&&!q.get('vertical')&&!q.get('specialty'))P.vertical='dental';
+  P.audience=(()=>{const a=(q.get('audience')||q.get('term')||'').trim().toLowerCase(),c=(q.get('clients')||'').trim();   // v121: Patients / Clients wording
+    if(/^clients?$/.test(a))return 'clients';if(/^patients?$/.test(a))return 'patients';
+    if(c==='1'||c==='true'||c==='yes')return 'clients';if(c==='0'||c==='false'||c==='no')return 'patients';return '';})();
   P.title=(q.get('title')||'').trim().slice(0,30);   // v120: doctor title / credential chosen in the editor (Dr., MD, NP, None, custom...)
   P.dr=(q.get('dr')||'').trim().toLowerCase();P.dra=(q.get('dra')||'').trim();   // v105: &dr=0|1 manual "is a doctor" override; &dra=0|1 = the value Salesforce / the practice website gave (saved with the link)
   {const o=(q.get('opp')||'').trim();P.opp=/^006[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/.test(o)?o:'';}
@@ -4569,11 +4572,11 @@ function buildSettings(){
   <label for="f-opp">Opportunity link (Salesforce)</label><input id="f-opp" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste the Salesforce opportunity link" value="${P.opp?esc(oppUrl(P.opp)):''}"><div class="opp-hint" id="opp-hint">${oppHint(P.opp?{id:P.opp}:null,'')}</div>
   <div class="sf-box" id="sf-box">${sfBoxHtml()}</div>
   <label for="f-vkey">Specialty / vertical</label>${vcHTML()}
-  ${FIELDS.map(([k,l])=>k==='logo'?`<input id="f-logo" type="hidden" value="${esc(P.logo||'')}">`:k==='photo'?phFieldHTML():(k==='city'||k==='rating'?'<div class="two"><div>':k==='state'||k==='reviews'?'<div>':'')+`<label>${l}</label><input id="f-${k}" value="${esc(P[k]===DEFAULTS[k]&&!['practice','city','state'].includes(k)?'':P[k])}" placeholder="${k==='photo'?'https://… headshot image':k==='website'?'e.g. brightsmile.com':k==='audit'?'https://app.insites.com/… (optional)':k==='rating'?'e.g. 4.9':k==='reviews'?'e.g. 104':''}">`+(k==='city'||k==='rating'?'</div>':k==='state'||k==='reviews'?'</div></div>':'')+(k==='doctor'?titleFieldHTML():'')).join('')}
+  ${FIELDS.map(([k,l])=>k==='logo'?`<input id="f-logo" type="hidden" value="${esc(P.logo||'')}">`:k==='photo'?phFieldHTML():(k==='city'||k==='rating'?'<div class="two"><div>':k==='state'||k==='reviews'?'<div>':'')+`<label>${l}</label><input id="f-${k}" value="${esc(P[k]===DEFAULTS[k]&&!['practice','city','state'].includes(k)?'':P[k])}" placeholder="${k==='photo'?'https://… headshot image':k==='website'?'e.g. brightsmile.com':k==='audit'?'https://app.insites.com/… (optional)':k==='rating'?'e.g. 4.9':k==='reviews'?'e.g. 104':''}">`+(k==='city'||k==='rating'?'</div>':k==='state'||k==='reviews'?'</div></div>':'')+(k==='doctor'?titleFieldHTML()+audFieldHTML():'')).join('')}
   <label>Optional modules</label><div class="checks">${[['rep','Reputation'],['blog','Blog'],['web','Website'],['mca','Missed Call AI'],['rr','AI Review Removal'],['hgn','Healthgrades Network'],['emr','EMR Integrations'],['ada','ADA Compliance'],['seo','Premium SEO'],['gp','Daily Google Posts'],['yt','Daily SEO YouTube Videos'],['ad','AI Auto-Dialer'],['esm','Elite Social Media Management'],['cc','CareCredit Integration']].map(([k,n])=>`<label><input type="checkbox" data-addon="${k}" ${P.addonSet.has(k)?'checked':''}>${n}</label>`).join('')}</div>
   <div class="actions"><button onclick="copyLink()">Copy personalized link</button><button class="sec" onclick="resetDeck()">Reset</button></div>
   <div class="sub" style="margin-top:14px">Specialty from Salesforce: <b>${esc(P.specialty||'—')}</b></div>`;
-  el.querySelector('#f-vkey').value=vcDisplay();vcWire(el);vcHint();titleWire(el);{const di=el.querySelector('#f-doctor');_ttDoc=di?di.value.trim():null;}
+  el.querySelector('#f-vkey').value=vcDisplay();vcWire(el);vcHint();titleWire(el);audWire(el);{const di=el.querySelector('#f-doctor');_ttDoc=di?di.value.trim():null;}
   el.querySelectorAll('input,select').forEach(i=>{if(i.id!=='f-opp'&&i.id!=='f-vkey')i.addEventListener('input',applySettings)});
   el.querySelector('#f-opp').addEventListener('input',e=>{const v=e.target.value.trim();const r=oppParse(v);document.getElementById('opp-hint').innerHTML=oppHint(r,v);const id=r?r.id:'';if(id!==(P.opp||''))applySettings();sfOnOpp(id);});
   el.querySelectorAll('input,select').forEach(i=>{if(i.id!=='f-opp')i.addEventListener('input',()=>i.classList.remove('sf-filled'))});
@@ -4587,6 +4590,14 @@ function titleFieldHTML(){const cur=String(P.title||'').trim(),eff=titleChoice()
   return `<label>Doctor title / credential</label><div class="tt" id="tt">${TITLE_PRESETS.map(t=>pill(t)).join('')}${pill('none','None')}<button type="button" class="tt-p${isCustom?' on':''}" data-title="__custom" aria-pressed="${isCustom}">Custom</button></div>
   <input id="f-title" class="tt-c" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Custom title, e.g. APRN or Prof." value="${isCustom?esc(cur):''}"${isCustom?'':' hidden'}>
   <div class="tt-n" id="tt-n"></div>`;}
+// v121: Patients / Clients toggle
+function audDefault(){return (typeof C!=='undefined'&&C.v&&C.v.pt==='clients')?'clients':'patients';}
+function audCurrent(){return P.audience||audDefault();}
+function audFieldHTML(){const cur=audCurrent();const pill=(t,l)=>'<button type="button" class="tt-p'+(cur===t?' on':'')+'" data-aud="'+t+'" aria-pressed="'+(cur===t)+'">'+l+'</button>';
+  return '<label>Patients / Clients</label><div class="tt" id="aud">'+pill('patients','Patients')+pill('clients','Clients')+'</div><div class="tt-n" id="aud-n">'+(P.audience?'Your choice, saved in the personalized link.':'Follows the specialty ('+(audDefault()==='clients'?'Clients':'Patients')+' by default). Tap to change.')+'</div>';}
+function audWire(el){const box=el.querySelector('#aud');if(!box)return;
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-aud]');if(!b)return;P.audience=b.dataset.aud;applySettings();});}
+function audRefresh(){const el=document.getElementById('settings'),box=el.querySelector('#aud');if(!box)return;const tmp=document.createElement('div');tmp.innerHTML=audFieldHTML();box.innerHTML=tmp.querySelector('#aud').innerHTML;const n=el.querySelector('#aud-n'),nn=tmp.querySelector('#aud-n');if(n&&nn)n.textContent=nn.textContent;}
 function titleNote(){const n=document.getElementById('tt-n');if(!n)return;const nm=providerName('full');n.textContent=nm?'Shows as “'+nm+'”':'Enter a doctor / contact name to see how it shows.';}
 function titleWire(el){const box=el.querySelector('#tt');if(!box)return;titleNote();
   box.addEventListener('click',e=>{const b=e.target.closest('[data-title]');if(!b)return;const t=b.dataset.title,ci=el.querySelector('#f-title');
@@ -4617,7 +4628,8 @@ function applySettings(){
    else{q.set('vertical',P.vkey);if(P.vcustom)q.set('vcustom',P.vcustom);}}        // left empty while typing: keep the current one
   if(P.specialty)q.set('specialty',P.specialty);if(P.mode==='tp')q.set('mode','tp');
   if(P.dr)q.set('dr',P.dr);if(P.dra)q.set('dra',P.dra);
-  if(P.title)q.set('title',P.title);   // v120   // v105: keep the manual Dr. override and the detected value
+  if(P.title)q.set('title',P.title);   // v120
+  if(P.audience)q.set('audience',P.audience);   // v121   // v105: keep the manual Dr. override and the detected value
   {const ov=(el.querySelector('#f-opp')||{}).value;const r=ov!=null?oppParse(String(ov).trim()):(P.opp?{id:P.opp}:null);if(r)q.set('opp',r.id);}
   const ad=[...el.querySelectorAll('[data-addon]')].filter(c=>c.checked).map(c=>c.dataset.addon);q.set('addons',ad.length?ad.join(','):'none');
   history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);readParams();render(true);vcHint();
@@ -4627,7 +4639,7 @@ function applySettings(){
    else if(TT_MANUAL&&u.get('ta')){u.delete('ta');ch=true;}
    if((P.doctor||'')!==(u.get('doctor')||'').trim()&&u.get('doctor')){if(P.doctor)u.set('doctor',P.doctor);ch=true;}
    if(ch)history.replaceState(null,'',location.pathname+'?'+u.toString()+location.hash);}
-  titleRefresh(true);
+  titleRefresh(true);audRefresh();
 }
 // Specialty combobox: pick a vertical from the list or type any specialty
 const VC_CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -4704,6 +4716,44 @@ document.addEventListener('change',async e=>{if(e.target.id!=='f-photo-file')ret
   try{const d=await phShrink(f);const i=document.getElementById('f-photo');i.value=d;i.classList.remove('sf-filled');applySettings();phPaint();}catch(err){const n=document.getElementById('phf-note');if(n)n.textContent='Couldn’t read that image. Try a JPG or PNG.';}e.target.value='';});
 document.addEventListener('click',e=>{if(e.target.id!=='phf-reset')return;const i=document.getElementById('f-photo');if(!i)return;i.value=SF_PHOTO||'';i.classList.toggle('sf-filled',!!SF_PHOTO);applySettings();phPaint();});
 {const _aS=applySettings;applySettings=function(){_aS();try{phPaint();}catch(e){}};}
+
+
+// ===== v121: Patients / Clients wording toggle =====
+// After every render (and whenever chat messages or other content are added), user-facing text is switched to the chosen word.
+// Default follows the specialty (Med Spa, Psychology, Mental Health say "clients"); a rep's choice (?audience=) always wins.
+(function(){
+  const PT=/\b(patients?|clients?|pet parents?|parents)(?![a-z])/gi;
+  const PH={patients:['patient','patients'],clients:['client','clients'],parents:['parent','parents'],'pet parents':['pet parent','pet parents']};
+  function audWant(){try{return (typeof audCurrent==='function')?audCurrent():'patients';}catch(e){return 'patients';}}
+  function audDefaultKey(){try{const pt=String(C.v.pt||'patients').toLowerCase();return PH[pt]?pt:'patients';}catch(e){return 'patients';}}
+  const matchCase=(src,w)=>src===src.toUpperCase()&&src.length>1?w.toUpperCase():src[0]===src[0].toUpperCase()?w[0].toUpperCase()+w.slice(1):w;
+  function swapText(s){
+    const want=audWant(),def=audDefaultKey();
+    if(want==='patients'&&def==='patients')return s;
+    const from=[],to=PH[want];
+    if(want==='clients'){from.push(['patients','clients'],['patient','client']);}
+    else {from.push(['clients','patients'],['client','patient']);}
+    let out=s;
+    for(const [f,t] of from){const re=new RegExp('\\b'+f.replace(' ','\\s+')+'(?![a-z])','gi');out=out.replace(re,m=>matchCase(m.replace(/\s+/g,' '),t));}
+    return out;}
+  const SKIP='script,style,noscript,textarea,#settings,#dd-gate,#dd-menu,#deardoc,blockquote,.kol-bq,[data-verbatim]';   // menus/Ratio tutorial say "client" about DearDoc's own customers; quotes stay verbatim
+  const ATTRS=['placeholder','aria-label','title','alt'];
+  let busy=false;
+  function fixText(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue;if(!v||!/(patient|client|parent)/i.test(v))return;const w=swapText(v);if(w!==v)n.nodeValue=w;}
+  function fixAttrs(el){if(!el||el.nodeType!==1||el.closest(SKIP))return;for(const a of ATTRS){if(el.hasAttribute(a)){const v=el.getAttribute(a);if(/(patient|client|parent)/i.test(v)){const w=swapText(v);if(w!==v)el.setAttribute(a,w);}}}
+    if(el.tagName==='INPUT'&&el.value&&/(patient|client)/i.test(el.value)&&/button|submit/i.test(el.type)){const w=swapText(el.value);if(w!==el.value)el.value=w;}}
+  function walk(root){if(!root)return;busy=true;try{
+    if(root.nodeType===3){fixText(root);return;}
+    if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;
+    if(root.nodeType===1)fixAttrs(root);
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+    while((n=tw.nextNode())){if(n.nodeType===3)fixText(n);else fixAttrs(n);}
+  }finally{busy=false;}}
+  window.audApply=()=>walk(document.body);
+  const start=()=>{walk(document.body);
+    new MutationObserver(ms=>{if(busy)return;for(const m of ms){if(m.type==='characterData')fixText(m.target);else if(m.type==='attributes')fixAttrs(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});};
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
 // ===== v98: product pop-up pricing from the Salesforce opportunity's line items =====
 // Needs Apps Script v12 (data.lineItems). With a v11 response, or an opp with no products, the pop-up stays as before (no prices).
 // Prices come ONLY from the opp (sales price) and Salesforce's own list price on the line; nothing is invented.
