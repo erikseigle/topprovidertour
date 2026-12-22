@@ -2602,6 +2602,10 @@ section#tour.sec{padding-top:40px}
 #settings .tt-p.on{background:#0B5CAB;border-color:#0B5CAB;color:#fff}
 #settings .tt-c{margin-top:8px}
 #settings .tt-n{margin-top:6px;font-size:12px;color:#9CA3AF}
+/* v122: Top Providers - Healthgrades search example directly above the 81% section */
+section.sec.tp-hg-above{padding:56px 0 8px;background:#fff}
+.tp-hg-above .wrap{max-width:1000px}
+@media (max-width:760px){section.sec.tp-hg-above{padding:36px 0 4px}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -4446,7 +4450,7 @@ function render(keep){
   const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc(),pn=!pk&&!pd&&!pr&&!pl&&!pw&&!pc&&routeNN();if(pk==='yt'&&window._route!=='yt')delete TAB.yt;if(pk==='seo'&&window._route!=='seo')delete TAB.seo;if(pk==='gp'&&window._route!=='gp')GPV.open=false; /* v89: Premium SEO always opens on Your Website Audit */ /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':pn?'nn':'main');
   document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pn?nnPageHTML():pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
-  `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}
+  `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}${isTP()?tpHgAboveHTML():''}
   <section class="sec" id="why">${whyHTML()}</section>
   <section class="sec" id="tour" style="background:linear-gradient(180deg,var(--bg),#EEF1F7)">${tourHTML()}</section>
   <section class="sec dark" id="included">${includedHTML()}</section>${footHTML()}`);
@@ -4926,6 +4930,8 @@ function tpFeatHTML(){return `<div class="wrap tp-wrap tp-sec"><div class="tp-fe
 function tpLiveHTML(){return `<div class="wrap tp-wrap tp-sec"><img class="tp-hg" src="assets/tp/lg-healthgrades.png" alt="healthgrades" width="523" height="86"><h2 class="tp-serif tp-h2c">Live Search Example</h2>
  <div class="demo tp-live"><div style="flex:1;min-width:0">${dirMock('hg',true,'chat-tpl')}</div><div class="dir-side" data-hg><div class="card dir-logos" style="padding:20px"><div class="eyebrow"><span class="dot"></span>Where ${esc(C.v.pt)} search</div><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;font-size:18px">${WM.webmd}${WM.hg}${WM.hl}${WM.mnt}${WM.google}${WM.apple}${WM.gpt}</div></div><div class="click-hint dir-hint" style="margin-top:14px"><i></i>Click “Chat now” on the listing to try it</div><div class="hg-scrim"></div>${hgChat('chat-tpl')}</div></div></div>`;}
 function tpOpenHTML(){return `<section class="sec tp-hero" id="hero">${tpHeroHTML()}</section><section class="sec tp-s" id="tp-episode">${tpFinderHTML()}</section><section class="sec tp-s tp-alt" id="tp-featured">${tpFeatHTML()}</section>`;}
+// v122: Top Providers pitch only - the Healthgrades search example (same live mock as AI Chat "Today") shown directly above "Google says 81%"; the AI Chat one below 81% stays
+function tpHgAboveHTML(){return `<section class="sec tp-hg-above" id="tp-hg-search"><div class="wrap"><div class="rv">${hgMock(false)}</div></div></section>`;}
 function tpMount(){tpfMount();const c=document.getElementById('chat-tpl');if(c&&typeof resetChat==='function')resetChat(c,true);}
 // ===== Top Providers episode finder (replaces the single "Episode Example") =====
 // Data: Erik's finder https://erikseigle.github.io/top-providers-episodes/ (episodes.json, CORS open) is fetched live on load;
