@@ -2606,6 +2606,8 @@ section#tour.sec{padding-top:40px}
 section.sec.tp-hg-above{padding:56px 0 8px;background:#fff}
 .tp-hg-above .wrap{max-width:1000px}
 @media (max-width:760px){section.sec.tp-hg-above{padding:36px 0 4px}}
+.tp-hg-above .tp-hg-lnk{display:flex;justify-content:flex-end;margin-top:16px}
+@media (max-width:720px){.tp-hg-above .tp-hg-lnk{justify-content:stretch}.tp-hg-above .tp-hg-lnk .hgb-btn{flex:1;justify-content:center}}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -4931,7 +4933,10 @@ function tpLiveHTML(){return `<div class="wrap tp-wrap tp-sec"><img class="tp-hg
  <div class="demo tp-live"><div style="flex:1;min-width:0">${dirMock('hg',true,'chat-tpl')}</div><div class="dir-side" data-hg><div class="card dir-logos" style="padding:20px"><div class="eyebrow"><span class="dot"></span>Where ${esc(C.v.pt)} search</div><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;font-size:18px">${WM.webmd}${WM.hg}${WM.hl}${WM.mnt}${WM.google}${WM.apple}${WM.gpt}</div></div><div class="click-hint dir-hint" style="margin-top:14px"><i></i>Click “Chat now” on the listing to try it</div><div class="hg-scrim"></div>${hgChat('chat-tpl')}</div></div></div>`;}
 function tpOpenHTML(){return `<section class="sec tp-hero" id="hero">${tpHeroHTML()}</section><section class="sec tp-s" id="tp-episode">${tpFinderHTML()}</section><section class="sec tp-s tp-alt" id="tp-featured">${tpFeatHTML()}</section>`;}
 // v122: Top Providers pitch only - the Healthgrades search example (same live mock as AI Chat "Today") shown directly above "Google says 81%"; the AI Chat one below 81% stays
-function tpHgAboveHTML(){return `<section class="sec tp-hg-above" id="tp-hg-search"><div class="wrap"><div class="rv">${hgMock(false)}</div></div></section>`;}
+function tpHgAboveHTML(){const h=hgSearch();const city=String(P.city||'').trim(),st=String(P.state||'').trim();   // v122b: keep the live Healthgrades search hyperlink (same URL as the Search Healthgrades band) under the example
+  const url=h?h.url:(city?'https://www.healthgrades.com/usearch?what='+encodeURIComponent(String(C.v.noun||''))+'&where='+encodeURIComponent(st?city+', '+st:city):'');
+  const link=url?`<div class="tp-hg-lnk rv"><a class="btn hgb-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Search Healthgrades <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>`:'';
+  return `<section class="sec tp-hg-above" id="tp-hg-search"><div class="wrap"><div class="rv">${hgMock(false)}</div>${link}</div></section>`;}
 function tpMount(){tpfMount();const c=document.getElementById('chat-tpl');if(c&&typeof resetChat==='function')resetChat(c,true);}
 // ===== Top Providers episode finder (replaces the single "Episode Example") =====
 // Data: Erik's finder https://erikseigle.github.io/top-providers-episodes/ (episodes.json, CORS open) is fetched live on load;
