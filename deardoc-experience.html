@@ -2608,6 +2608,9 @@ section.sec.tp-hg-above{padding:56px 0 8px;background:#fff}
 @media (max-width:760px){section.sec.tp-hg-above{padding:36px 0 4px}}
 .tp-hg-above .tp-hg-lnk{display:flex;justify-content:flex-end;margin-top:16px}
 @media (max-width:720px){.tp-hg-above .tp-hg-lnk{justify-content:stretch}.tp-hg-above .tp-hg-lnk .hgb-btn{flex:1;justify-content:center}}
+/* v124: four deck versions in the settings panel */
+#settings .mode-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#settings .mode-tg button{white-space:normal;line-height:1.25}
 </style></head>
 <body>
 <!-- v94: email gate + visitor log. Shown once per device (localStorage); logging is fire-and-forget and never blocks the deck. -->
@@ -4450,7 +4453,7 @@ function render(keep){
   // a different opportunity starts fresh: every Today / With DearDoc toggle (and other tab picks) go back to their defaults
   {const ok=P.opp||'';if(window._renderOpp!==undefined&&window._renderOpp!==ok)Object.keys(TAB).forEach(k=>delete TAB[k]);window._renderOpp=ok;}
   const y=scrollY;ctx();applyTheme();const pk=routeMod(),pd=!pk&&routeDD(),pr=!pk&&!pd&&routeRS(),pl=!pk&&!pd&&!pr&&routeKOL(),pw=!pk&&!pd&&!pr&&!pl&&routeWA(),pc=!pk&&!pd&&!pr&&!pl&&!pw&&routeCalc(),pn=!pk&&!pd&&!pr&&!pl&&!pw&&!pc&&routeNN();if(pk==='yt'&&window._route!=='yt')delete TAB.yt;if(pk==='seo'&&window._route!=='seo')delete TAB.seo;if(pk==='gp'&&window._route!=='gp')GPV.open=false; /* v89: Premium SEO always opens on Your Website Audit */ /* v85: Daily SEO YouTube Videos always opens on the On Google tab */window._route=pk||(pd?'dd':pr?'rs':pl?'kol':pw?'wa':pc?'calc':pn?'nn':'main');
-  document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pn?nnPageHTML():pk?
+  document.getElementById('app').innerHTML=`<header id="nav">${navHTML()}</header>`+(pr?`<section class="sec" id="results-strategy" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${rsPageHTML()}</section>${footHTML()}`:pw?`<section class="sec" id="website-audit" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${waPageHTML()}</section>${footHTML()}`:pl?`<section class="sec" id="kol" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${kolPageHTML()}</section>${footHTML()}`:pd?`<section class="sec" id="deardoc" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${ddPageHTML()}</section>${footHTML()}`:pc?`<section class="sec" id="calculator" style="padding-top:36px">${calcPageHTML()}</section>${footHTML()}`:pn?(isTP()?tpnnPageHTML():nnPageHTML()):pk?
   `<section class="sec" id="product" style="background:linear-gradient(180deg,var(--bg),#EEF1F7);padding-top:36px">${productHTML(pk)}</section>${footHTML()}`:
   `${isTP()?tpOpenHTML():`<section class="sec dark" id="hero">${heroHTML()}</section>`}${hgBandHTML()}${isTP()?tpHgAboveHTML():''}
   <section class="sec" id="why">${whyHTML()}</section>
@@ -4690,7 +4693,7 @@ const oppUrl=id=>`https://deardoc.lightning.force.com/lightning/r/Opportunity/${
 function oppHint(r,v){if(r)return `<span class="ok">✓ Opportunity ${esc(r.id)}</span><a href="${oppUrl(encodeURIComponent(r.id))}" target="_blank" rel="noopener">Open opportunity ↗</a>`;
  return v?`<span class="bad">Not a Salesforce opportunity link. Use a https://…force.com link with an Id starting 006.</span>`:`<span class="muted">Optional · saved as <code>opp</code> in the personalized link</span>`;}
 function toggleSettings(){const el=document.getElementById('settings');if(!el.classList.contains('open'))buildSettings();el.classList.toggle('open');}
-function copyLink(){const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Personalized link copied')).catch(()=>{prompt('Copy this link:',u);});}
+function copyLink(){const u=location.href.split('#')[0]+(routeNN()?'#/non-npi':'');   /* v124: keep Non-NPI (and Top Providers + Non-NPI) in the copied link */(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Personalized link copied')).catch(()=>{prompt('Copy this link:',u);});}
 function resetDeck(){history.replaceState(null,'',location.pathname);readParams();render();buildSettings();}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
 addEventListener('DOMContentLoaded',()=>{readParams();
@@ -4897,9 +4900,23 @@ function setMode(m){m=m==='tp'?'tp':'webmd';if(m===P.mode)return;try{localStorag
   const q=new URLSearchParams(location.search);if(m==='tp')q.set('mode','tp');else q.delete('mode');
   const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);readParams();
   const onMain=!/^#\/./.test(location.hash);render();if(onMain)scrollTo(0,0);tpPaintToggles();toast(m==='tp'?'Showing DearDoc Top Providers':'Showing DearDoc × WebMD');}
-function tpToggleHTML(cls){return `<div class="mode-tg ${cls||''}" role="radiogroup" aria-label="Deck version"><button type="button" role="radio" data-mode-set="webmd" aria-checked="${!isTP()}" class="${isTP()?'':'on'}">DearDoc × WebMD</button><button type="button" role="radio" data-mode-set="tp" aria-checked="${isTP()}" class="${isTP()?'on':''}">DearDoc Top Providers</button></div>`;}
+// v124: the settings panel's Deck version lists all four pitches; the nav DTP button + Non-NPI link stay as they were
+const deckKey=()=>{const nn=typeof routeNN==='function'&&routeNN();return isTP()?(nn?'tpnn':'tp'):(nn?'nn':'webmd');};
+const DECK_CHOICES=[['webmd','DearDoc × WebMD'],['tp','DearDoc Top Providers'],['nn','Non-NPI'],['tpnn','Top Providers · Non-NPI']];
+function tpToggleHTML(cls){const k=deckKey();return `<div class="mode-tg ${cls||''}" role="radiogroup" aria-label="Deck version">${DECK_CHOICES.map(([c,l])=>`<button type="button" role="radio" data-deck-set="${c}" aria-checked="${k===c}" class="${k===c?'on':''}">${l}</button>`).join('')}</div>`;}
+function setDeck(k){const wantTP=k==='tp'||k==='tpnn',wantNN=k==='nn'||k==='tpnn';if(k===deckKey())return;
+  const q=new URLSearchParams(location.search);if(wantTP)q.set('mode','tp');else q.delete('mode');try{localStorage.setItem(MODE_KEY,wantTP?'tp':'webmd')}catch(e){}
+  let h=location.hash;if(wantNN)h='#/non-npi';else if(/^#\/non-npi\b/.test(h))h='';
+  const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+h);readParams();render();scrollTo(0,0);tpPaintToggles();
+  toast('Showing '+DECK_CHOICES.find(c=>c[0]===k)[1]);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-deck-set]');if(!b)return;e.preventDefault();setDeck(b.dataset.deckSet);});
+function tpnnPageHTML(){return `${tpOpenHTML()}
+  <section class="sec" id="why">${nnWhyHTML()}</section>
+  <section class="sec" id="tour" style="background:linear-gradient(180deg,var(--bg),#EEF1F7)">${nnTourHTML()}</section>
+  <section class="sec" id="results">${resultsHTML()}</section>
+  <section class="sec dark" id="included">${nnIncludedHTML()}</section>${footHTML()}`;}
 function dtpHTML(){const on=isTP();return `<button type="button" class="btn dtp${on?' on':''}" data-mode-toggle aria-pressed="${on}" title="DearDoc Top Providers" aria-label="DearDoc Top Providers mode"><i class="dtp-dot" aria-hidden="true"></i>DTP</button>`;}
-function tpPaintToggles(){document.querySelectorAll('[data-mode-toggle]').forEach(b=>{b.classList.toggle('on',isTP());b.setAttribute('aria-pressed',isTP());});document.querySelectorAll('[data-mode-set]').forEach(b=>{const on=b.dataset.modeSet===P.mode;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
+function tpPaintToggles(){document.querySelectorAll('[data-mode-toggle]').forEach(b=>{b.classList.toggle('on',isTP());b.setAttribute('aria-pressed',isTP());});document.querySelectorAll('[data-deck-set]').forEach(b=>{const on=b.dataset.deckSet===deckKey();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});document.querySelectorAll('[data-mode-set]').forEach(b=>{const on=b.dataset.modeSet===P.mode;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mode-set]');if(b){e.preventDefault();setMode(b.dataset.modeSet);return;}const d=e.target.closest&&e.target.closest('[data-mode-toggle]');if(d){e.preventDefault();setMode(isTP()?'webmd':'tp');}});
 const tpEp=()=>TP_EP[P.vkey]||TP_EP.generic;
 const tpPowered=()=>`<div class="tp-pow">Powered by <img src="assets/tp/deardoc-black.png" alt="DearDoc" width="153" height="44"></div>`;
@@ -4925,9 +4942,11 @@ function tpEpisodeHTML(){const e=tpEp();return `<div class="wrap tp-wrap tp-sec"
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tp-play]');if(!b)return;const v=b.closest('.tp-vid');const id=v&&v.dataset.yt;if(!id)return;
   v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="Top Providers Podcast episode" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;v.classList.add('playing');});
 // slide 3: featured here, recommended everywhere
-function tpFeatHTML(){return `<div class="wrap tp-wrap tp-sec"><div class="tp-feat"><div class="tp-feat-l">${tpLogo(220)}<h2 class="tp-serif tp-h2c">Featured here.<br>Recommended <i>everywhere</i>.</h2>${tpPowered()}</div>
- <div class="tp-arr"><svg class="tp-arrows" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">${TP_FEAT.map((_,i)=>`<path d="M0 300 L96 ${50+i*100}" vector-effect="non-scaling-stroke"/>`).join('')}</svg></div>
- <div class="tp-cards">${TP_FEAT.map(([k,n],i)=>`<div class="tp-card" style="--i:${i}"><img src="assets/tp/lg-${k}.png" alt="${n}" width="523" height="86" loading="lazy"></div>`).join('')}</div></div></div>`;}
+// v124: on the Top Providers + Non-NPI pitch the "everywhere" cards are the Non-NPI places (Google, Apple, Facebook, Instagram), not WebMD / Healthgrades
+const TPNN_FEAT=()=>[['assets/tp/lg-google.png','Google'],['assets/tp/lg-apple.png','Apple'],[nnFB('#1877F2'),'facebook'],[nnIG('#D62976'),'Instagram']];
+function tpFeatHTML(){const F=(typeof isTPNN==='function'&&isTPNN())?TPNN_FEAT():TP_FEAT.map(([k,n])=>['assets/tp/lg-'+k+'.png',n]);const N=F.length;return `<div class="wrap tp-wrap tp-sec"><div class="tp-feat"><div class="tp-feat-l">${tpLogo(220)}<h2 class="tp-serif tp-h2c">Featured here.<br>Recommended <i>everywhere</i>.</h2>${tpPowered()}</div>
+ <div class="tp-arr"><svg class="tp-arrows" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">${F.map((_,i)=>`<path d="M0 300 L96 ${N===1?300:(50+i*500/(N-1)).toFixed(1)}" vector-effect="non-scaling-stroke"/>`).join('')}</svg></div>
+ <div class="tp-cards">${F.map(([src,n],i)=>`<div class="tp-card" style="--i:${i}"><img src="${src}" alt="${n}" width="523" height="86" loading="lazy"></div>`).join('')}</div></div></div>`;}
 // slide 4: live search example (Healthgrades), the practice's own listing
 function tpLiveHTML(){return `<div class="wrap tp-wrap tp-sec"><img class="tp-hg" src="assets/tp/lg-healthgrades.png" alt="healthgrades" width="523" height="86"><h2 class="tp-serif tp-h2c">Live Search Example</h2>
  <div class="demo tp-live"><div style="flex:1;min-width:0">${dirMock('hg',true,'chat-tpl')}</div><div class="dir-side" data-hg><div class="card dir-logos" style="padding:20px"><div class="eyebrow"><span class="dot"></span>Where ${esc(C.v.pt)} search</div><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;font-size:18px">${WM.webmd}${WM.hg}${WM.hl}${WM.mnt}${WM.google}${WM.apple}${WM.gpt}</div></div><div class="click-hint dir-hint" style="margin-top:14px"><i></i>Click “Chat now” on the listing to try it</div><div class="hg-scrim"></div>${hgChat('chat-tpl')}</div></div></div>`;}
@@ -6006,6 +6025,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.closest)return;con
 // Bands follow the "NEW - Canada/Vet - DearDoc Main Presentation Deck - SLR Remix" slides 1-14: hero, 81% / questions, Get Chosen,
 // Google chat, website chat (or a new website), Apple Maps chat, Everywhere, Getting started, stats, Everything Included.
 const routeNN=()=>/^#\/non-npi\b/.test(location.hash);
+const isTPNN=()=>isTP()&&routeNN();   // v124: Top Providers + Non-NPI combined pitch
 const NNW={web:null};
 const nnSvg=(w,h,body)=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'">'+body+'</svg>');
 const nnFB=c=>nnSvg(172,46,'<text x="1" y="35" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="41" letter-spacing="-1.2" fill="'+c+'">facebook</text>');
